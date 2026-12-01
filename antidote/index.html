@@ -1126,7 +1126,7 @@
             </div>
             <div class="text-xs text-teal-900 space-y-1.5">
               <p>• <strong>1. Atropine (對抗毒蕈鹼症狀)：</strong> 首劑 <strong>2–5 mg IV</strong>，每 3–5 分鐘劑量加倍，直到達成<strong>「阿托品化 (Atropinization)」</strong>（氣管分泌物乾燥、收縮壓 &gt; 80 mmHg、心跳 &gt; 80 bpm、瞳孔不再針狀）。</p>
-              <p>• <strong>2. Pralidoxime (PAM / 重活化膽鹼酯酶)：</strong> 首劑 <strong>1–2 g</strong> 溶於 100 mL 0.9% NS 靜脈滴注 30 分鐘；維持以 <strong>500 mg/h</strong> 持續靜脈滴注，直到臨床症狀改善穩定 24 小時以上。</p>
+              <p>• <strong>2. Pralidoxime (PAM / 重活化膽鹼酯酶)：</strong> 依 AHA 2025：成人首劑 <strong>2 g</strong> 溶於 100 mL 0.9% NS 靜脈輸注 15–30 分鐘（<strong>不可推注</strong>），或 0.6 g IM（最多 3 劑）；維持以 <strong>1 g/h</strong> 持續靜脈滴注，直到臨床症狀改善穩定 24 小時以上。兒童 20–50 mg/kg，維持 10–20 mg/kg/h。</p>
             </div>
           </div>
 
@@ -1182,7 +1182,7 @@
       } else if (toxin === 'digoxin') {
         planToxin = `評估給予 DigiFab 特異性抗體，注意嚴禁靜脈注射鈣劑 (防範 Stone Heart)。`;
       } else if (toxin === 'organophosphate') {
-        planToxin = `立即進行 Atropine 阿托品化 (2-5mg IV 每3-5分倍增直至支氣管分泌物乾燥)，併投予 PAM 1-2g IV 滴注。`;
+        planToxin = `立即進行 Atropine 阿托品化 (2-5mg IV 每3-5分倍增直至支氣管分泌物乾燥)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。`;
       }
 
       const sbar = `【急診毒物科 / 腎臟科 SBAR 急會診單】
@@ -1326,7 +1326,7 @@ ${planToxin}
 
       } else if (toxin === 'organophosphate') {
         meds = `1. [處方藥囑 - 阿托品化首劑] Atropine 2 mg to 5 mg IV push STAT; 每 3-5 分鐘劑量加倍 (2mg->4mg->8mg) 直至氣管分泌物乾燥
-2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 1 g to 2 g in 100 mL 0.9% NS IV drip run 30 min STAT; 續以 500 mg/hr 連續靜脈滴注維持
+2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)
 3. [處方藥囑 - 鎮靜與抗癲癇] Midazolam 5 mg IV push prn (控制抽搐並保護中樞受體)`;
 
         labs = `1. [急件檢驗 STAT] Stat RBC-AChE, 血清假性膽鹼酯酶 (PChE), ABG, Lactate, 胸部 X 光 (評估吸入性肺炎與肺水腫)
