@@ -770,7 +770,7 @@ function redFlags(f, topPct) {
     if (f.rr === 'depressed' && (f.pupil === 'pinpoint' || f.pupil === 'miosis'))
         out.push('<b>呼吸抑制 + 瞳孔縮小 → 立即考慮 Naloxone。</b>不需要等到符合完整三聯徵，也不需要等毒物篩檢。');
     if (f.secretion === 'bronchorrhea')
-        out.push('<b>大量支氣管分泌物 → 立即 Atropine，劑量加倍遞增。</b>滴定終點是肺部聽診乾淨，不是心跳數字。有機磷病人死於分泌物，不是死於心律。');
+        out.push('<b>大量支氣管分泌物 → 立即 Atropine，劑量加倍遞增。</b>依 AHA 2025，滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善；臨床上以肺部聽診乾淨最直接。有機磷病人死於分泌物，不是死於心律。');
     if (f.mental === 'coma')
         out.push('<b>昏迷病人第一件事永遠是驗血糖。</b>低血糖是最常被漏掉、也最容易矯正的可逆原因。');
     if (f.skin === 'cyanotic')
@@ -1265,8 +1265,8 @@ const CASES = [
     f:{ hr:'brady', bp:'hypo', rr:'tachypnea', temp:'normal', pupil:'pinpoint', skin:'diaphoretic_cool',
         bowel:'hyperactive', mental:'coma', urinary:'incontinence', tone:'fasciculation', secretion:'bronchorrhea' },
     answer:'膽鹼症候群 —— 有機磷中毒',
-    teach:'<b>Atropine 的滴定終點是肺部聽診乾淨，不是心跳數字。</b>劑量不足是臨床最常見的錯誤 —— ' +
-          '無效就把劑量加倍、每 5 分鐘重複，總量可能需要數百毫克。同時給 <b>PAM</b> 對抗菸鹼樣症狀。' +
+    teach:'<b>Atropine 依 AHA 2025 滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善，臨床上以肺部聽診乾淨最直接。</b>劑量不足是臨床最常見的錯誤 —— ' +
+          '成人首劑 1–2 mg IV，無效就把劑量加倍、每 5 分鐘重複，總量可能需要數百毫克。同時給 <b>PAM</b> 對抗菸鹼樣症狀。' +
           '需要插管時<b>絕對避免 Succinylcholine</b>（作用會被顯著延長）。' +
           '危象緩解後仍須監測 24–96 小時，警覺<b>間期症候群</b>。'
 },
