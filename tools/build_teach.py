@@ -145,6 +145,7 @@ PAGE = '''<!DOCTYPE html>
     .tc-q > summary::after { content: " ＋"; }
     .tc-q[open] > summary::after { content: " －"; }
     .tc-q ul { list-style: none; margin-top: .6rem; color: #475569; font-style: italic; line-height: 1.9; }
+    .tc-pre { margin-top: .7rem; font-size: .9rem; color: #475569; }
     .tc-intro a { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
 
     .tc-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); align-items: start; }
@@ -230,6 +231,7 @@ PAGE = '''<!DOCTYPE html>
             <span><b>翻開核對</b></span>
             <span>細節進專頁</span>
         </p>
+        <p class="tc-pre">訓練前後各做一次 <a href="https://ck5227.github.io/oncall-ed/" target="_blank" rel="noopener">急診室小醫師</a> 毒物前測與後測，比較進步。</p>
         <details class="tc-q">
             <summary>主治醫師可以這樣問</summary>
             <ul>
