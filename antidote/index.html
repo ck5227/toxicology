@@ -742,18 +742,18 @@
       ogValEl.innerText = osmGap.toFixed(1);
       calcOsmEl.innerText = calcOsm.toFixed(1);
 
-      if (osmGap > 15) {
+      if (osmGap > 25) {
         ogCard.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50/70 transition';
         ogStatEl.className = 'text-xs font-bold mt-1 text-red-600 flex items-center gap-1';
-        ogStatEl.innerText = '🚨 嚴重滲透壓間隙 (> 15 mOsm/kg)';
+        ogStatEl.innerText = osmGap > 50 ? '🚨 OG > 50：幾乎可確定醇類中毒' : '🚨 OG > 25：約 88% 為醇類中毒';
       } else if (osmGap > 10) {
         ogCard.className = 'p-3.5 rounded-xl border border-amber-300 bg-amber-50/70 transition';
         ogStatEl.className = 'text-xs font-bold mt-1 text-amber-700';
-        ogStatEl.innerText = '⚠️ 輕度升高 (10–15 mOsm/kg)';
+        ogStatEl.innerText = '⚠️ OG > 10：符合健保給藥條件，先排除乳酸／酮酸中毒等';
       } else {
         ogCard.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 transition';
         ogStatEl.className = 'text-xs font-bold mt-1 text-emerald-600';
-        ogStatEl.innerText = '✓ 正常滲透壓間隙 (< 10)';
+        ogStatEl.innerText = 'OG < 10：不能排除中毒（晚期、實驗誤差、個體差異）';
       }
 
       const deltaValEl = document.getElementById('deltaValue');
@@ -867,8 +867,8 @@
         const loadingFomepizole = (wt * 15).toFixed(0);
         const maintFomepizole = (wt * 10).toFixed(0);
 
-        const grade1D = (ph <= 7.15 || flagVisual || flagComa || flagAKI || ag > 24 || osmGap > 25);
-        const grade2D = (!grade1D && (ph <= 7.25 || osmGap > 15 || ag > 16));
+        const grade1D = (ph <= 7.15 || flagVisual || flagComa || flagAKI || ag > 24);
+        const grade2D = (!grade1D && ph < 7.3);
 
         doseBox.innerHTML = `
           <div class="p-4 bg-purple-50 border-l-4 border-purple-600 rounded-xl space-y-2">
@@ -879,7 +879,7 @@
             <div class="text-xs text-purple-900 space-y-1">
               <p>• <strong>負荷劑量 (Loading)：</strong> <span class="text-base font-black text-purple-900 font-mono">${loadingFomepizole} mg</span> (15 mg/kg)，加入 100 mL D5W 或 0.9% NS 靜脈輸注 <strong>30 分鐘</strong>。</p>
               <p>• <strong>維持劑量 (Maintenance)：</strong> <span class="font-bold font-mono">${maintFomepizole} mg</span> (10 mg/kg) q12h 連續 4 劑；第 5 劑起調高為 15 mg/kg q12h 直至甲醇濃度 &lt; 20 mg/dL。</p>
-              <p>• <strong>輔助代謝治療：</strong> 活性葉酸 <strong>Leucovorin 50 mg IV q4h</strong>（或 Folic acid 50 mg IV q4h）加速甲酸分解為無害水與二氧化碳。</p>
+              <p>• <strong>輔助代謝治療：</strong> <strong>Folic acid 或 Leucovorin 1–2 mg/kg IV q4–6h</strong>，加速甲酸分解（同<a href="../methanol/" class="underline">甲醇專頁</a>）。</p>
             </div>
           </div>
 
@@ -902,18 +902,18 @@
               <div class="font-bold text-sm flex items-center gap-1.5 text-red-900">
                 <span>🚨 符合 EXTRIP Grade 1D 強烈血液透析 (IHD) 指徵！</span>
               </div>
-              <p>病患已觸發絕對透析切點：${ph <= 7.15 ? '【pH ≤ 7.15 嚴重酸中毒】' : ''} ${flagVisual ? '【視力障礙/視野缺損】' : ''} ${flagComa ? '【中樞神經昏迷】' : ''} ${flagAKI ? '【腎衰竭/少尿】' : ''} ${ag > 24 ? '【陰離子間隙 > 24】' : ''} ${osmGap > 25 ? '【滲透壓間隙 > 25】' : ''}。</p>
+              <p>病患已觸發絕對透析切點：${ph <= 7.15 ? '【pH ≤ 7.15 嚴重酸中毒】' : ''} ${flagVisual ? '【視力障礙/視野缺損】' : ''} ${flagComa ? '【中樞神經昏迷】' : ''} ${flagAKI ? '【腎衰竭/少尿】' : ''} ${ag > 24 ? '【陰離子間隙 > 24】' : ''}。</p>
               <p class="font-semibold text-red-800">• 透析模式首選：間歇性血液透析 (Intermittent Hemodialysis, IHD)；若血行動力學極度不穩則考慮高流速 CRRT。</p>
               <p class="text-[11px] text-red-700">• 停止透析指標：代謝性酸中毒完全校正，且血中甲醇濃度 &lt; 20 mg/dL（或 Osm Gap 回歸正常 &lt; 10）。</p>
             </div>
           `;
         } else if (grade2D) {
-          extripBadge.innerText = 'EXTRIP: Grade 2D 建議透析';
+          extripBadge.innerText = 'EXTRIP: 酸中毒持續即需透析';
           extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-500 text-white';
           extripBox.innerHTML = `
             <div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded-xl text-xs space-y-1 text-amber-950">
-              <div class="font-bold">⚠️ EXTRIP Grade 2D 門檻：建議照會血液透析</div>
-              <p>病患酸中毒或滲透壓隙明顯升高 (pH ≤ 7.25 或 Osm Gap > 15)，若解毒劑治療後酸鹼度無法改善，應即刻啟動透析導管置放。</p>
+              <div class="font-bold">⚠️ 代謝性酸中毒：預先照會血液透析</div>
+              <p>pH &lt; 7.3：先給 ADH 抑制劑與碳酸氫鈉。依 EXTRIP，<b>給予支持療法與解毒劑後酸中毒仍持續</b>即為透析適應症；EXTRIP 未訂滲透壓間隙門檻。<a href="https://pubmed.ncbi.nlm.nih.gov/25493973/" target="_blank" rel="noopener" class="underline">PubMed</a></p>
             </div>
           `;
         } else {
@@ -1006,10 +1006,10 @@
                 <span>🛡️ Poka-Yoke 體重上限防呆截斷：</span>
                 <span class="font-mono text-emerald-950">計算基準 = ${cappedWt} kg ${wt > 100 ? '(已自動鎖定 100kg 上限保護)' : ''}</span>
               </div>
-              <p>• <strong>第 1 階段 (Loading)：</strong> <span class="font-black font-mono text-emerald-950 text-sm">${stage1} mg</span> (150 mg/kg) 加入 200 mL D5W，靜脈輸注 <strong>1 小時</strong>。</p>
-              <p>• <strong>第 2 階段：</strong> <span class="font-bold font-mono text-emerald-950">${stage2} mg</span> (50 mg/kg) 加入 500 mL D5W，靜脈輸注 <strong>4 小時</strong>。</p>
-              <p>• <strong>第 3 階段：</strong> <span class="font-bold font-mono text-emerald-950">${stage3} mg</span> (100 mg/kg) 加入 1000 mL D5W，靜脈輸注 <strong>16 小時</strong>。</p>
-              <p class="text-[11px] text-emerald-700 font-medium">總劑量：300 mg/kg 於 21 小時內輸注完成。若第 21 小時 ALT/AST 仍持續上升或 APAP 濃度未歸零，維持第 3 階段速率繼續輸注。</p>
+              <p>• <strong>第 1 階段 (Loading)：</strong> <span class="font-black font-mono text-emerald-950 text-sm">${stage1} mg</span> (150 mg/kg)，靜脈輸注 <strong>1 小時</strong>。</p>
+              <p>• <strong>第 2 階段：</strong> <span class="font-bold font-mono text-emerald-950">${stage2} mg</span> (50 mg/kg)，靜脈輸注 <strong>4 小時</strong>。</p>
+              <p>• <strong>第 3 階段：</strong> <span class="font-bold font-mono text-emerald-950">${stage3} mg</span> (100 mg/kg)，靜脈輸注 <strong>16 小時</strong>。</p>
+              <p class="text-[11px] text-emerald-700 font-medium">總劑量：300 mg/kg 於 21 小時內輸注完成。稀釋體積依院內規範與所用產品之中文仿單（低體重與限液者需調整）。第 3 階段結束時，若未同時符合停藥條件（APAP &lt; 10 mcg/mL、INR &lt; 2、AST/ALT 正常或自高點顯著下降、臨床狀況良好），維持第 3 階段速率繼續輸注。詳見 <a href="../acetaminophen/" class="underline">乙醯胺酚專頁</a>。</p>
             </div>
           </div>
         `;
@@ -1018,7 +1018,7 @@
         extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700';
         extripBox.innerHTML = `
           <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
-            EXTRIP 指引：當 APAP 血中濃度 &gt; 900 mg/L (5960 µmol/L) 合併代謝性酸中毒，或出現重度昏迷腦病變時，透析可加速母體藥物清除。血液透析期間 NAC 輸注速率需加倍（以彌補透析清除之 NAC）。
+            EXTRIP 指引：NAC 為主要治療，多數不需透析。僅用於極大量攝入且出現粒線體功能障礙（早期意識改變、嚴重代謝性酸中毒）者：未給 NAC 且濃度 &gt; 1000 mg/L；或有粒線體功能障礙且濃度 &gt; 700 mg/L（未給 NAC）／&gt; 900 mg/L（已給 NAC）。<a href="https://pubmed.ncbi.nlm.nih.gov/25133498/" target="_blank" rel="noopener" class="underline">PubMed</a>
           </div>
         `;
 
@@ -1139,7 +1139,7 @@
         extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700';
         extripBox.innerHTML = `
           <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
-            常規血液透析清除率低。少數脂溶性極高之有機磷農藥可評估活性碳血液灌洗 (Hemoperfusion)，但最關鍵救命核心仍為充分阿托品化與 PAM 早期投予。
+            血液灌流或透析僅有低品質證據，<b>不建議常規使用</b>；救命核心仍為充分阿托品化（PAM 為 AHA 2025 Class 2a，療效證據不一致）。詳見 <a href="../organophosphate/" class="underline">有機磷專頁</a>。
           </div>
         `;
 
@@ -1170,7 +1170,7 @@
 
       let planToxin = '';
       if (toxin === 'methanol') {
-        planToxin = `首選給予 Fomepizole ${(wt*15).toFixed(0)}mg (15mg/kg) IV 輸注 30 分鐘，併用 Leucovorin 50mg IV q4h；評估符合 EXTRIP Grade 1D/2D 緊急血液透析門檻，請腎臟科急置放洗腎導管。透析期間 Fomepizole 調整為 q4h 給藥。`;
+        planToxin = `首選給予 Fomepizole ${(wt*15).toFixed(0)}mg (15mg/kg) IV 輸注 30 分鐘，併用 Folic acid 或 Leucovorin 1–2 mg/kg IV q4–6h；評估符合 EXTRIP Grade 1D/2D 緊急血液透析門檻，請腎臟科急置放洗腎導管。透析期間 Fomepizole 調整為 q4h 給藥。`;
       } else if (toxin === 'cyanide') {
         planToxin = `首選給予 Hydroxocobalamin (Cyanokit) 5g IV 輸注 15 分鐘，100% 高濃度氧氣支持。防呆提醒：禁忌優先使用亞硝酸鈉。`;
       } else if (toxin === 'apap') {
@@ -1243,7 +1243,7 @@ ${planToxin}
         const maintFome = (wt * 10).toFixed(0);
         meds = `1. [處方藥囑 - 首選解毒劑] Fomepizole (Fomeject 1500mg/支) ${loadingFome} mg (15 mg/kg) in 100 mL D5W 或 0.9% NS IV drip run 30 min STAT
 2. [處方藥囑 - 維持劑量] Fomepizole ${maintFome} mg (10 mg/kg) IV drip run 30 min q12h (⚠️血液透析期間改為 q4h 給藥一次!)
-3. [處方藥囑 - 輔助代謝] Leucovorin 50 mg IV push STAT & q4h (加速甲酸分解)
+3. [處方藥囑 - 輔助代謝] Folic acid 或 Leucovorin 1-2 mg/kg IV q4-6h (加速甲酸分解)
 4. [處方藥囑 - 維持輸液] 0.9% Normal Saline 500 mL IV drip at 100 mL/hr`;
 
         labs = `1. [急件檢驗 STAT] Stat ABG, Lactate, 實測血清滲透壓 (Serum Osmolality), Na, K, Cl, Glucose, BUN, Cr, AST, ALT, 尿液常規 (草酸鈣結晶)
@@ -1277,9 +1277,9 @@ ${planToxin}
 
       } else if (toxin === 'apap') {
         const cappedWt = Math.min(wt, 100);
-        meds = `1. [處方藥囑 - 第1階段 Loading] N-acetylcysteine (NAC) ${(cappedWt*150).toFixed(0)} mg (150 mg/kg, 鎖定100kg上限) in 200 mL D5W IV drip run 1 hr STAT
-2. [處方藥囑 - 第2階段] NAC ${(cappedWt*50).toFixed(0)} mg (50 mg/kg) in 500 mL D5W IV drip run 4 hr
-3. [處方藥囑 - 第3階段] NAC ${(cappedWt*100).toFixed(0)} mg (100 mg/kg) in 1000 mL D5W IV drip run 16 hr
+        meds = `1. [處方藥囑 - 第1階段 Loading] N-acetylcysteine (NAC) ${(cappedWt*150).toFixed(0)} mg (150 mg/kg, 鎖定100kg上限) IV drip run 1 hr STAT (稀釋體積依院內規範)
+2. [處方藥囑 - 第2階段] NAC ${(cappedWt*50).toFixed(0)} mg (50 mg/kg) IV drip run 4 hr
+3. [處方藥囑 - 第3階段] NAC ${(cappedWt*100).toFixed(0)} mg (100 mg/kg) IV drip run 16 hr
 4. [防呆劑量提示] 🛡️體重以 ${cappedWt} kg 計算 (防範過量輸液與類過敏性休克反應)`;
 
         labs = `1. [急件檢驗 STAT] Stat APAP 血清濃度, AST, ALT, Total Bilirubin, PT/INR, BUN, Cr, Glucose, ABG, Lactate
@@ -1288,7 +1288,7 @@ ${planToxin}
         nursing = `1. [類過敏反應監控] 輸注第 1 階段時密切觀察有無皮疹、臉部潮紅、支氣管痙攣或低血壓
 2. [連續性給藥] 確保三階段藥物無縫交接，勿因等待檢驗中斷 NAC 輸注`;
 
-        procedures = `1. [器官評估] 若 APAP 濃度極高 (>900 mg/L) 合併酸中毒昏迷，評估 EXTRIP 透析 (透析中 NAC 速率加倍)
+        procedures = `1. [器官評估] 若極大量攝入且有粒線體功能障礙 (早期意識改變、嚴重代謝性酸中毒)，依 EXTRIP 評估透析 (已給 NAC 時濃度 >900 mg/L)
 2. [肝衰竭照會] 若 ALT/AST 翻倍且 INR > 2.0，急照會胃腸肝膽科與器官移植團隊評估急性肝衰竭 (ALF)`;
 
       } else if (toxin === 'methemoglobin') {
@@ -1331,7 +1331,7 @@ ${planToxin}
 2. [追蹤檢驗] 每 2-4 小時追蹤動脈血氧與酸鹼平衡`;
 
         nursing = `1. [氣道呼吸評估] 每 15 分鐘聽診肺音與抽吸氣道分泌物；停藥依據為「支氣管分泌物乾燥」，切勿單以心跳或瞳孔停藥!
-2. [接觸防護] 護理人員著防水隔離衣與雙層手套，執行徹底洗胃與皮膚除污，防範二次中毒`;
+2. [接觸防護] 護理人員著防水隔離衣與雙層手套，移除衣物並以肥皂清水徹底皮膚除污，防範二次中毒；洗胃僅限 1 小時內大量吞食且氣道已受保護者`;
 
         procedures = `1. [插管處置防呆] 若呼吸衰竭需插管，神經肌肉阻斷劑嚴禁優先使用 Succinylcholine (麻痺時間將延長數小時)!
 2. [動向與調度] 照會加護病房 (ICU) 收治；若遇群聚中毒致 Atropine/PAM 短缺，進線衛福部儲備網調撥`;
