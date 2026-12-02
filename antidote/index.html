@@ -526,7 +526,6 @@
                         </div>
                         <p class="text-purple-900 leading-relaxed">
                             • <strong>G6PD 缺乏禁用甲烯藍：</strong> 缺乏 NADPH 無法還原甲烯藍，反誘發急性溶血危象。<br>
-                            • <strong>毛地黃高血鉀禁用靜注鈣劑：</strong> 細胞內高鈣環境下給鈣可誘發心肌不可逆攣縮（Stone Heart）。<br>
                             • <strong>火場濃煙合併 CO 禁用亞硝酸鈉：</strong> 誘發 Met-Hb 會使全身血氧攜帶能力徹底崩潰。
                         </p>
                     </div>
@@ -1095,8 +1094,8 @@
           </div>
 
           <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-xl text-xs space-y-1">
-            <span class="font-bold text-red-900">⛔ 嚴禁防呆：毛地黃中毒高血鉀禁用靜脈注射鈣劑 (Calcium)！</span>
-            <p class="text-red-800">毛地黃會抑制 Na-K ATPase 導致細胞內高鈣。傳統靜脈注射氯化鈣/葡萄糖酸鈣可能誘發「石心 (Stone heart)」引起不可逆心肌強直攣縮！急性大量中毒合併血鉀 &gt; 5.5 mmol/L 並出現致命型心律不整，即為 DigiFab 的適應症（Micromedex；臺北榮總職業醫學及臨床毒物部 2023 同）。</p>
+            <span class="font-bold text-red-900">DigiFab 適應症</span>
+            <p class="text-red-800">急性大量中毒合併血鉀 &gt; 5.5 mmol/L 並出現致命型心律不整，即為 DigiFab 的適應症（Micromedex；臺北榮總職業醫學及臨床毒物部 2023 同）。</p>
           </div>
         `;
 
@@ -1180,7 +1179,7 @@
       } else if (toxin === 'methemoglobin') {
         planToxin = `給予 1% Methylene Blue ${(wt*1.5).toFixed(0)}mg (1.5mg/kg) 緩慢靜注 5 分鐘。若確認蠶豆症 (G6PD 缺乏) 則嚴禁使用，改採高劑量維他命 C 或換血評估。`;
       } else if (toxin === 'digoxin') {
-        planToxin = `評估給予 DigiFab 特異性抗體，注意嚴禁靜脈注射鈣劑 (防範 Stone Heart)。`;
+        planToxin = `評估給予 DigiFab 特異性抗體。`;
       } else if (toxin === 'organophosphate') {
         planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。`;
       }
@@ -1311,8 +1310,7 @@ ${planToxin}
         const digLevel = parseFloat(document.getElementById('digoxinLevel') ? document.getElementById('digoxinLevel').value : 4.5) || 4.5;
         const calcVials = Math.ceil((digLevel * wt) / 100);
         meds = `1. [處方藥囑 - 首選解毒劑] Digoxin-specific Fab (DigiFab 40mg/支) ${calcVials} 支 (心跳停止/未知劑量經驗給予 10-20 支) in 100 mL 0.9% NS IV drip 30 min STAT (心搏驟停時 IV push)
-2. [致命防呆攔截] ⛔高血鉀嚴禁給予 Calcium (葡萄糖酸鈣/氯化鈣)，防止心肌石心攣縮 (Stone Heart) 猝死!
-3. [降鉀處方] RI 10U + 50% Glucose 50 mL IV push; Sodium Bicarbonate 50 mEq IV; Lokelma 10g PO`;
+2. [降鉀處方] RI 10U + 50% Glucose 50 mL IV push; Sodium Bicarbonate 50 mEq IV; Lokelma 10g PO`;
 
         labs = `1. [急件檢驗 STAT] Stat Digoxin level, K+, Na+, Mg2+, Ca2+, BUN, Cr, 12-lead ECG STAT
 2. [檢驗追蹤觀念] 給予 DigiFab 後血中測得之 Digoxin 濃度為無效結合態，無法反映真實游離毒性，改以血鉀與心電圖為指標`;
