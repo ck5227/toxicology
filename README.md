@@ -40,5 +40,5 @@
 新增或變更 Tailwind class 後，請在專案根目錄執行，並提交產生的 CSS：
 
 ```sh
-npx --yes tailwindcss@3.4.17 -i ./assets/input.css -o ./assets/style.css --content "./*.html,./toxidrome/*.html,./antidote/*.html,./resus/*.html" --minify
+npx --yes tailwindcss@3.4.17 -i ./assets/input.css -o ./assets/style.css --content "./*.html,./*/index.html" --minify
 ```
