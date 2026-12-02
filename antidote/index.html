@@ -61,79 +61,74 @@
       -webkit-appearance: none; margin: 0;
     }
     input[type=number] { -moz-appearance: textfield; }
+
+    /* ===== 2026-12 外觀改版：比照首頁 ===== */
+    body { background-color: #f3f6f8; }
+    .tx-hero { background: radial-gradient(120% 140% at 50% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); color: #fff; text-align: center; padding: 1.6rem 1rem 1.9rem; position: relative; }
+    .tx-back { position: absolute; left: 1rem; top: .9rem; font-size: .8rem; color: #b9cdd4; }
+    .tx-back:hover { color: #e9c46a; }
+    .tx-brand { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; font-size: .78rem; letter-spacing: .08em; color: #b9cdd4;
+                border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .28rem .85rem .28rem .7rem; }
+    .tx-logo { font-weight: 900; font-size: .95rem; color: #fff; letter-spacing: .02em; }
+    .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-brand i { width: 1px; height: .9rem; background: rgba(255,255,255,.25); }
+    .tx-hero h1 { margin-top: .8rem; font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 700; color: #e9c46a; letter-spacing: .03em; line-height: 1.3; }
+    .tx-sub { margin-top: .45rem; font-size: .86rem; color: #c6d6db; }
+    .tx-hotline { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1rem; padding: .5rem .5rem .5rem 1rem; border-radius: 999px;
+                  background: rgba(255,255,255,.08); border: 1px solid rgba(233,196,106,.35); font-size: .8rem; color: #dbe6ea; }
+    .tx-hotline b { white-space: nowrap; font-family: ui-monospace, monospace; font-size: 1.05rem; color: #264653; background: #e9c46a; border-radius: 999px; padding: .2rem .8rem; }
+    .tx-hotline:hover { border-color: #e9c46a; }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+    .tx-panel { background: #fff; border: 1px solid #e2e8ec; border-radius: 14px; padding: .8rem 1rem; }
+    .tx-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: #64748b; }
+    .tx-key { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: 9px; border: 1px solid #e2e8ec; background: #f8fafc; color: #334155; transition: border-color .15s, background-color .15s; }
+    .tx-key:hover { border-color: #2a9d8f; background: #fff; }
+    .tx-kbd { font-family: ui-monospace, monospace; font-size: .7rem; font-weight: 700; color: #264653; background: #e3f2ef; border-radius: 5px; padding: .05rem .35rem; }
+    .tx-chip { padding: .4rem .8rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 600; transition: border-color .15s, background-color .15s, color .15s; }
+    .tx-chip:hover { border-color: #2a9d8f; color: #0f5e56; background: #f1f7f6; }
+    main .rounded-xl { border-radius: 14px; }
+    main .bg-white.shadow-sm { box-shadow: 0 1px 2px rgba(16,42,52,.05), 0 6px 18px -8px rgba(16,42,52,.10); border-color: #e2e8ec; }
+    .animate-pulse { animation: none; }
+    @media (max-width: 640px) { .tx-back { position: static; display: block; text-align: left; } .tx-hero { padding-top: .9rem; } .tx-hotline { flex-direction: column; gap: .4rem; padding: .6rem 1rem; border-radius: 16px; } .tx-hotline b { font-size: 1.25rem; padding: .25rem 1.1rem; } }
+    @media print { .tx-hero { background: #fff !important; color: #000; } .tx-hero h1 { color: #000; } .tx-hotline, .tx-back { display: none; } }
 </style>
 </head>
 <body class="text-gray-800 antialiased min-h-screen">
 
-<!-- Global Top Header -->
-<header class="bg-[#264653] text-white px-6 py-5 shadow-lg">
-    <div class="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-            <div class="flex items-center gap-3">
-                <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a] transition">← 回臨床毒物學精要 ToxWeb 總覽</a>
-                <span class="text-gray-500">|</span>
-                <span class="bg-red-600 text-white text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded shadow-sm">AI / CDSS 微型輔駕</span>
-            </div>
-            <h1 class="text-2xl md:text-3xl font-extrabold text-[#e9c46a] mt-2 tracking-tight">
-                急診罕見中毒決策副駕 ＆ 全國解毒劑儲備對標系統
-            </h1>
-            <p class="mt-1 text-gray-300 text-xs md:text-sm">
-                實證整合：<strong>Micromedex® (POISINDEX®)</strong> ｜ <strong>EXTRIP 體外血液清除指引</strong> ｜ <strong>衛生福利部全國解毒劑儲備網</strong>
-            </p>
-        </div>
-
-        <!-- 24H Stockpile Hotline Badge -->
-        <div class="bg-[#1d3a47] border border-[#2a9d8f]/50 p-3 rounded-xl flex items-center gap-3 shrink-0 self-stretch md:self-auto justify-between">
-            <div>
-                <div class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">北榮臨床毒藥物防治諮詢中心</div>
-                <div class="text-[11px] text-gray-200">衛福部全國解毒劑調度 24H 專線</div>
-                <a href="tel:0228717121" class="text-xl font-mono font-black text-amber-300 hover:underline">02-2871-7121</a>
-            </div>
-            <div class="h-9 w-9 rounded-full bg-red-600 flex items-center justify-center text-white text-base shadow">
-                ☎
-            </div>
-        </div>
-    </div>
+<header class="tx-hero">
+    <a href="../" class="tx-back">← 回臨床毒物學精要 ToxWeb 總覽</a>
+    <p class="tx-brand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>床邊決策工具</span></p>
+    <h1>急診罕見中毒決策副駕 ＆ 全國解毒劑儲備對標系統</h1>
+    <p class="tx-sub">Micromedex® (POISINDEX®) ｜ EXTRIP 體外血液清除指引 ｜ 衛生福利部全國解毒劑儲備網</p>
+    <a href="tel:0228717121" class="tx-hotline"><span>北榮臨床毒藥物防治諮詢中心 · 解毒劑調度 24H</span><b>02-2871-7121</b></a>
 </header>
-
-<!-- Compliance / Zero Egress Bar -->
-<div class="bg-[#1d3a47] text-gray-200 px-6 py-2.5 text-xs border-t border-[#264653]">
-    <div class="container mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
-        <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>🔒 本機端無狀態確定性運算：<b>零外網傳輸 (Zero Data Egress)</b>，完全符合醫療機構資安與個資法/HIPAA規範</span>
-        </div>
-        <div class="text-gray-300 text-[11px]">
-            作者：潘麒亘 醫師（中國醫藥大學附設醫院 急診部）
-        </div>
-    </div>
-</div>
+<p class="tx-note">在瀏覽器本機運算，輸入的資料不會傳送到任何伺服器 ｜ 作者：潘麒亘 醫師（中國醫藥大學附設醫院 急診部）</p>
 
 <!-- Main Application Workspace -->
 <main class="container mx-auto max-w-6xl p-4 md:p-6 space-y-6">
 
     <!-- Clinical & Educational Hotkeys Bar -->
-    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-[#1d3a47] text-white p-3.5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-3 text-xs border border-indigo-800/40">
+    <div class="tx-panel flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
-            <span class="bg-amber-400 text-slate-900 font-extrabold px-1.5 py-0.5 rounded text-[10px] tracking-wider uppercase shadow-xs">HOTKEYS</span>
-            <span class="font-bold text-amber-300">急診臨床 ＆ 重症教育快速鍵：</span>
+            
+            <span class="tx-label">快速鍵</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-            <button onclick="copyOrderSet()" class="bg-indigo-900/80 hover:bg-indigo-800 text-indigo-100 px-2.5 py-1 rounded-md border border-indigo-700/60 transition flex items-center gap-1.5 shadow-xs">
-                <kbd class="bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded font-bold border border-indigo-800">Alt+O</kbd>
+            <button onclick="copyOrderSet()" class="tx-key">
+                <kbd class="tx-kbd">Alt+O</kbd>
                 <span>秒開 HIS SOP 醫藥囑</span>
             </button>
-            <button onclick="copySBAR()" class="bg-teal-900/80 hover:bg-teal-800 text-teal-100 px-2.5 py-1 rounded-md border border-teal-700/60 transition flex items-center gap-1.5 shadow-xs">
-                <kbd class="bg-slate-950 text-teal-300 px-1.5 py-0.5 rounded font-bold border border-teal-800">Alt+S</kbd>
+            <button onclick="copySBAR()" class="tx-key">
+                <kbd class="tx-kbd">Alt+S</kbd>
                 <span>一鍵複製 SBAR 會診</span>
             </button>
-            <button onclick="toggleEduSection()" class="bg-purple-900/80 hover:bg-purple-800 text-purple-100 px-2.5 py-1 rounded-md border border-purple-700/60 transition flex items-center gap-1.5 shadow-xs">
-                <kbd class="bg-slate-950 text-purple-300 px-1.5 py-0.5 rounded font-bold border border-purple-800">Alt+E</kbd>
+            <button onclick="toggleEduSection()" class="tx-key">
+                <kbd class="tx-kbd">Alt+E</kbd>
                 <span>急診重症教學精要</span>
             </button>
-            <span class="text-slate-400 hidden lg:inline">|</span>
-            <span class="text-slate-300 hidden lg:inline text-[11px]">
-                <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700">Alt+1~6</kbd> 切換 6 大高危毒物
+            
+            <span class="hidden lg:inline text-[11px] text-slate-500">
+                <kbd class="tx-kbd">Alt+1~6</kbd> 切換 6 大高危毒物
             </span>
         </div>
     </div>
@@ -141,25 +136,25 @@
     <!-- Quick Case Presets -->
     <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="font-bold text-[#264653] flex items-center gap-2">
-            <span>⚡ 急診情境快速載入 (Presetted Cases)：</span>
+            <span class="tx-label">情境快速載入</span>
         </div>
         <div class="flex flex-wrap gap-2">
-            <button onclick="loadSampleCase('methanol')" class="px-3 py-1.5 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg border border-purple-200 font-semibold transition">
+            <button onclick="loadSampleCase('methanol')" class="tx-chip">
                 甲醇重度酸中毒 (Methanol)
             </button>
-            <button onclick="loadSampleCase('cyanide')" class="px-3 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded-lg border border-red-200 font-semibold transition">
+            <button onclick="loadSampleCase('cyanide')" class="tx-chip">
                 火場濃煙/氰化物 (Smoke/CN)
             </button>
-            <button onclick="loadSampleCase('apap')" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg border border-emerald-200 font-semibold transition">
+            <button onclick="loadSampleCase('apap')" class="tx-chip">
                 乙醯胺酚過量 (APAP 100kg上限)
             </button>
-            <button onclick="loadSampleCase('methemoglobin')" class="px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg border border-blue-200 font-semibold transition">
+            <button onclick="loadSampleCase('methemoglobin')" class="tx-chip">
                 變性血紅素 (Met-Hb + G6PD)
             </button>
-            <button onclick="loadSampleCase('digoxin')" class="px-3 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg border border-amber-200 font-semibold transition">
+            <button onclick="loadSampleCase('digoxin')" class="tx-chip">
                 毛地黃高血鉀 (DigiFab)
             </button>
-            <button onclick="loadSampleCase('organophosphate')" class="px-3 py-1.5 bg-teal-50 text-teal-700 hover:bg-teal-100 rounded-lg border border-teal-200 font-semibold transition">
+            <button onclick="loadSampleCase('organophosphate')" class="tx-chip">
                 有機磷危象 (Atropine+PAM)
             </button>
         </div>
@@ -217,7 +212,7 @@
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h2 class="text-sm font-bold text-[#264653] flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#e76f51]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2a9d8f]"></span>
                         2. 血液氣體與生化檢驗 (Lab Panels)
                     </h2>
                     <span class="text-[11px] text-slate-400 font-mono">確定性運算</span>
@@ -352,7 +347,7 @@
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h2 class="text-sm font-bold text-[#264653] flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2a9d8f]"></span>
                         3. 解毒劑專屬處方 ＆ 體重鎖定劑量 (Micromedex® POISINDEX®)
                     </h2>
                     <span id="badgeAntidoteCategory" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-purple-100 text-purple-800">
@@ -369,7 +364,7 @@
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h2 class="text-sm font-bold text-[#264653] flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2a9d8f]"></span>
                         4. EXTRIP 體外血液清除 / 緊急血液透析 (IHD/CRRT) 判定
                     </h2>
                     <span id="extripGradeBadge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700">
@@ -386,7 +381,7 @@
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h2 class="text-sm font-bold text-[#264653] flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2a9d8f]"></span>
                         5. 衛生福利部全國解毒劑儲備網 ｜ 在地調度網絡
                     </h2>
                     <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline font-medium">
@@ -425,29 +420,29 @@
             </div>
 
             <!-- 6. HIS SOP Medical Order Set (Ready-to-Paste Order Sets) -->
-            <div id="orderSetBox" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-5 rounded-xl shadow-xl text-white space-y-3 border border-indigo-700/50 no-print">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-indigo-800/60 pb-3">
+            <div id="orderSetBox" class="bg-gradient-to-r from-[#264653] to-[#1d3a47] p-5 rounded-xl shadow-lg text-white space-y-3 no-print">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#2a9d8f]/30 pb-3">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="bg-amber-400 text-slate-950 text-[10px] px-2 py-0.5 rounded font-black tracking-wider uppercase">HIS FAST-ORDER</span>
+                            
                             <h3 class="text-base font-bold text-white flex items-center gap-2">
-                                <span>⚡ 6. 急診重症 SOP 醫藥囑套裝 (Ready-to-Paste Order Sets)</span>
+                                <span>6. 急診重症 SOP 醫藥囑套裝 (Ready-to-Paste Order Sets)</span>
                             </h3>
                         </div>
-                        <p class="text-xs text-indigo-200 mt-1">
+                        <p class="text-xs text-slate-300 mt-1">
                             包含精算解毒劑輸注、追蹤檢驗、急診重症監測、A-line/洗腎導管備品與加護病房收治動向，減少急診繁瑣開囑浪費時間
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="copyOrderSet()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow flex items-center gap-1.5 border border-indigo-400/30">
-                            <kbd class="bg-indigo-950 px-1.5 py-0.5 rounded text-[10px] text-amber-300 font-bold">Alt+O</kbd>
+                        <button onclick="copyOrderSet()" class="bg-[#2a9d8f] hover:bg-[#207c70] text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow flex items-center gap-1.5">
+                            <kbd class="bg-[#16303a] px-1.5 py-0.5 rounded text-[10px] text-amber-300 font-bold">Alt+O</kbd>
                             <span>一鍵複製 HIS 醫藥囑</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="relative">
-                    <textarea id="orderSetText" rows="6" readonly class="w-full bg-slate-950/80 border border-indigo-800 rounded-lg p-3 text-xs font-mono text-indigo-100 focus:outline-none select-all leading-relaxed"></textarea>
+                    <textarea id="orderSetText" rows="6" readonly class="w-full bg-slate-950/80 border border-[#2a9d8f]/40 rounded-lg p-3 text-xs font-mono text-slate-100 focus:outline-none select-all leading-relaxed"></textarea>
                     <div id="orderCopyToast" class="hidden absolute top-2 right-2 bg-emerald-500 text-white text-[11px] px-3 py-1 rounded-md font-bold shadow-lg animate-bounce">
                         ✓ 醫藥囑套裝已複製！可直接貼入 HIS 開囑系統
                     </div>
@@ -459,7 +454,7 @@
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#2a9d8f]/30 pb-3">
                     <div>
                         <h3 class="text-base font-bold text-[#e9c46a] flex items-center gap-2">
-                            <span>📋 7. 急診標準 SBAR 急會診單 (跨專科/毒物科/腎臟科)</span>
+                            <span>7. 急診標準 SBAR 急會診單 (跨專科/毒物科/腎臟科)</span>
                         </h3>
                         <p class="text-xs text-slate-300 mt-0.5">即時彙整病患生理數據、確定性代碼運算、解毒劑劑量與透析決策</p>
                     </div>
@@ -486,14 +481,14 @@
             <div id="eduSection" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4 transition duration-300">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h3 class="text-sm font-bold text-[#264653] flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-                        <span>🎓 8. 急診重症臨床教育精要 ＆ 致命陷阱 (Educational Pearls & Pitfalls)</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2a9d8f]"></span>
+                        <span>8. 急診重症臨床教育精要 ＆ 致命陷阱 (Educational Pearls & Pitfalls)</span>
                     </h3>
-                    <span class="text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold">教學 ＆ 重症雙軸</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-[#e3f2ef] text-[#0f5e56] font-bold">教學 ＆ 重症雙軸</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div class="p-3 bg-red-50/80 rounded-lg border border-red-200 space-y-1">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 border-l-4 border-l-[#2a9d8f] space-y-1">
                         <div class="font-bold text-red-950 flex items-center gap-1">
                             <span>🫁 氣道與通氣代償陷阱 (RSI in Severe Acidosis)</span>
                         </div>
@@ -502,7 +497,7 @@
                         </p>
                     </div>
 
-                    <div class="p-3 bg-amber-50/80 rounded-lg border border-amber-200 space-y-1">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 border-l-4 border-l-[#2a9d8f] space-y-1">
                         <div class="font-bold text-amber-950 flex items-center gap-1">
                             <span>🫀 毒性休克與毒物葉克膜 (Toxicology ECLS / VA-ECMO)</span>
                         </div>
@@ -511,7 +506,7 @@
                         </p>
                     </div>
 
-                    <div class="p-3 bg-blue-50/80 rounded-lg border border-blue-200 space-y-1">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 border-l-4 border-l-[#2a9d8f] space-y-1">
                         <div class="font-bold text-blue-950 flex items-center gap-1">
                             <span>🩸 體外血液清除原則 (EXTRIP & Antidote Clearance)</span>
                         </div>
@@ -520,7 +515,7 @@
                         </p>
                     </div>
 
-                    <div class="p-3 bg-purple-50/80 rounded-lg border border-purple-200 space-y-1">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 border-l-4 border-l-[#2a9d8f] space-y-1">
                         <div class="font-bold text-purple-950 flex items-center gap-1">
                             <span>🛡️ Poka-Yoke 藥理禁忌機轉 (Mechanism Defense)</span>
                         </div>
