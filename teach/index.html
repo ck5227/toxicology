@@ -114,6 +114,12 @@
     .kpi-number { font-size: 2rem; font-weight: 700; color: #e9c46a; line-height: 1.2; }
     .kpi-label { font-size: .9rem; margin-top: .3rem; color: #f0f4f8; }
 
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
     @media print {
         header a, footer, .tc-foot, .tc-q { display: none !important; }
         body { background: #fff; }
@@ -124,9 +130,10 @@
 </head>
 <body>
 
-<header class="bg-[#264653] text-white p-6 shadow-lg">
+<header class="tx-subhero text-white p-6">
     <div class="container mx-auto max-w-6xl">
         <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>教學</span></p>
         <h1 class="text-2xl md:text-3xl font-bold text-[#e9c46a] mt-2">常見急性中毒一分鐘翻轉教學檢核卡</h1>
         <p class="mt-2 text-gray-300">12 套 —— <b class="text-[#e9c46a]">學員先提案，主治醫師逐項檢核與提問，再翻開重點核對</b></p>
     </div>

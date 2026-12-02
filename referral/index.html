@@ -148,13 +148,23 @@
     .rf-jump.off { opacity: 0; pointer-events: none; }
     @media (min-width: 1024px) { .rf-jump { display: none; } }
     .rf-links a { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
 </style>
 </head>
 <body>
 
-<header class="bg-[#264653] text-white p-6 shadow-lg">
+<header class="tx-subhero text-white p-6">
     <div class="container mx-auto max-w-6xl">
         <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>床邊決策工具</span></p>
         <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">外院轉診預警檢核表</h1>
         <p class="mt-2 text-gray-300">供急診專科護理師 (NP) 接聽外院中毒轉診電話時使用 —— <b class="text-[#e9c46a]">病人未到，解毒劑與知識先到位</b>。</p>
     </div>
@@ -308,7 +318,7 @@
           note: ['到院前備妥 PPE，先移除衣物、皮膚除污再進急救室', '插管勿用 Succinylcholine，選 Rocuronium 等非去極化肌鬆劑'] },
         { id: 'pq',   name: '巴拉刈', link: '../#pesticide-poisoning',
           prep: [],
-          ecr:  ['血液灌流'],
+          ecr:  ['血液灌流：理想在攝入後 2–4 小時內開始，24 小時內仍可考慮（ISCCM 2026）—— 預先聯絡'],
           note: ['勿常規給高濃度氧：維持可接受之最低血氧（SpO₂ 88–92%）', '本身具腐蝕性，注意口腔與腸胃道黏膜損傷', '所有個案皆需加護病房'] },
         { id: 'glu',  name: '固殺草', link: '../#pesticide-poisoning',
           prep: [],
@@ -328,7 +338,7 @@
           note: ['到院立即 ECG：QRS > 100 ms、aVR 末端 R 波 > 3 mm', '絕對避免 Flumazenil 與 Physostigmine'] },
         { id: 'ccb',  name: '鈣離子阻斷劑／β 阻斷劑', link: '../ccb-betablocker/',
           prep: ['升壓劑（Norepinephrine 等）', '高劑量胰島素 (HIE) 與葡萄糖', '10% Calcium chloride 或 Calcium gluconate', 'Glucagon（β 阻斷劑之心搏過緩或低血壓）'],
-          ecr:  ['頑固性休克考慮 ECMO；血液透析僅對 Atenolol、Sotalol 有幫助'],
+          ecr:  ['頑固性休克考慮 ECMO；血液透析僅對 Atenolol、Nadolol、Sotalol 可考慮'],
           note: ['嚴重中毒的心搏過緩，Atropine 通常無效'] },
         { id: 'dig',  name: '毛地黃', link: '../digoxin/',
           prep: ['Digoxin immune Fab (DigiFab)'],

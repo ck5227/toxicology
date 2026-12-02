@@ -147,25 +147,29 @@
         color: #134e4a; border-radius: 0 .5rem .5rem 0;
     }
     .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
 </style>
 </head>
 <body class="text-gray-800">
 
-<header class="bg-[#264653] text-white px-6 py-5 shadow-lg">
+<header class="tx-subhero text-white px-6 py-5">
     <div class="container mx-auto max-w-6xl">
         <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>床邊決策工具</span></p>
         <h1 class="text-2xl md:text-3xl font-bold text-[#e9c46a] mt-2">Toxidrome 鑑別工具</h1>
         <p class="mt-1 text-gray-300 text-sm">依生命徵象與理學檢查比對中毒症候群 ｜ 查詢與教學兩用</p>
     </div>
 </header>
 
-<div class="bg-[#1d3a47] text-gray-200 px-6 py-2.5 text-xs">
-    <div class="container mx-auto max-w-6xl flex flex-wrap gap-x-5 gap-y-1">
-        <span>🔒 所有判讀與計算<b class="text-[#e9c46a]">完全在你的瀏覽器內完成</b>，不傳送、不儲存任何資料</span>
-        <span>👨‍⚕️ 僅供醫療專業人員教育參考，不得取代臨床判斷</span>
-        <span>🚫 請勿輸入任何可識別病人身分的資訊</span>
-    </div>
-</div>
+<p class="tx-note">所有判讀與計算在瀏覽器本機完成，不傳送、不儲存任何資料 ｜ 僅供醫療專業人員教育參考，不得取代臨床判斷 ｜ 請勿輸入可識別病人身分的資訊</p>
 
 <main class="container mx-auto max-w-6xl p-4 md:p-6">
 
@@ -630,7 +634,7 @@ const TOXIDROMES = [
     mnemonic:'DUMBBELS / SLUDGE',
     agents:'有機磷、胺基甲酸鹽、神經毒劑 (Sarin, VX)、部分毒菇',
     key:'<b>大量分泌物</b>與<b>腸蠕動亢進</b>是與鴉片區分的關鍵（兩者都會瞳孔縮小）。',
-    treat:'<b>Atropine 滴定至呼吸道分泌物減少</b>（不是看心跳）、<b>Pralidoxime (PAM)</b> 持續輸注。插管<b>禁用 Succinylcholine</b>。',
+    treat:'<b>Atropine</b> 滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善（AHA 2025）；<b>Pralidoxime (PAM)</b> 為 Class 2a，療效證據不一致。插管<b>禁用 Succinylcholine</b>。',
     link:'../#pesticide-poisoning',
     p:{ hr:{v:['brady'],w:2}, bp:{v:['hypo','normal'],w:1}, rr:{v:['tachypnea','severe_tachypnea'],w:1},
         temp:{v:['normal'],w:1}, pupil:{v:['pinpoint','miosis'],w:3},
@@ -706,7 +710,7 @@ const TOXIDROMES = [
     mnemonic:'耳鳴 + 過度換氣 + 混合性酸鹼失衡',
     agents:'阿斯匹靈、含水楊酸的外用製劑、冬綠油 (methyl salicylate)',
     key:'<b>顯著過度換氣</b>合併<b>發燒與多汗</b>，瞳孔正常。診斷靠血中濃度與血氣，不是理學檢查。',
-    treat:'<b>碳酸氫鈉</b>（血液與尿液鹼化）、補鉀、大量輸液；嚴重者<b>血液透析</b>。<b>插管有風險</b>（會中斷代償性過度換氣）。',
+    treat:'<b>碳酸氫鈉</b>（血液與尿液鹼化）、補鉀、適當輸液（<b>避免體液過載</b>，肺水腫時尤其危險）；嚴重者<b>血液透析</b>。<b>插管有風險</b>（會中斷代償性過度換氣）。',
     link:'../#pharmaceutical-poisoning',
     p:{ hr:{v:['tachy'],w:2}, bp:{v:['normal','hypo'],w:1}, rr:{v:['severe_tachypnea','tachypnea'],w:3},
         temp:{v:['fever','hyperthermia'],w:2}, pupil:{v:['normal'],w:1},
@@ -1151,10 +1155,10 @@ function calcSG() {
                 '<p class="text-sm"><b>Methylene Blue（甲基藍）1–2 mg/kg IV，數分鐘內緩慢推注。</b></p>' +
                 '<p class="text-sm mt-1"><b>⚠ 劑量的弔詭之處：只有低濃度有效。</b>' +
                 '低濃度甲基藍把 Fe³⁺ 還原回 Fe²⁺；<b>高濃度反而會把 Fe²⁺ 氧化成 Fe³⁺，製造出更多 MetHb</b>。' +
-                '所以「沒效就再加量」在這裡是錯的 —— 反應不佳時應重新檢視診斷與禁忌症，而不是盲目加量。</p>' +
+                '依 AHA 2025，必要時可每小時重複，<b>總量上限 5–7 mg/kg</b>；超過上限反而可能製造更多 MetHb。反應不佳時應先重新檢視診斷與禁忌症，而不是無上限加量。</p>' +
                 '<p class="text-sm mt-1"><b>禁忌症：</b>絕對 —— 對甲基藍過敏、嚴重腎功能不全。' +
-                '相對 —— <b>G6PD 缺乏（蠶豆症）</b>，可能導致嚴重溶血與 Heinz body anemia；' +
-                '重度蠶豆症患者應權衡利弊，或改用<b>輸血、換血、高壓氧</b>。</p>' +
+                '<b>G6PD 缺乏（蠶豆症）禁用</b>，可能導致嚴重溶血與 Heinz body anemia；' +
+                '可改用<b>維生素 C</b>（AHA 2025 Class 2b，限 Methylene blue 不能使用時），或考慮輸血、換血、高壓氧。</p>' +
                 '<p class="text-sm mt-1">給藥後尿液與體液會呈藍綠色，是暫時性的正常現象，先跟家屬說明可避免不必要的驚慌。</p>');
         }
     }
@@ -1227,7 +1231,7 @@ const SILENT = [
     ['鵝膏蕈毒', '延遲性腹瀉後有<b>假性恢復期</b>，此時肝損傷仍在進行', '肝功能連續追蹤、INR', 'Silibinin、NAC、PCN；評估肝移植', '../#plant-animal-poisoning'],
     ['巴拉刈', '口腔潰瘍；早期胸部影像可正常', '尿液 dithionite 試驗、連續胸部影像', '避免高濃度氧、脈衝療法、血液灌流', '../#pesticide-poisoning'],
     ['Superwarfarin', '出血可延遲數天才出現；半衰期數週至數月', 'INR（需追蹤數週）', '長期口服維他命 K；大出血用 PCC/FFP', '../#pharmaceutical-poisoning'],
-    ['緩釋型 CCB／B-blocker', '可延遲 12–24 小時才急速惡化', '連續 ECG 與血壓監測、血糖（CCB 高血糖、BB 低血糖）', 'HIDT、鈣鹽、Glucagon', '../#pharmaceutical-poisoning'],
+    ['緩釋型 CCB／B-blocker', '可延遲 12–24 小時才急速惡化', '連續 ECG 與血壓監測、血糖（CCB 高血糖、BB 低血糖）', '升壓劑、HIDT、鈣鹽、Glucagon（BB）', '../ccb-betablocker/'],
     ['鋰鹽（慢性）', '神經症狀與血中濃度<b>不平行</b>', '血中濃度 + 腎功能', '輸液、血液透析', '../#pharmaceutical-poisoning'],
     ['Digoxin（慢性）', '血中濃度可落在「治療範圍」但已有嚴重毒性', 'K⁺、ECG（雙向性心室頻脈）', 'Digoxin-Fab', '../#pharmaceutical-poisoning']
 ];
@@ -1266,7 +1270,7 @@ const CASES = [
         bowel:'hyperactive', mental:'coma', urinary:'incontinence', tone:'fasciculation', secretion:'bronchorrhea' },
     answer:'膽鹼症候群 —— 有機磷中毒',
     teach:'<b>Atropine 依 AHA 2025 滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善，臨床上以肺部聽診乾淨最直接。</b>劑量不足是臨床最常見的錯誤 —— ' +
-          '成人首劑 1–2 mg IV，無效就把劑量加倍、每 5 分鐘重複，總量可能需要數百毫克。同時給 <b>PAM</b> 對抗菸鹼樣症狀。' +
+          '成人首劑 1–2 mg IV，無效就把劑量加倍、每 5 分鐘重複，總量可能需要數百毫克。可考慮給 <b>PAM</b> 對抗菸鹼樣症狀（AHA 2025 Class 2a，療效證據不一致）。' +
           '需要插管時<b>絕對避免 Succinylcholine</b>（作用會被顯著延長）。' +
           '危象緩解後仍須監測 24–96 小時，警覺<b>間期症候群</b>。'
 },

@@ -92,13 +92,23 @@
     .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
     .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
             padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
 </style>
 </head>
 <body class="text-gray-800">
 
-<header class="bg-[#264653] text-white p-6 shadow-lg">
+<header class="tx-subhero text-white p-6">
     <div class="container mx-auto max-w-4xl">
         <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
         <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">雪卡毒素 (Ciguatera) 中毒</h1>
         <p class="mt-2 text-gray-300">症狀<b class="text-[#e9c46a]">延遲出現</b>，治療完全依賴症狀治療與支持性療法</p>
     </div>
