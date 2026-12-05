@@ -247,6 +247,7 @@
         margin: .25rem 0 .65rem; text-transform: uppercase;
     }
     .tx-tools { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); margin-bottom: 3rem; }
+    @media (min-width: 900px) { .tx-tools { grid-template-columns: repeat(3, 1fr); } }
     .tx-tools a {
         display: flex; flex-direction: column; gap: .3rem;
         background: #fff; border: 1px solid var(--tx-line); border-radius: 14px; padding: 1rem 1.1rem 1.05rem;
@@ -353,10 +354,15 @@
             <b>Toxidrome 互動鑑別</b>
             <span>輸入生命徵象、瞳孔、皮膚、腸蠕動與肌張力。含陰離子／滲透壓／飽和度間隙即時計算。</span>
         </a>
+        <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" style="--c:#c27c0e">
+            <small>解毒劑 · 官方網站 ↗</small>
+            <b>全國解毒劑儲備網</b>
+            <span>衛福部官方網站：各醫院解毒劑庫存、最近醫院查詢與治療指引。北榮毒物諮詢 24H：02-2871-7121。</span>
+        </a>
         <a href="antidote/" style="--c:#c27c0e">
             <small>解毒劑 · CDSS</small>
-            <b>全國解毒劑儲備網</b>
-            <span>衛福部儲備網 (北榮 24H: 02-2871-7121)、Micromedex 體重劑量與 EXTRIP 透析門檻。</span>
+            <b>解毒劑 CDSS 決策副駕</b>
+            <span>依體重試算解毒劑劑量、陰離子／滲透壓間隙與 EXTRIP 透析門檻，並對照儲備網調度條件。</span>
         </a>
         <a href="referral/" style="--c:#e76f51">
             <small>NP 前哨</small>
@@ -2723,7 +2729,7 @@
                 <h3 class="font-bold text-xl text-[#2a9d8f] mb-4 text-center">推薦網站</h3>
                 <ul class="space-y-3">
                     <li><a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Micromedex (Poisindex)</a></li>
-                    <li><a href="https://www.pcc-vghtpe.tw/antidote/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">解毒劑儲備網</a></li>
+                    <li><a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">解毒劑儲備網</a></li>
                     <li><a href="https://www.toxconsult.org.tw/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">台灣急診醫學會毒藥物諮詢</a></li>
                 </ul>
             </div>
@@ -2745,7 +2751,8 @@
             <p class="tx-foot-brand">臨床毒物學精要 <span class="text-gray-400 font-normal">｜</span> Tox<b>Web</b></p>
             <nav class="tx-foot-links" aria-label="床邊工具">
                 <a href="toxidrome/">Toxidrome 互動鑑別</a>
-                <a href="antidote/">全國解毒劑儲備網</a>
+                <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener">全國解毒劑儲備網（官方）</a>
+                <a href="antidote/">解毒劑 CDSS 決策副駕</a>
                 <a href="referral/">外院轉診預警檢核表</a>
                 <a href="sop/">三階協同 SOP 指引</a>
                 <a href="teach/">翻轉教學檢核卡</a>
