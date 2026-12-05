@@ -189,6 +189,9 @@ def site_checks():
             months = (TODAY.year - d.year) * 12 + TODAY.month - d.month
             if months >= REVIEW_MONTHS:
                 issues.append(("超過 %d 個月未複核" % REVIEW_MONTHS, rel, "最後更新 %s" % d.isoformat()))
+            v = re.search(r"頁面最後更新：(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日", t)
+            if v and datetime.date(int(v.group(1)), int(v.group(2)), int(v.group(3))) != d:
+                issues.append(("更新日期不一致", rel, "頁面寫 %s 年 %s 月 %s 日，但 dateModified 為 %s" % (v.group(1), v.group(2), v.group(3), d.isoformat())))
     # 3. 站內連結
     for rel, t in texts.items():
         base = os.path.dirname(os.path.join(SITE, rel))
