@@ -115,7 +115,7 @@ PAGE = '''<!DOCTYPE html>
   "url": "https://ck5227.github.io/toxicology/teach/",
   "inLanguage": "zh-Hant",
   "description": "急性中毒床邊翻轉教學檢核卡 12 套：學員 SBAR 提案四要素檢核、主治醫師提問、重點核對。",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-06",
   "isPartOf": { "@type": "WebSite", "name": "臨床毒物學精要", "alternateName": "ToxWeb", "url": "https://ck5227.github.io/toxicology/" },
   "author": {
     "@type": "Person", "name": "潘麒亘", "jobTitle": "毒物及急診專科醫師",
