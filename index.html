@@ -247,7 +247,6 @@
         margin: .25rem 0 .65rem; text-transform: uppercase;
     }
     .tx-tools { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); margin-bottom: 3rem; }
-    @media (min-width: 900px) { .tx-tools { grid-template-columns: repeat(3, 1fr); } }
     .tx-tools a {
         display: flex; flex-direction: column; gap: .3rem;
         background: #fff; border: 1px solid var(--tx-line); border-radius: 14px; padding: 1rem 1.1rem 1.05rem;
@@ -349,11 +348,6 @@
 
     <p class="tx-eyebrow">工具與教學</p>
     <nav class="tx-tools" aria-label="工具與教學">
-        <a href="toxidrome/" style="--c:#2a9d8f">
-            <small>鑑別</small>
-            <b>Toxidrome 互動鑑別</b>
-            <span>輸入生命徵象、瞳孔、皮膚、腸蠕動與肌張力。含陰離子／滲透壓／飽和度間隙即時計算。</span>
-        </a>
         <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" style="--c:#c27c0e">
             <small>解毒劑 · 官方網站 ↗</small>
             <b>全國解毒劑儲備網</b>
@@ -440,10 +434,16 @@
                 </ul>
             </div>
         </div>
-        <a href="https://ck5227.github.io/xocova-ddi/" target="_blank" rel="noopener" class="block mt-8 bg-white border-l-4 border-[#264653] rounded-lg shadow-md p-5 hover:shadow-xl transition-shadow">
+        <div class="grid md:grid-cols-2 gap-4 mt-8">
+        <a href="toxidrome/" class="block bg-white border-l-4 border-[#2a9d8f] rounded-lg shadow-md p-5 hover:shadow-xl transition-shadow">
+            <h3 class="font-bold text-lg text-[#264653]">🔍 互動工具：Toxidrome 互動鑑別 →</h3>
+            <p class="text-sm text-gray-600 mt-1">輸入生命徵象、瞳孔、皮膚、腸蠕動與肌張力，比對中毒症候群。含陰離子／滲透壓／飽和度間隙即時計算。</p>
+        </a>
+        <a href="https://ck5227.github.io/xocova-ddi/" target="_blank" rel="noopener" class="block bg-white border-l-4 border-[#264653] rounded-lg shadow-md p-5 hover:shadow-xl transition-shadow">
             <h3 class="font-bold text-lg text-[#264653]">💊 相關工具：Xocova（舒冠效）藥物交互作用查詢 →</h3>
             <p class="text-sm text-gray-600 mt-1">強效 CYP3A 抑制劑；與 triazolam、麥角類、simvastatin 等併用可造成鎮靜、血管痙攣、橫紋肌溶解等中毒表現。可依藥名、商品名或分類快速查詢禁忌與注意藥物。</p>
         </a>
+        </div>
     </section>
 
     <section id="important-gaps" class="mb-12 main-content-section">
