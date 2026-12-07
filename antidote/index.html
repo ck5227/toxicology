@@ -103,8 +103,17 @@
 </header>
 <p class="tx-note">在瀏覽器本機運算，輸入的資料不會傳送到任何伺服器 ｜ 作者：潘麒亘 醫師（中國醫藥大學附設醫院 急診部）</p>
 
+<!-- 2026-12-08 安全暫停：試算與 HIS／SBAR 輸出停用（輸入欄位會被範例值／預設值覆蓋的錯誤，修正前不開放）。恢復方式：移除本段公告、下方 style，並把 script 內 TX_PAUSED 改為 false。 -->
+<style>main.tx-paused > *:not(footer) { display: none !important; }</style>
+<div id="txPauseNotice" role="alert" style="max-width:72rem;margin:1rem auto 0;padding:1rem 1.25rem;border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d;border-radius:.75rem;font-size:.95rem;line-height:1.7">
+    <p style="font-weight:800;font-size:1.05rem">本工具暫停使用（2026 年 12 月 8 日）</p>
+    <p>發現輸入錯誤：重新計算時，手動輸入的數值（例如 Digoxin 濃度）會被換回範例值，空白欄位也會被帶入預設值。修正前已停用試算、HIS 醫藥囑與 SBAR 的產生及複製。</p>
+    <p><strong>若先前曾用本工具產生 HIS 醫藥囑或 SBAR，請對照病人原始資料重新核對。</strong></p>
+    <p>解毒劑劑量與調度請直接聯絡：北榮臨床毒藥物防治諮詢中心 24H <a href="tel:0228717121" style="font-weight:800;text-decoration:underline">02-2871-7121</a>，或查閱 Micromedex 與本站各論。</p>
+</div>
+
 <!-- Main Application Workspace -->
-<main class="container mx-auto max-w-6xl p-4 md:p-6 space-y-6">
+<main class="container mx-auto max-w-6xl p-4 md:p-6 space-y-6 tx-paused">
 
     <!-- Clinical & Educational Hotkeys Bar -->
     <div class="tx-panel flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -574,7 +583,9 @@
 
 <!-- Calculation & Decision Engine Script -->
 <script>
+    const TX_PAUSED = true; // 安全暫停開關
     function loadSampleCase(type) {
+      if (TX_PAUSED) return;
       if (type === 'methanol') {
         document.getElementById('toxin').value = 'methanol';
         document.getElementById('weight').value = '65';
@@ -670,6 +681,7 @@
     }
 
     function calculate() {
+      if (TX_PAUSED) return;
       const wt = Math.max(1, parseFloat(document.getElementById('weight').value) || 60);
       const age = parseFloat(document.getElementById('age').value) || 45;
       const ph = parseFloat(document.getElementById('ph').value) || 7.40;
@@ -1207,6 +1219,7 @@ ${planToxin}
     }
 
     function copySBAR() {
+      if (TX_PAUSED) return;
       const sbarEl = document.getElementById('sbarText');
       sbarEl.select();
       navigator.clipboard.writeText(sbarEl.value).then(() => {
@@ -1353,6 +1366,7 @@ ${procedures}
     }
 
     function copyOrderSet() {
+      if (TX_PAUSED) return;
       const orderEl = document.getElementById('orderSetText');
       orderEl.select();
       navigator.clipboard.writeText(orderEl.value).then(() => {
