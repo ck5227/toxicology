@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>急診罕見中毒決策副駕 ＆ 全國解毒劑儲備對標系統 — 臨床毒物學精要 ToxWeb</title>
-<meta name="description" content="急診罕見致命中毒微型臨床決策支援系統 (Taiwan Antidote CDSS)：結合衛生福利部全國解毒劑儲備網責任調度、Micromedex (POISINDEX) 體重鎖定給藥劑量、EXTRIP 體外血液清除與透析指引。純前端本機端安全運算，一鍵產出標準化 SBAR 急會診單。">
+<meta name="description" content="急診罕見致命中毒微型臨床決策支援系統 (Taiwan Antidote CDSS)：結合衛生福利部全國解毒劑儲備網責任調度、依體重試算解毒劑劑量、EXTRIP 體外血液清除與透析指引。純前端本機端安全運算，一鍵產出標準化 SBAR 急會診單。">
 <meta name="author" content="潘麒亘 醫師">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tox.tw/antidote/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
 <meta property="og:title" content="急診罕見中毒決策副駕 ＆ 全國解毒劑儲備對標系統">
-<meta property="og:description" content="對標衛福部全國解毒劑儲備網、Micromedex 及 EXTRIP 指引。零外網傳輸、100% 院內本機離線運算。">
+<meta property="og:description" content="對標衛福部全國解毒劑儲備網及 EXTRIP 指引。零外網傳輸、100% 院內本機離線運算。">
 <meta property="og:url" content="https://tox.tw/antidote/">
 <meta property="og:locale" content="zh_TW">
 
@@ -98,7 +98,7 @@
     <a href="../" class="tx-back">← 回臨床毒物學精要 ToxWeb 總覽</a>
     <p class="tx-brand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>床邊決策工具</span></p>
     <h1>急診罕見中毒決策副駕 ＆ 全國解毒劑儲備對標系統</h1>
-    <p class="tx-sub">Micromedex® (POISINDEX®) ｜ EXTRIP 體外血液清除指引 ｜ 衛生福利部全國解毒劑儲備網</p>
+    <p class="tx-sub">EXTRIP 體外血液清除指引 ｜ 衛生福利部全國解毒劑儲備網</p>
     <a href="tel:0228717121" class="tx-hotline"><span>北榮臨床毒藥物防治諮詢中心 · 解毒劑調度 24H</span><b>02-2871-7121</b></a>
 </header>
 <p class="tx-note">在瀏覽器本機運算，輸入的資料不會傳送到任何伺服器 ｜ 作者：潘麒亘 醫師（中國醫藥大學附設醫院 急診部）</p>
@@ -301,7 +301,7 @@
 
         </div>
 
-        <!-- Right Column: Deterministic Gaps, Micromedex Doses, EXTRIP, MOHW Stockpile & SBAR (7 cols) -->
+        <!-- Right Column: Deterministic Gaps, Doses, EXTRIP, MOHW Stockpile & SBAR (7 cols) -->
         <div class="lg:col-span-7 space-y-5" id="txResults">
             <div id="txIncomplete" role="status" style="padding:1rem 1.25rem;border:2px dashed #94a3b8;background:#f8fafc;color:#334155;border-radius:.75rem;font-size:.9rem;line-height:1.7">
                 <p style="font-weight:800">尚未產生試算</p>
@@ -358,12 +358,12 @@
                 </div>
             </div>
 
-            <!-- Micromedex Prescription & Poka-Yoke Panel -->
+            <!-- Prescription & Poka-Yoke Panel -->
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h2 class="text-sm font-bold text-[#264653] flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#2a9d8f]"></span>
-                        3. 解毒劑專屬處方 ＆ 體重鎖定劑量 (Micromedex® POISINDEX®)
+                        3. 解毒劑專屬處方 ＆ 體重鎖定劑量
                     </h2>
                     <span id="badgeAntidoteCategory" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-purple-100 text-purple-800">
                         特定儲備品項
@@ -563,8 +563,8 @@
                     <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" class="text-indigo-600 underline">https://www.pcc-vghtpe.tw/stocking/</a>
                 </p>
                 <p>
-                    <strong class="text-slate-800">2. Micromedex® POISINDEX® Management Guidelines</strong><br>
-                    Merative / Truven Health Analytics (2026). In-depth Clinical Toxicology Protocols for Methanol, Ethylene glycol, Cyanide, Methemoglobinemia, Digoxin, Organophosphates, and Acetaminophen. <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener" class="underline">micromedexsolutions.com</a>
+                    <strong class="text-slate-800">2. PROVAYBLUE (methylene blue) injection 仿單</strong><br>
+                    American Regent, Inc. DailyMed. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232" target="_blank" rel="noopener" class="text-indigo-600 underline">https://dailymed.nlm.nih.gov/</a>
                 </p>
             </div>
 
@@ -1155,7 +1155,7 @@
 
           <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-xl text-xs space-y-1">
             <span class="font-bold text-red-900">DigiFab 適應症</span>
-            <p class="text-red-800">急性大量中毒合併血鉀 &gt; 5.5 mmol/L 並出現致命型心律不整，即為 DigiFab 的適應症（Micromedex；臺北榮總職業醫學及臨床毒物部 2023 同）。AHA 2025：危及生命的 Digoxin／Digitoxin 中毒即應給 Fab（Class 1），不以血鉀數值為前提；未符合調度條件時及早聯絡毒物諮詢。</p>
+            <p class="text-red-800">急性大量中毒合併血鉀 &gt; 5.5 mmol/L 並出現致命型心律不整，即為 DigiFab 的適應症（臺北榮總職業醫學及臨床毒物部 2023）。AHA 2025：危及生命的 Digoxin／Digitoxin 中毒即應給 Fab（Class 1），不以血鉀數值為前提；未符合調度條件時及早聯絡毒物諮詢。</p>
           </div>
         `;
 
@@ -1297,7 +1297,7 @@ ${bLines}
 臨床危急徵候: ${clinicalFlagsStr}
 
 [A - Assessment 評估]
-依據 Micromedex® POISINDEX® 與 EXTRIP 體外清除指引標準：
+依本工具試算：
 ${planToxin}
 如本院無此解毒劑存量，需立即通報並進線「衛生福利部全國解毒劑儲備網」(02-2871-7121) 啟動緊急跨院調撥。
 
