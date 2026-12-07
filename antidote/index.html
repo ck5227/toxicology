@@ -289,10 +289,6 @@
                         <span>新發視力模糊 / 視野缺損 / 暴風雪視野 (Methanol 特異)</span>
                     </label>
                     <label class="flex items-center gap-2 text-slate-700 cursor-pointer hover:text-slate-900">
-                        <input type="checkbox" id="flagComa" class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
-                        <span>意識深度昏迷 (GCS &lt; 8) 或頑固性癲癇</span>
-                    </label>
-                    <label class="flex items-center gap-2 text-slate-700 cursor-pointer hover:text-slate-900">
                         <input type="checkbox" id="flagShock" class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
                         <span>血行動力學不穩定 / 升壓劑難治型休克</span>
                     </label>
@@ -609,7 +605,6 @@
         document.getElementById('measOsm').value = '325';
         document.getElementById('lactate').value = '3.8';
         document.getElementById('flagVisual').checked = true;
-        document.getElementById('flagComa').checked = false;
         document.getElementById('flagShock').checked = false;
         document.getElementById('flagAKI').checked = false;
       } else if (type === 'cyanide') {
@@ -624,7 +619,6 @@
         document.getElementById('measOsm').value = '295';
         document.getElementById('lactate').value = '10.5';
         document.getElementById('flagVisual').checked = false;
-        document.getElementById('flagComa').checked = true;
         document.getElementById('flagShock').checked = true;
         document.getElementById('flagAKI').checked = false;
       } else if (type === 'apap') {
@@ -639,7 +633,6 @@
         document.getElementById('measOsm').value = '292';
         document.getElementById('lactate').value = '2.1';
         document.getElementById('flagVisual').checked = false;
-        document.getElementById('flagComa').checked = false;
         document.getElementById('flagShock').checked = false;
         document.getElementById('flagAKI').checked = false;
       } else if (type === 'methemoglobin') {
@@ -654,7 +647,6 @@
         document.getElementById('measOsm').value = '290';
         document.getElementById('lactate').value = '2.4';
         document.getElementById('flagVisual').checked = false;
-        document.getElementById('flagComa').checked = false;
         document.getElementById('flagShock').checked = false;
         document.getElementById('flagAKI').checked = false;
       } else if (type === 'digoxin') {
@@ -669,7 +661,6 @@
         document.getElementById('measOsm').value = '295';
         document.getElementById('lactate').value = '1.8';
         document.getElementById('flagVisual').checked = false;
-        document.getElementById('flagComa').checked = false;
         document.getElementById('flagShock').checked = true;
         document.getElementById('flagAKI').checked = false;
       } else if (type === 'organophosphate') {
@@ -684,7 +675,6 @@
         document.getElementById('measOsm').value = '292';
         document.getElementById('lactate').value = '3.2';
         document.getElementById('flagVisual').checked = false;
-        document.getElementById('flagComa').checked = false;
         document.getElementById('flagShock').checked = false;
         document.getElementById('flagAKI').checked = false;
       }
@@ -706,7 +696,7 @@
       ['weight','age','ph','hco3','na','cl','glu','bun','measOsm','lactate'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('albumin').value = '';
       document.getElementById('ethanol').value = '';
-      ['flagVisual','flagComa','flagShock','flagAKI'].forEach(id => { document.getElementById(id).checked = false; });
+      ['flagVisual','flagShock','flagAKI'].forEach(id => { document.getElementById(id).checked = false; });
       delete document.getElementById('toxinSpecificInputs').dataset.toxin;
       document.body.classList.remove('tx-sample');
       calculate();
@@ -762,7 +752,7 @@
       const has = (...xs) => xs.every(x => x !== null);
 
       const flagVisual = document.getElementById('flagVisual').checked;
-      const flagComa = document.getElementById('flagComa').checked;
+      const flagComa = false; // 昏迷勾選框已移除（非北榮甲醇透析條件）
       const flagShock = document.getElementById('flagShock').checked;
       const flagAKI = document.getElementById('flagAKI').checked;
 
@@ -950,7 +940,6 @@
           <div class="p-4 bg-purple-50 border-l-4 border-purple-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-purple-950 text-sm">🚨 首選解毒劑：Fomepizole（Fomeject 康立解 1.5g/支）</h4>
-              <span class="bg-purple-200 text-purple-900 text-[11px] font-bold px-2 py-0.5 rounded">Micromedex® 首選</span>
             </div>
             <div class="text-xs text-purple-900 space-y-1">
               <p>• <strong>負荷劑量 (Loading)：</strong> <span class="text-base font-black text-purple-900 font-mono">${loadingFomepizole} mg</span> (15 mg/kg)，加入 100 mL D5W 或 0.9% NS 靜脈輸注 <strong>30 分鐘</strong>。</p>
@@ -1017,13 +1006,11 @@
           <div class="p-4 bg-red-50 border-l-4 border-red-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-red-950 text-sm">🚨 首選解毒劑：Hydroxocobalamin（Cyanokit 5g 凍晶靜脈注射劑）</h4>
-              <span class="bg-red-200 text-red-900 text-[11px] font-bold px-2 py-0.5 rounded">Micromedex® 首選</span>
             </div>
             <div class="text-xs text-red-900 space-y-1">
               <p>• <strong>成人劑量：</strong> 固定劑量 <strong>5 g</strong>（2 瓶各 2.5 g，每瓶各以 100 mL 0.9% NS 配製）靜脈輸注 <strong>15 分鐘</strong>。</p>
               <p>• <strong>小兒劑量：</strong> 70 mg/kg（最高不超過 5 g）。</p>
               <p>• <strong>重複劑量：</strong> 若嚴重低血壓休克未緩解，可於 15 分鐘至 2 小時內追加第二劑 5 g。</p>
-              <p>• <strong>輔助用藥：</strong> 25% Sodium Thiosulfate（硫代硫酸鈉）12.5 g 靜脈輸注 10–30 分鐘。</p>
             </div>
           </div>
 
@@ -1068,7 +1055,6 @@
           <div class="p-4 bg-emerald-50 border-l-4 border-emerald-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-emerald-950 text-sm">🚨 首選解毒劑：N-acetylcysteine（NAC / Acetyst 靜脈輸注）</h4>
-              <span class="bg-emerald-200 text-emerald-900 text-[11px] font-bold px-2 py-0.5 rounded">Micromedex® 三階段 SOP</span>
             </div>
             <div class="text-xs text-emerald-900 space-y-1.5">
               <div class="p-2 bg-emerald-100/70 rounded-md font-semibold flex items-center justify-between">
@@ -1098,7 +1084,7 @@
         `;
 
       } else if (toxin === 'methemoglobin') {
-        categoryBadge.innerText = '專案列管/常備品項 (Methylene Blue)';
+        categoryBadge.innerText = (document.getElementById('flagG6PD') && document.getElementById('flagG6PD').checked) ? 'G6PD 缺乏：禁用 Methylene Blue' : '專案列管/常備品項 (Methylene Blue)';
         categoryBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800';
 
         const flagG6PD = document.getElementById('flagG6PD') ? document.getElementById('flagG6PD').checked : false;
@@ -1109,12 +1095,13 @@
           <div class="p-4 bg-blue-50 border-l-4 border-blue-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-blue-950 text-sm">🚨 首選解毒劑：1% Methylene Blue（甲烯藍靜脈注射液）</h4>
-              <span class="bg-blue-200 text-blue-900 text-[11px] font-bold px-2 py-0.5 rounded">Micromedex® 首選</span>
             </div>
             <div class="text-xs text-blue-900 space-y-1">
-              <p>• <strong>標準劑量：</strong> <span class="text-base font-black font-mono text-blue-950">${mbDose} mg</span>（1–2 mg/kg，即 0.1–0.2 mL/kg 1% 溶液），以 50 mL D5W 稀釋，<strong>緩慢靜脈注射 5 分鐘以上</strong>。</p>
-              <p>• <strong>適應門檻：</strong> Met-Hb &gt; 30%，或已有組織缺氧症狀（胸痛、呼吸困難、意識混亂）。</p>
-              <p>• <strong>重複劑量：</strong> 60 分鐘後若發紺未緩解可重複一次（最高累積劑量不宜超過 7 mg/kg，防範甲烯藍自身誘發溶血）。</p>
+              <p>• <strong>試算劑量：</strong> <span class="text-base font-black font-mono text-blue-950">${mbDose} mg</span>（1.5 mg/kg；文獻範圍 1–2 mg/kg，仿單為 1 mg/kg＝${(wt*1).toFixed(0)} mg），可用 50 mL D5W 稀釋，<strong>靜脈給予 5–30 分鐘</strong>。仿單：勿用含氯化鈉的溶液稀釋。</p>
+              <p>• <strong>何時給藥：</strong> 有缺氧症狀，或 Met-Hb 達 30% 以上（<a href="https://pubmed.ncbi.nlm.nih.gov/14579544/" target="_blank" rel="noopener" class="underline">Bradberry 2003</a>）。</p>
+              <p>• <strong>重複劑量：</strong> 第一劑後 1 小時，若 Met-Hb 仍 &gt; 30% 或症狀持續，可再給一劑；兩劑後仍未改善，考慮其他治療（<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232" target="_blank" rel="noopener" class="underline">ProvayBlue 仿單</a>）。腎功能中重度不全者仿單建議只給單劑。</p>
+              <p>• <strong>血清素症候群：</strong> 仿單加框警語：與血清素作用藥物（SSRI、SNRI、MAOI）或鴉片類併用，可能發生嚴重甚至致命的血清素症候群；給藥前確認用藥史，給藥後監測。</p>
+              <p class="text-[11px] text-blue-800">本頁舊版寫「最高累積劑量不宜超過 7 mg/kg」。仿單並未把它列為劑量上限，而是在過量段落記載累積 ≥ 7 mg/kg 曾出現噁心、嘔吐、胸痛、呼吸困難等。</p>
             </div>
           </div>
         `;
@@ -1127,7 +1114,8 @@
             <p>
               Methylene Blue 依賴紅血球 NADPH 進行還原反應。在 G6PD 缺乏患者體內無法還原，不僅完全無效，更會<strong>直接誘發嚴重急性血管內溶血 (Acute Hemolysis) 及 Heinz body 溶血性貧血！</strong>
             </p>
-            <p class="font-bold underline mt-1">替代方案：改用大劑量 Vitamin C (Ascorbic acid 1.5–3g IV q6h)、高壓氧 (HBO) 或緊急換血治療 (Exchange Transfusion)。</p>
+            <p class="font-bold mt-1">替代方案：換血治療 (Exchange Transfusion) 或靜脈 Vitamin C (Ascorbic acid)，請與毒物科討論。</p>
+            <p>Vitamin C 沒有公認劑量，效益證據有限（<a href="https://pubmed.ncbi.nlm.nih.gov/14579544/" target="_blank" rel="noopener" class="underline">Bradberry 2003</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/37468669/" target="_blank" rel="noopener" class="underline">Hammami 2024</a>）；個案報告曾用 5 g IV q6h 共 6 劑（<a href="https://pubmed.ncbi.nlm.nih.gov/27099330/" target="_blank" rel="noopener" class="underline">Reeves 2016</a>）。本頁舊版寫「Ascorbic acid 1.5–3 g IV q6h、高壓氧」，查無可附的來源，已不列為建議。</p>
             ${mbLabelRef}
           </div>
         `;
@@ -1136,7 +1124,7 @@
         extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700';
         extripBox.innerHTML = `
           <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
-            常規血液透析無效。若 G6PD 缺乏合併 Met-Hb &gt; 50% 且休克，換血療法 (Exchange transfusion) 為國際公認最有效之終極清除手段。
+            甲烯藍無效或禁用（如 G6PD 缺乏）的嚴重變性血紅素血症，可考慮換血治療：系統性回顧 32 例，多數因甲烯藍無效而換血，26 例存活，未報告與處置相關的併發症（<a href="https://pubmed.ncbi.nlm.nih.gov/32017306/" target="_blank" rel="noopener" class="underline">Singh 2020</a>）。本頁舊版寫「Met-Hb &gt; 50% 且休克時，換血為國際公認最有效之終極清除手段」，該門檻與說法查無可附的來源。
           </div>
         `;
 
@@ -1157,7 +1145,6 @@
           <div class="p-4 bg-amber-50 border-l-4 border-amber-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-amber-950 text-sm">🚨 首選解毒劑：Digoxin-specific Fab（DigiFab 40mg/支）</h4>
-              <span class="bg-amber-200 text-amber-900 text-[11px] font-bold px-2 py-0.5 rounded">Micromedex® 首選</span>
             </div>
             <div class="text-xs text-amber-900 space-y-1">
               <p>• <strong>精算瓶數：</strong> 根據血清濃度 (${digLevel} ng/mL) 精算需 <span class="text-base font-black font-mono text-amber-950">${calcVials} 支 (vials)</span> [公式: (Digoxin × Wt) / 100]。</p>
@@ -1194,7 +1181,6 @@
           <div class="p-4 bg-teal-50 border-l-4 border-teal-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-teal-950 text-sm">🚨 解毒雙雄：Atropine（阿托品）＋ Pralidoxime（PAM）</h4>
-              <span class="bg-teal-200 text-teal-900 text-[11px] font-bold px-2 py-0.5 rounded">Micromedex® 指引</span>
             </div>
             <div class="text-xs text-teal-900 space-y-1.5">
               <p>• <strong>1. Atropine (對抗毒蕈鹼症狀)：</strong> 依 AHA 2025：成人首劑 <strong>1–2 mg IV</strong>（兒童 0.02 mg/kg），每 5 分鐘劑量加倍，直到<strong>支氣管分泌物、支氣管痙攣與心搏過緩</strong>獲得改善；穩定後持續輸注，每小時給予總負荷劑量的 10–20%（成人上限 2 mg/h）。臨床上常以<strong>「阿托品化 (Atropinization)」</strong>判斷（氣管分泌物乾燥、收縮壓 &gt; 80 mmHg、心跳 &gt; 80 bpm、瞳孔不再針狀）。</p>
@@ -1236,7 +1222,6 @@
 
       const flagList = [];
       if (flagVisual) flagList.push('新發視力缺損/暴風雪視野');
-      if (flagComa) flagList.push('意識昏迷 (GCS<8)');
       if (flagShock) flagList.push('休克低血壓');
       if (flagAKI) flagList.push('少尿/急性腎損傷');
       const clinicalFlagsStr = flagList.length > 0 ? flagList.join('、') : '目前暫無致命器官衰竭';
@@ -1265,8 +1250,8 @@
       } else if (toxin === 'methemoglobin') {
         const g6pdSbar = document.getElementById('flagG6PD') ? document.getElementById('flagG6PD').checked : false;
         planToxin = g6pdSbar
-          ? `病人已確診蠶豆症 (G6PD 缺乏)：嚴禁使用 Methylene Blue，改採高劑量維他命 C 或換血評估。`
-          : `給予 1% Methylene Blue ${(wt*1.5).toFixed(0)}mg (1.5mg/kg) 緩慢靜注 5 分鐘。若確認蠶豆症 (G6PD 缺乏) 則嚴禁使用，改採高劑量維他命 C 或換血評估。`;
+          ? `病人已確診蠶豆症 (G6PD 缺乏)：嚴禁使用 Methylene Blue，與毒物科討論換血治療或靜脈 Vitamin C。`
+          : `給予 1% Methylene Blue ${(wt*1.5).toFixed(0)}mg (1.5mg/kg) 靜脈給予 5–30 分鐘；給藥前確認未併用血清素作用藥物。若確認蠶豆症 (G6PD 缺乏) 則嚴禁使用，與毒物科討論換血治療或靜脈 Vitamin C。`;
       } else if (toxin === 'digoxin') {
         planToxin = `評估給予 DigiFab 特異性抗體。`;
       } else if (toxin === 'organophosphate') {
@@ -1280,7 +1265,7 @@
       } else if (toxin === 'apap') {
         recLine = '請毒物科專科醫師急會診。NAC 為主要治療，多數不需透析；極大量攝入且有早期意識改變或嚴重代謝性酸中毒時，依 EXTRIP 評估透析。ALT/AST 翻倍且 INR > 2.0 時，照會胃腸肝膽科與器官移植團隊。';
       } else if (toxin === 'methemoglobin') {
-        recLine = '請毒物科專科醫師急會診。常規血液透析無效；Met-Hb > 50% 合併休克，或確認蠶豆症無法使用甲烯藍時，照會血液科與血庫準備換血療法。';
+        recLine = '請毒物科專科醫師急會診。甲烯藍兩劑無效，或確認蠶豆症無法使用甲烯藍時，照會血液科與血庫評估換血療法。併用血清素作用藥物或鴉片類者，留意血清素症候群。';
       } else if (toxin === 'digoxin') {
         recLine = '請毒物科／心臟科專科醫師急會診。血液透析與血液灌洗均無法清除 Digoxin，治療為 DigiFab；備經靜脈心臟節律器，藥物難治性休克或心搏停止時評估 VA-ECMO。';
       } else if (toxin === 'organophosphate') {
@@ -1410,10 +1395,10 @@ ${planToxin}
         const g6pdOrder = document.getElementById('flagG6PD') ? document.getElementById('flagG6PD').checked : false;
         meds = g6pdOrder
           ? `1. [致命防呆攔截] ⛔已勾選 G6PD 缺乏症 (蠶豆症)：嚴禁使用 Methylene Blue，本醫囑不開立甲烯藍
-2. [處方藥囑 - 替代治療] Ascorbic acid (Vit C) 2g IV q6h；並評估換血療法
+2. [替代治療] 與毒物科討論換血療法或靜脈 Ascorbic acid (Vit C)；Vit C 無公認劑量，本醫囑不帶入劑量
 3. [氧氣處方] 100% 高濃度氧氣支持 (NRM 15 L/min)`
-          : `1. [處方藥囑 - 首選解毒劑] 1% Methylene Blue (甲烯藍) ${mbDose} mg (1.5 mg/kg) in 50 mL D5W 緩慢靜脈輸注 5-10 min STAT
-2. [致命防呆攔截] ⛔若病人為 G6PD 缺乏症 (蠶豆症) 嚴禁使用 Methylene Blue! 改開立 Ascorbic acid (Vit C) 2g IV q6h
+          : `1. [處方藥囑 - 首選解毒劑] 1% Methylene Blue (甲烯藍) ${mbDose} mg (1.5 mg/kg) in 50 mL D5W 靜脈輸注 5-30 min STAT（給藥前確認未併用血清素作用藥物）
+2. [致命防呆攔截] ⛔若病人為 G6PD 缺乏症 (蠶豆症) 嚴禁使用 Methylene Blue! 改與毒物科討論換血療法或靜脈 Ascorbic acid (Vit C)
 3. [氧氣處方] 100% 高濃度氧氣支持 (NRM 15 L/min)`;
 
         labs = `1. [急件檢驗 STAT] Stat Co-oximetry (Met-Hb%), ABG, CBC, G6PD 活性篩檢, Reticulocyte, 溶血相關檢驗
@@ -1422,7 +1407,7 @@ ${planToxin}
         nursing = `1. [重症護理監測] 連續心電圖與神經學檢查；告知病患/家屬尿液與皮膚將暫時呈現藍綠色屬正常現象
 2. [發紺評估] 觀察中樞性發紺是否隨 Met-Hb% 下降而改善`;
 
-        procedures = `1. [換血備戰] 若 Met-Hb > 50% 伴隨休克或確認蠶豆症無法降解，急照會血液科與血庫準備換血療法 (Exchange Transfusion)
+        procedures = `1. [換血備戰] 甲烯藍兩劑無效或確認蠶豆症無法使用甲烯藍時，照會血液科與血庫準備換血療法 (Exchange Transfusion)
 2. [床位動向] 照會加護病房 (ICU) 收治`;
 
       } else if (toxin === 'digoxin') {
