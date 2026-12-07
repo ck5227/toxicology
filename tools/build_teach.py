@@ -32,7 +32,7 @@ def sub_summary(slug):
 
 def main_card(h3_end):
     pos = MAIN.index(h3_end)
-    starts = [m.start() for m in re.finditer(r'<div class="[^"]*content-card[^"]*"', MAIN) if m.start() < pos]
+    starts = [m.start() for m in re.finditer(r'<div [^>]*class="[^"]*content-card[^"]*"', MAIN) if m.start() < pos]
     s = starts[-1]
     # 以 div 深度找出卡片結尾
     depth, i = 0, s
@@ -115,6 +115,7 @@ PAGE = '''<!DOCTYPE html>
   "url": "https://tox.tw/teach/",
   "inLanguage": "zh-Hant",
   "description": "急性中毒床邊翻轉教學檢核卡 12 套：學員 SBAR 提案四要素檢核、主治醫師提問、重點核對。",
+  "disambiguatingDescription": "One-minute flipped-teaching checklist cards for common acute poisonings (12 sets).",
   "dateModified": "2026-12-06",
   "isPartOf": { "@type": "WebSite", "name": "臨床毒物學精要", "alternateName": "ToxWeb", "url": "https://tox.tw/" },
   "author": {
@@ -263,6 +264,11 @@ __CARDS__
 
 <footer class="bg-[#264653] text-white mt-12 py-10 px-6">
     <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">One-minute flipped-teaching checklist cards for common acute poisonings (12 sets).</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
         <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
             <p class="font-bold text-[#e9c46a] mb-2">作者</p>
             <p class="text-lg">潘麒亘 醫師</p>
