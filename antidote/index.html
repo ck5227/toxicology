@@ -111,7 +111,7 @@
   body.tx-sample #txSampleTag { display: block; }
 </style>
 <div id="txFixNotice" role="note" style="max-width:72rem;margin:1rem auto 0;padding:.75rem 1.25rem;border:1px solid #d97706;background:#fffbeb;color:#78350f;border-radius:.75rem;font-size:.85rem;line-height:1.7">
-    <p><strong>2026 年 12 月 8 日修正：</strong>舊版在重新計算時，會把手動輸入的毒物專屬欄位（例如 Digoxin 濃度）換回範例值，空白欄位也會被帶入預設值。現已修正：欄位預設為空白，未填完整不會產生試算與 HIS／SBAR。<strong>此日期之前用本工具產生的 HIS 醫藥囑或 SBAR，請對照病人原始資料重新核對。</strong></p>
+    <p><strong>2026 年 12 月 8 日修正：</strong>舊版在重新計算時，會把手動輸入的毒物專屬欄位（例如 Digoxin 濃度）換回範例值，空白欄位也會被帶入預設值。現已修正：欄位預設為空白，必填欄位（依毒物而定）未填不會產生試算與 HIS／SBAR；未實際用於試算的欄位已移除。<strong>此日期之前用本工具產生的 HIS 醫藥囑或 SBAR，請對照病人原始資料重新核對。</strong></p>
 </div>
 
 <!-- Main Application Workspace -->
@@ -230,11 +230,11 @@
 
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-600">動脈 pH <span class="text-red-500">*</span></label>
+                        <label class="block text-[11px] font-semibold text-slate-600">動脈 pH</label>
                         <input type="number" step="0.01" id="ph" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-red-600 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-600">HCO3⁻ (mEq/L) <span class="text-red-500">*</span></label>
+                        <label class="block text-[11px] font-semibold text-slate-600">HCO3⁻ (mEq/L)</label>
                         <input type="number" step="0.1" id="hco3" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-red-600 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
@@ -309,7 +309,7 @@
         <div class="lg:col-span-7 space-y-5" id="txResults">
             <div id="txIncomplete" role="status" style="padding:1rem 1.25rem;border:2px dashed #94a3b8;background:#f8fafc;color:#334155;border-radius:.75rem;font-size:.9rem;line-height:1.7">
                 <p style="font-weight:800">尚未產生試算</p>
-                <p>請先填完左側欄位（或載入範例情境）。未填的欄位不會自動帶入任何數值。</p>
+                <p>請先填左側標示「必填」的欄位（依所選毒物而定），或載入範例情境。標示「選填」的檢驗值可留白，留白就不會出現在結果中，也不會自動帶入任何數值。</p>
                 <p id="txMissing" style="color:#b91c1c;font-weight:700"></p>
             </div>
             <div id="txSampleTag" role="alert" style="padding:.6rem 1rem;border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d;border-radius:.75rem;font-size:.85rem;font-weight:700">
@@ -696,11 +696,8 @@
       renderToxinSpecificInputs(type);
       const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v; };
-      if (type === 'digoxin') { setV('digoxinLevel', '4.5'); setV('potassium', '5.8'); }
-      if (type === 'methemoglobin') { setV('metHbVal', '32'); }
-      if (type === 'apap') { setV('apapTime', '6'); setV('apapDose', '15'); }
+      if (type === 'digoxin') { setV('digoxinLevel', '4.5'); }
       if (type === 'cyanide') { setC('flagCO', true); }
-      if (type === 'organophosphate') { setC('flagSecretions', true); }
       document.body.classList.add('tx-sample');
       calculate();
     }
@@ -736,15 +733,32 @@
       if (TX_PAUSED) return;
       const toxin = document.getElementById('toxin').value;
       renderToxinSpecificInputs(toxin);
-      const fields = [['weight','體重'],['age','年齡'],['ph','pH'],['hco3','HCO₃'],['na','Na'],['cl','Cl'],['glu','血糖'],['bun','BUN'],['measOsm','實測滲透壓'],['lactate','乳酸'],['albumin','白蛋白'],['ethanol','乙醇濃度']];
-      if (toxin === 'digoxin') fields.push(['digoxinLevel','Digoxin 濃度']);
+      const LABELS = {weight:'體重', age:'年齡', ph:'pH', hco3:'HCO₃', na:'Na', cl:'Cl', glu:'血糖', bun:'BUN', measOsm:'實測滲透壓', lactate:'乳酸', albumin:'白蛋白', ethanol:'乙醇濃度', digoxinLevel:'Digoxin 濃度'};
+      // 必填欄位依毒物而定：只要求該毒物試算真正用到的欄位
+      const REQUIRED = {
+        methanol: ['weight','ph','hco3','na','cl'],   // 劑量用體重；EXTRIP 分級用 pH 與 AG
+        digoxin: ['weight','digoxinLevel'],           // Fab 支數 = 濃度 × 體重 / 100
+        cyanide: ['weight'], methemoglobin: ['weight'], apap: ['weight'], organophosphate: ['weight']
+      };
+      const req = REQUIRED[toxin] || ['weight'];
+      const ids = ['weight','age','ph','hco3','na','cl','glu','bun','measOsm','lactate','albumin','ethanol'];
+      if (toxin === 'digoxin') ids.push('digoxinLevel');
       const vals = {}; const missing = [];
-      fields.forEach(([id, label]) => { vals[id] = txNum(id); if (vals[id] === null || vals[id] < 0) missing.push(label); });
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        vals[id] = txNum(id);
+        const isReq = req.includes(id);
+        if (el && el.hasAttribute('placeholder')) el.placeholder = isReq ? '必填' : '選填';
+        const bad = (vals[id] !== null && vals[id] < 0) || (el && el.validity && el.validity.badInput);
+        if ((isReq && vals[id] === null) || bad) missing.push(LABELS[id]);
+        if (bad) vals[id] = null;
+      });
       if (vals.weight !== null && vals.weight <= 0 && !missing.includes('體重')) missing.push('體重');
       if (missing.length) { showIncomplete(missing); return; }
       document.getElementById('txResults').classList.remove('tx-incomplete');
       const wt = vals.weight, age = vals.age, ph = vals.ph, hco3 = vals.hco3, na = vals.na, cl = vals.cl;
       const glu = vals.glu, bun = vals.bun, measOsm = vals.measOsm, lactate = vals.lactate, albumin = vals.albumin, ethanol = vals.ethanol;
+      const has = (...xs) => xs.every(x => x !== null);
 
       const flagVisual = document.getElementById('flagVisual').checked;
       const flagComa = document.getElementById('flagComa').checked;
@@ -752,13 +766,14 @@
       const flagAKI = document.getElementById('flagAKI').checked;
 
       // Deterministic Calculations
-      const ag = (na - (cl + hco3));
-      const agCorr = ag + (2.5 * (4.0 - albumin));
-      const calcOsm = (2 * na) + (glu / 18) + (bun / 2.8) + (ethanol / 4.6);
-      const osmGap = measOsm - calcOsm;
+      // 未輸入的檢驗值不代入任何數字，對應的結果顯示「未輸入」
+      const ag = has(na, cl, hco3) ? (na - (cl + hco3)) : null;
+      const agCorr = (ag !== null && albumin !== null) ? ag + (2.5 * (4.0 - albumin)) : null;
+      const calcOsm = has(na, glu, bun, ethanol) ? (2 * na) + (glu / 18) + (bun / 2.8) + (ethanol / 4.6) : null;
+      const osmGap = has(measOsm, calcOsm) ? measOsm - calcOsm : null;
 
       let deltaRatio = null;
-      if (hco3 < 24 && ag > 12) {
+      if (ag !== null && hco3 < 24 && ag > 12) {
         deltaRatio = (ag - 12) / (24 - hco3);
       }
 
@@ -777,10 +792,14 @@
       const agStatEl = document.getElementById('agStatus');
       const agCard = document.getElementById('agCard');
       const agCorrEl = document.getElementById('agCorrValue');
-      agValEl.innerText = ag.toFixed(1);
-      agCorrEl.innerText = agCorr.toFixed(1);
+      agValEl.innerText = ag === null ? '--' : ag.toFixed(1);
+      agCorrEl.innerText = agCorr === null ? '--' : agCorr.toFixed(1);
 
-      if (ag > 16) {
+      if (ag === null) {
+        agCard.className = 'p-3.5 rounded-xl border bg-slate-50 transition';
+        agStatEl.className = 'text-xs font-normal mt-1 text-slate-400';
+        agStatEl.innerText = '未輸入 Na、Cl、HCO₃';
+      } else if (ag > 16) {
         agCard.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50/70 transition';
         agStatEl.className = 'text-xs font-bold mt-1 text-red-600 flex items-center gap-1';
         agStatEl.innerText = '🚨 顯著高 AG 酸中毒 (High AG)';
@@ -798,10 +817,14 @@
       const ogStatEl = document.getElementById('ogStatus');
       const ogCard = document.getElementById('ogCard');
       const calcOsmEl = document.getElementById('calcOsmValue');
-      ogValEl.innerText = osmGap.toFixed(1);
-      calcOsmEl.innerText = calcOsm.toFixed(1);
+      ogValEl.innerText = osmGap === null ? '--' : osmGap.toFixed(1);
+      calcOsmEl.innerText = calcOsm === null ? '--' : calcOsm.toFixed(1);
 
-      if (osmGap > 25) {
+      if (osmGap === null) {
+        ogCard.className = 'p-3.5 rounded-xl border bg-slate-50 transition';
+        ogStatEl.className = 'text-xs font-normal mt-1 text-slate-400';
+        ogStatEl.innerText = '未輸入實測滲透壓、Na、血糖、BUN 或乙醇';
+      } else if (osmGap > 25) {
         ogCard.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50/70 transition';
         ogStatEl.className = 'text-xs font-bold mt-1 text-red-600 flex items-center gap-1';
         ogStatEl.innerText = osmGap > 50 ? '🚨 OG > 50：幾乎可確定醇類中毒' : '🚨 OG > 25：約 88% 為醇類中毒';
@@ -835,7 +858,7 @@
         }
       } else {
         deltaValEl.innerText = '--';
-        deltaStatEl.innerText = '未達計算條件 (無明顯HAGMA)';
+        deltaStatEl.innerText = ag === null ? '未輸入 Na、Cl、HCO₃' : '未達計算條件 (無明顯HAGMA)';
         deltaStatEl.className = 'text-xs font-normal mt-1 text-slate-400';
       }
     }
@@ -857,10 +880,6 @@
           <div class="font-bold text-slate-700 mb-1">🩸 變性血紅素血症特異參數</div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10px] text-slate-500 font-semibold">Met-Hb 比例 (%)（僅供記錄，不影響試算）</label>
-              <input type="number" id="metHbVal" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
-            </div>
-            <div>
               <label class="flex items-center gap-1.5 mt-4 cursor-pointer text-red-700 font-bold">
                 <input type="checkbox" id="flagG6PD" class="rounded text-red-600 h-4 w-4" onchange="calculate()">
                 <span>已確診 G6PD 缺乏症 (蠶豆症)</span>
@@ -876,33 +895,17 @@
               <label class="text-[10px] text-slate-500 font-semibold">Digoxin 濃度 (ng/mL)</label>
               <input type="number" step="0.1" id="digoxinLevel" placeholder="請輸入" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
             </div>
-            <div>
-              <label class="text-[10px] text-slate-500 font-semibold">血清鉀離子 K⁺ (mEq/L)（僅供記錄，不影響試算）</label>
-              <input type="number" step="0.1" id="potassium" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
-            </div>
           </div>
         `;
       } else if (toxin === 'apap') {
         container.innerHTML = `
-          <div class="font-bold text-slate-700 mb-1">🕒 APAP 攝入推估時間與劑量</div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[10px] text-slate-500 font-semibold">攝入推估時間 (小時)（僅供記錄，不影響試算）</label>
-              <input type="number" id="apapTime" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
-            </div>
-            <div>
-              <label class="text-[10px] text-slate-500 font-semibold">推估攝入劑量 (公克)（僅供記錄，不影響試算）</label>
-              <input type="number" id="apapDose" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
-            </div>
-          </div>
+          <div class="font-bold text-slate-700 mb-1">💊 乙醯胺酚 (APAP)</div>
+          <div class="text-slate-500">本工具僅依體重試算 NAC 劑量；是否給藥請依服藥時間、劑量與血中濃度另行判斷。</div>
         `;
       } else if (toxin === 'organophosphate') {
         container.innerHTML = `
           <div class="font-bold text-slate-700 mb-1">🌾 有機磷 / 膽鹼激性危象評估</div>
-          <label class="flex items-center gap-2 cursor-pointer text-slate-700">
-            <input type="checkbox" id="flagSecretions" class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
-            <span>支氣管大量分泌物 (Bronchorrhea) / 肺水腫 / 嚴重肌束顫動（僅供記錄，不影響試算）</span>
-          </label>
+          <div class="text-slate-500">本工具列出標準起始劑量；請依分泌物、支氣管痙攣與心跳滴定 Atropine。</div>
         `;
       } else {
         container.innerHTML = `
@@ -1245,17 +1248,28 @@
         planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。`;
       }
 
+      const sParts = [];
+      if (age !== null) sParts.push(`病患年齡 ${age} 歲`);
+      sParts.push(`體重 ${wt} kg`);
+      let sLine = `${sParts.join('、')}，高度疑似【${toxinMap[toxin]}】中毒。`;
+      const abg = [];
+      if (ph !== null) abg.push(`pH: ${ph.toFixed(2)}`);
+      if (hco3 !== null) abg.push(`HCO3: ${hco3.toFixed(1)} mEq/L`);
+      if (abg.length) sLine += `\n目前動脈血 ${abg.join('、')}。`;
+      const bArr = [];
+      if (ag !== null) bArr.push(`• Anion Gap (陰離子間隙): ${ag.toFixed(1)} mmol/L (正常 8-12)`);
+      if (osmGap !== null) bArr.push(`• Osmolar Gap (滲透壓間隙): ${osmGap.toFixed(1)} mOsm/kg (正常 < 10)`);
+      if (lactate !== null) bArr.push(`• 乳酸濃度 (Lactate): ${lactate.toFixed(1)} mmol/L`);
+      const bLines = bArr.length ? bArr.join('\n') : '• （未輸入檢驗數值）';
+
       const sbar = `【急診毒物科 / 腎臟科 SBAR 急會診單】
 --------------------------------------------------
 [S - Situation 現況]
-病患年齡 ${age} 歲、體重 ${wt} kg，高度疑似【${toxinMap[toxin]}】中毒。
-目前動脈血 pH: ${ph.toFixed(2)}、HCO3: ${hco3.toFixed(1)} mEq/L，合併重度代謝性酸中毒。
+${sLine}
 
 [B - Background 背景]
 生化檢驗即時分析：
-• Anion Gap (陰離子間隙): ${ag.toFixed(1)} mmol/L (正常 8-12)
-• Osmolar Gap (滲透壓間隙): ${osmGap.toFixed(1)} mOsm/kg (正常 < 10)
-• 乳酸濃度 (Lactate): ${lactate.toFixed(1)} mmol/L
+${bLines}
 臨床危急徵候: ${clinicalFlagsStr}
 
 [A - Assessment 評估]
@@ -1400,9 +1414,15 @@ ${planToxin}
 2. [動向與調度] 照會加護病房 (ICU) 收治；若遇群聚中毒致 Atropine/PAM 短缺，進線衛福部儲備網調撥`;
       }
 
+      const pParts = [`體重 ${wt} kg`];
+      if (age !== null) pParts.push(`年齡 ${age} 歲`);
+      if (ph !== null) pParts.push(`pH ${ph.toFixed(2)}`);
+      if (ag !== null) pParts.push(`AG ${ag.toFixed(1)}`);
+      if (osmGap !== null) pParts.push(`OsmGap ${osmGap.toFixed(1)}`);
+
       const orderSet = `【急診重症毒物 SOP 醫藥囑套裝 — ${toxinMap[toxin]}】
 ==================================================
-病患參數: 體重 ${wt} kg ｜ 年齡 ${age} 歲 ｜ pH ${ph.toFixed(2)} ｜ AG ${ag.toFixed(1)} ｜ OsmGap ${osmGap.toFixed(1)}
+病患參數: ${pParts.join(' ｜ ')}
 --------------------------------------------------
 [一、 處方藥囑 (Stat & Maintenance Medications)]
 ${meds}
