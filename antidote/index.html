@@ -1195,9 +1195,9 @@
               <h4 class="font-extrabold text-teal-950 text-sm">🚨 解毒雙雄：Atropine（阿托品）＋ Pralidoxime（PAM）</h4>
             </div>
             <div class="text-xs text-teal-900 space-y-1.5">
-              <p>• <strong>1. Atropine (對抗毒蕈鹼症狀)：</strong> 依 AHA 2025：成人首劑 <strong>1–2 mg IV</strong>（兒童 0.02 mg/kg），每 5 分鐘劑量加倍，直到<strong>支氣管分泌物、支氣管痙攣與心搏過緩</strong>獲得改善；穩定後持續輸注，每小時給予總負荷劑量的 10–20%（成人上限 2 mg/h）。臨床上常以<strong>「阿托品化 (Atropinization)」</strong>判斷（氣管分泌物乾燥、收縮壓 &gt; 80 mmHg、心跳 &gt; 80 bpm、瞳孔不再針狀）。</p>
+              <p>• <strong>1. Atropine (對抗毒蕈鹼症狀)：</strong> 依 AHA 2025：成人首劑 <strong>1–2 mg IV</strong>（兒童 0.02 mg/kg），每 5 分鐘劑量加倍，直到<strong>支氣管分泌物、支氣管痙攣與心搏過緩</strong>獲得改善；穩定後持續輸注，每小時給予總負荷劑量的 10–20%（成人上限 2 mg/h）。臨床上常以<strong>「阿托品化 (Atropinization)」</strong>判斷（氣管分泌物乾燥、收縮壓 &gt; 80 mmHg）。</p>
               <p>• <strong>2. Pralidoxime (PAM / 重活化膽鹼酯酶)：</strong> 依 AHA 2025：成人首劑 <strong>2 g</strong> 溶於 100 mL 0.9% NS 靜脈輸注 15–30 分鐘（<strong>不可推注</strong>），或 0.6 g IM（最多 3 劑）；維持以 <strong>1 g/h</strong> 持續靜脈滴注，直到臨床症狀改善穩定 24 小時以上。兒童 20–50 mg/kg，維持 10–20 mg/kg/h。</p>
-              <p>• <strong>儲備網劑量對照：</strong> <strong>Atropine</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-799.htm" target="_blank" rel="noopener" class="underline">儲備網 Atropine，2023/02/06</a>）：成人初始 1–2 mg，每 10–15 分鐘給予；兒童 0.05 mg/kg IV；維持每 10–30 分鐘依氣管分泌物密切觀察給藥，停藥時漸漸減量；亦可持續靜脈注射，成人每小時 0.004–0.016 mg/kg。監測呼吸狀況與囉音，瞳孔大小及心跳快慢不能作為監測。<strong>Pralidoxime</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-805.htm" target="_blank" rel="noopener" class="underline">儲備網 Pralidoxime，2023/2/6</a>）：成人 2 g IVD 30 分鐘，維持 10 mg/kg/hr（上限 500 mg/hr；本例 ${Math.min(wt*10,500).toFixed(0)} mg/hr）；兒童 30 mg/kg（上限 2 g），維持 10 mg/kg/hr；無症狀滿 24 小時可考慮停用；APACHE II ≧ 26 或用藥超過 72 小時仍有症狀，建議聯繫毒藥物諮詢中心。兩份來源的 Atropine 給藥間隔與 PAM 維持劑量不同，請依臨床與院內慣例選用。</p>
+              <p>• <strong>儲備網劑量對照：</strong> <strong>Atropine</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-799.htm" target="_blank" rel="noopener" class="underline">儲備網 Atropine，2023/02/06</a>）：成人初始 1–2 mg，每 10–15 分鐘給予；兒童 0.05 mg/kg IV；維持每 10–30 分鐘依氣管分泌物密切觀察給藥，停藥時漸漸減量；亦可持續靜脈注射，成人每小時 0.004–0.016 mg/kg。監測呼吸狀況與囉音，瞳孔大小及心跳快慢不能作為監測。<strong>Pralidoxime</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-805.htm" target="_blank" rel="noopener" class="underline">儲備網 Pralidoxime，2023/2/6</a>）：成人 2 g IVD 30 分鐘，維持 10 mg/kg/hr（每小時上限 500 mg；本例 ${Math.min(wt*10,500).toFixed(0)} mg/hr）；兒童 30 mg/kg（上限 2 g），維持 10 mg/kg/hr；無症狀滿 24 小時可考慮停用；APACHE II ≧ 26 或用藥超過 72 小時仍有症狀，建議聯繫毒藥物諮詢中心。兩份來源的 Atropine 給藥間隔與 PAM 維持劑量不同，請依臨床與院內慣例選用。</p>
             </div>
           </div>
 
@@ -1268,7 +1268,7 @@
       } else if (toxin === 'digoxin') {
         planToxin = `評估給予 DigiFab：儲備網中心建議先給 1-2 支，1 小時無反應（心電圖、血液動力學、鉀離子）可重複；仿單公式（濃度×體重÷100）試算 ${Math.ceil((txNum('digoxinLevel') * wt) / 100)} 支。`;
       } else if (toxin === 'organophosphate') {
-        planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。儲備網劑量：Atropine 1-2 mg 每 10-15 分鐘；PAM 維持 10 mg/kg/hr（上限 500 mg/hr）。`;
+        planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。儲備網劑量：Atropine 1-2 mg 每 10-15 分鐘；PAM 維持 10 mg/kg/hr（每小時上限 500 mg）。`;
       }
 
       if (toxin === 'methanol') {
@@ -1442,7 +1442,7 @@ ${planToxin}
       } else if (toxin === 'organophosphate') {
         meds = `1. [處方藥囑 - 阿托品化首劑] Atropine 1 mg to 2 mg IV push STAT; 每 5 分鐘劑量加倍 (例 2mg->4mg->8mg) 直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025); 穩定後持續輸注 10-20% 負荷總量/hr (成人上限 2 mg/hr)
 2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)
-3. [劑量對照 - 儲備網] Atropine 1-2 mg 每 10-15 分鐘；PAM 2 g IVD 30 min，維持 10 mg/kg/hr（上限 500 mg/hr）= ${Math.min(wt*10,500).toFixed(0)} mg/hr`;
+3. [劑量對照 - 儲備網] Atropine 1-2 mg 每 10-15 分鐘；PAM 2 g IVD 30 min，維持 10 mg/kg/hr（每小時上限 500 mg）= ${Math.min(wt*10,500).toFixed(0)} mg/hr`;
 
         labs = `1. [急件檢驗 STAT] Stat RBC-AChE, 血清假性膽鹼酯酶 (PChE), ABG, Lactate, 胸部 X 光 (評估吸入性肺炎與肺水腫)
 2. [追蹤檢驗] 每 2-4 小時追蹤動脈血氧與酸鹼平衡`;
