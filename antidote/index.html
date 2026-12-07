@@ -203,7 +203,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">疑似中毒 / 暴露項目 <span class="text-red-500">*</span></label>
                     <select id="toxin" class="w-full border-2 border-[#2a9d8f]/40 rounded-lg p-2.5 text-sm font-bold text-[#264653] bg-teal-50/40 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" onchange="calculate()">
-                        <option value="methanol">甲醇 / 乙二醇 (Methanol / Ethylene Glycol)</option>
+                        <option value="methanol">甲醇 (Methanol)</option>
                         <option value="cyanide">急性氰化物 / 火災濃煙毒氣 (Cyanide / Fire Smoke)</option>
                         <option value="methemoglobin">變性血紅素血症 (Methemoglobinemia)</option>
                         <option value="digoxin">毛地黃 / 夾竹桃強心苷 (Digoxin / Cardiac Glycosides)</option>
@@ -917,7 +917,7 @@
       } else {
         container.innerHTML = `
           <div class="text-slate-500 flex items-center justify-between">
-            <span>甲醇/乙二醇暴露：請追蹤視網膜水腫與草酸鈣結晶尿。</span>
+            <span>甲醇暴露：請追蹤視網膜水腫。本項依甲醇標準判定，乙二醇請見<a href="../ethylene-glycol/" class="underline">乙二醇專頁</a>。</span>
             <span class="text-[#2a9d8f] font-mono">Poisindex 2026</span>
           </div>
         `;
@@ -1222,7 +1222,7 @@
 
     function updateSBAR(toxin, wt, age, ph, hco3, ag, osmGap, lactate, flagVisual, flagComa, flagShock, flagAKI) {
       const toxinMap = {
-        'methanol': '甲醇 / 乙二醇 (Methanol / Ethylene Glycol)',
+        'methanol': '甲醇 (Methanol)',
         'cyanide': '急性氰化物 / 火災濃煙毒氣 (Cyanide / Smoke)',
         'methemoglobin': '變性血紅素血症 (Methemoglobinemia)',
         'digoxin': '毛地黃 / 夾竹桃強心苷中毒 (Digoxin Toxicity)',
@@ -1334,7 +1334,7 @@ ${planToxin}
 
     function updateOrderSet(toxin, wt, age, ph, hco3, ag, osmGap, lactate, flagVisual, flagComa, flagShock, flagAKI) {
       const toxinMap = {
-        'methanol': '甲醇 / 乙二醇 (Methanol / Ethylene Glycol)',
+        'methanol': '甲醇 (Methanol)',
         'cyanide': '急性氰化物 / 火災濃煙毒氣 (Cyanide / Fire Smoke)',
         'methemoglobin': '變性血紅素血症 (Methemoglobinemia)',
         'digoxin': '毛地黃 / 夾竹桃強心苷中毒 (Digoxin Toxicity)',
