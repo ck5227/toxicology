@@ -69,3 +69,13 @@
 - `Alt + S`：複製 SBAR 會診摘要
 - `Alt + E`：展開／收合實證說明
 - `Alt + 1–6`：切換毒物（甲醇、氰化物、變性血紅素、毛地黃、有機磷、乙醯胺酚）
+
+## 授權 / License
+
+- **網站程式碼**(各頁的 HTML 結構、JavaScript、CSS 與 `tools/` 的腳本):[MIT](LICENSE)。
+- **臨床內容**(各頁的文字、表格、流程與圖片):[CC BY-NC 4.0](LICENSE-CONTENT),可以分享與改作,但須註明出處(ToxWeb, https://tox.tw)、不得商業使用。
+- 第三方元件(例如從 CDN 載入的 Chart.js)依其原本的授權。本站內容為教學參考,不能取代臨床判斷與中毒諮詢。
+
+- **Site code** (page markup, JavaScript, CSS and scripts in `tools/`): [MIT](LICENSE).
+- **Clinical content** (text, tables, algorithms and images on each page): [CC BY-NC 4.0](LICENSE-CONTENT). Share and adapt with attribution (ToxWeb, https://tox.tw); no commercial use.
+- Third-party components (e.g. Chart.js loaded from a CDN) keep their own licenses. This site is an educational reference and does not replace clinical judgment or poison-center consultation.
