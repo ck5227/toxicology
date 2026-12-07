@@ -103,17 +103,19 @@
 </header>
 <p class="tx-note">在瀏覽器本機運算，輸入的資料不會傳送到任何伺服器 ｜ 作者：潘麒亘 醫師（中國醫藥大學附設醫院 急診部）</p>
 
-<!-- 2026-12-08 安全暫停：試算與 HIS／SBAR 輸出停用（輸入欄位會被範例值／預設值覆蓋的錯誤，修正前不開放）。恢復方式：移除本段公告、下方 style，並把 script 內 TX_PAUSED 改為 false。 -->
-<style>main.tx-paused > *:not(footer) { display: none !important; }</style>
-<div id="txPauseNotice" role="alert" style="max-width:72rem;margin:1rem auto 0;padding:1rem 1.25rem;border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d;border-radius:.75rem;font-size:.95rem;line-height:1.7">
-    <p style="font-weight:800;font-size:1.05rem">本工具暫停使用（2026 年 12 月 8 日）</p>
-    <p>發現輸入錯誤：重新計算時，手動輸入的數值（例如 Digoxin 濃度）會被換回範例值，空白欄位也會被帶入預設值。修正前已停用試算、HIS 醫藥囑與 SBAR 的產生及複製。</p>
-    <p><strong>若先前曾用本工具產生 HIS 醫藥囑或 SBAR，請對照病人原始資料重新核對。</strong></p>
-    <p>解毒劑劑量與調度請直接聯絡：北榮臨床毒藥物防治諮詢中心 24H <a href="tel:0228717121" style="font-weight:800;text-decoration:underline">02-2871-7121</a>，或查閱 Micromedex 與本站各論。</p>
+<!-- 2026-12-08 修正輸入錯誤後恢復開放。緊急停用方式：把 script 內 TX_PAUSED 改為 true。 -->
+<style>
+  #txResults.tx-incomplete > *:not(#txIncomplete) { display: none !important; }
+  #txResults:not(.tx-incomplete) > #txIncomplete { display: none; }
+  #txSampleTag { display: none; }
+  body.tx-sample #txSampleTag { display: block; }
+</style>
+<div id="txFixNotice" role="note" style="max-width:72rem;margin:1rem auto 0;padding:.75rem 1.25rem;border:1px solid #d97706;background:#fffbeb;color:#78350f;border-radius:.75rem;font-size:.85rem;line-height:1.7">
+    <p><strong>2026 年 12 月 8 日修正：</strong>舊版在重新計算時，會把手動輸入的毒物專屬欄位（例如 Digoxin 濃度）換回範例值，空白欄位也會被帶入預設值。現已修正：欄位預設為空白，未填完整不會產生試算與 HIS／SBAR。<strong>此日期之前用本工具產生的 HIS 醫藥囑或 SBAR，請對照病人原始資料重新核對。</strong></p>
 </div>
 
 <!-- Main Application Workspace -->
-<main class="container mx-auto max-w-6xl p-4 md:p-6 space-y-6 tx-paused">
+<main class="container mx-auto max-w-6xl p-4 md:p-6 space-y-6">
 
     <!-- Clinical & Educational Hotkeys Bar -->
     <div class="tx-panel flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -188,13 +190,13 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">病患體重 (kg) <span class="text-red-500">*</span></label>
                         <div class="relative">
-                            <input type="number" id="weight" value="65" min="1" max="250" step="0.5" class="w-full border border-slate-300 rounded-lg p-2 text-sm font-bold text-[#264653] focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                            <input type="number" id="weight" placeholder="請輸入" min="1" max="250" step="0.5" class="w-full border border-slate-300 rounded-lg p-2 text-sm font-bold text-[#264653] focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                             <span class="absolute right-3 top-2 text-xs text-slate-400 font-medium">kg</span>
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">年齡 (歲)</label>
-                        <input type="number" id="age" value="52" min="0" max="120" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" id="age" placeholder="請輸入" min="0" max="120" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                 </div>
 
@@ -229,35 +231,35 @@
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">動脈 pH <span class="text-red-500">*</span></label>
-                        <input type="number" step="0.01" id="ph" value="7.08" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-red-600 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" step="0.01" id="ph" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-red-600 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">HCO3⁻ (mEq/L) <span class="text-red-500">*</span></label>
-                        <input type="number" step="0.1" id="hco3" value="8.0" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-red-600 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" step="0.1" id="hco3" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-red-600 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">Na⁺ (mEq/L)</label>
-                        <input type="number" id="na" value="138" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" id="na" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">Cl⁻ (mEq/L)</label>
-                        <input type="number" id="cl" value="98" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" id="cl" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">Glucose (mg/dL)</label>
-                        <input type="number" id="glu" value="126" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" id="glu" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">BUN (mg/dL)</label>
-                        <input type="number" id="bun" value="28" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" id="bun" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">實測滲透壓 (mOsm/kg)</label>
-                        <input type="number" id="measOsm" value="325" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-purple-800 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" id="measOsm" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono font-bold text-purple-800 focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600">Lactate (mmol/L)</label>
-                        <input type="number" step="0.1" id="lactate" value="3.8" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
+                        <input type="number" step="0.1" id="lactate" placeholder="請輸入" class="w-full border border-slate-300 rounded-md p-1.5 text-sm font-mono focus:ring-2 focus:ring-[#2a9d8f] focus:outline-none" oninput="calculate()">
                     </div>
                 </div>
 
@@ -283,7 +285,7 @@
                 </div>
                 <div class="space-y-2 text-xs">
                     <label class="flex items-center gap-2 text-slate-700 cursor-pointer hover:text-slate-900">
-                        <input type="checkbox" id="flagVisual" checked class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
+                        <input type="checkbox" id="flagVisual" class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
                         <span>新發視力模糊 / 視野缺損 / 暴風雪視野 (Methanol 特異)</span>
                     </label>
                     <label class="flex items-center gap-2 text-slate-700 cursor-pointer hover:text-slate-900">
@@ -304,7 +306,16 @@
         </div>
 
         <!-- Right Column: Deterministic Gaps, Micromedex Doses, EXTRIP, MOHW Stockpile & SBAR (7 cols) -->
-        <div class="lg:col-span-7 space-y-5">
+        <div class="lg:col-span-7 space-y-5" id="txResults">
+            <div id="txIncomplete" role="status" style="padding:1rem 1.25rem;border:2px dashed #94a3b8;background:#f8fafc;color:#334155;border-radius:.75rem;font-size:.9rem;line-height:1.7">
+                <p style="font-weight:800">尚未產生試算</p>
+                <p>請先填完左側欄位（或載入範例情境）。未填的欄位不會自動帶入任何數值。</p>
+                <p id="txMissing" style="color:#b91c1c;font-weight:700"></p>
+            </div>
+            <div id="txSampleTag" role="alert" style="padding:.6rem 1rem;border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d;border-radius:.75rem;font-size:.85rem;font-weight:700">
+                目前是「範例情境」資料，不是病人資料。用於病人前請按「清除全部欄位」後重新輸入。
+                <button type="button" onclick="clearAllInputs()" style="margin-left:.5rem;padding:.2rem .7rem;border:1px solid #7f1d1d;border-radius:.4rem;background:#fff">清除全部欄位</button>
+            </div>
 
             <!-- Deterministic Lab Gaps Summary -->
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-3">
@@ -583,7 +594,7 @@
 
 <!-- Calculation & Decision Engine Script -->
 <script>
-    const TX_PAUSED = true; // 安全暫停開關
+    const TX_PAUSED = false; // 安全暫停開關
     function loadSampleCase(type) {
       if (TX_PAUSED) return;
       if (type === 'methanol') {
@@ -677,24 +688,63 @@
         document.getElementById('flagShock').checked = false;
         document.getElementById('flagAKI').checked = false;
       }
+      document.getElementById('age').value = '52';
+      document.getElementById('albumin').value = '4.0';
+      document.getElementById('ethanol').value = '0';
+      const box = document.getElementById('toxinSpecificInputs');
+      delete box.dataset.toxin;
+      renderToxinSpecificInputs(type);
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v; };
+      if (type === 'digoxin') { setV('digoxinLevel', '4.5'); setV('potassium', '5.8'); }
+      if (type === 'methemoglobin') { setV('metHbVal', '32'); }
+      if (type === 'apap') { setV('apapTime', '6'); setV('apapDose', '15'); }
+      if (type === 'cyanide') { setC('flagCO', true); }
+      if (type === 'organophosphate') { setC('flagSecretions', true); }
+      document.body.classList.add('tx-sample');
       calculate();
+    }
+
+    function clearAllInputs() {
+      ['weight','age','ph','hco3','na','cl','glu','bun','measOsm','lactate'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('albumin').value = '4.0';
+      document.getElementById('ethanol').value = '0';
+      ['flagVisual','flagComa','flagShock','flagAKI'].forEach(id => { document.getElementById(id).checked = false; });
+      delete document.getElementById('toxinSpecificInputs').dataset.toxin;
+      document.body.classList.remove('tx-sample');
+      calculate();
+    }
+
+    // 讀取數值：空白或非數字回傳 null，絕不帶入預設值
+    function txNum(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const raw = String(el.value).trim();
+      if (raw === '') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function showIncomplete(missing) {
+      document.getElementById('txResults').classList.add('tx-incomplete');
+      document.getElementById('txMissing').innerText = '尚未輸入或數值不合理：' + missing.join('、');
+      document.getElementById('sbarText').value = '';
+      document.getElementById('orderSetText').value = '';
     }
 
     function calculate() {
       if (TX_PAUSED) return;
-      const wt = Math.max(1, parseFloat(document.getElementById('weight').value) || 60);
-      const age = parseFloat(document.getElementById('age').value) || 45;
-      const ph = parseFloat(document.getElementById('ph').value) || 7.40;
-      const hco3 = parseFloat(document.getElementById('hco3').value) || 24;
-      const na = parseFloat(document.getElementById('na').value) || 140;
-      const cl = parseFloat(document.getElementById('cl').value) || 100;
-      const glu = parseFloat(document.getElementById('glu').value) || 100;
-      const bun = parseFloat(document.getElementById('bun').value) || 15;
-      const measOsm = parseFloat(document.getElementById('measOsm').value) || 290;
-      const lactate = parseFloat(document.getElementById('lactate').value) || 1.5;
-      const albumin = parseFloat(document.getElementById('albumin').value) || 4.0;
-      const ethanol = parseFloat(document.getElementById('ethanol').value) || 0;
       const toxin = document.getElementById('toxin').value;
+      renderToxinSpecificInputs(toxin);
+      const fields = [['weight','體重'],['age','年齡'],['ph','pH'],['hco3','HCO₃'],['na','Na'],['cl','Cl'],['glu','血糖'],['bun','BUN'],['measOsm','實測滲透壓'],['lactate','乳酸'],['albumin','白蛋白'],['ethanol','乙醇濃度']];
+      if (toxin === 'digoxin') fields.push(['digoxinLevel','Digoxin 濃度']);
+      const vals = {}; const missing = [];
+      fields.forEach(([id, label]) => { vals[id] = txNum(id); if (vals[id] === null || vals[id] < 0) missing.push(label); });
+      if (vals.weight !== null && vals.weight <= 0 && !missing.includes('體重')) missing.push('體重');
+      if (missing.length) { showIncomplete(missing); return; }
+      document.getElementById('txResults').classList.remove('tx-incomplete');
+      const wt = vals.weight, age = vals.age, ph = vals.ph, hco3 = vals.hco3, na = vals.na, cl = vals.cl;
+      const glu = vals.glu, bun = vals.bun, measOsm = vals.measOsm, lactate = vals.lactate, albumin = vals.albumin, ethanol = vals.ethanol;
 
       const flagVisual = document.getElementById('flagVisual').checked;
       const flagComa = document.getElementById('flagComa').checked;
@@ -713,10 +763,13 @@
       }
 
       renderGapsUI(ag, agCorr, calcOsm, osmGap, deltaRatio);
-      renderToxinSpecificInputs(toxin);
       renderClinicalDecision(toxin, wt, age, ph, hco3, ag, osmGap, lactate, flagVisual, flagComa, flagShock, flagAKI);
       updateSBAR(toxin, wt, age, ph, hco3, ag, osmGap, lactate, flagVisual, flagComa, flagShock, flagAKI);
       updateOrderSet(toxin, wt, age, ph, hco3, ag, osmGap, lactate, flagVisual, flagComa, flagShock, flagAKI);
+      if (document.body.classList.contains('tx-sample')) {
+        const tag = '【範例情境資料，非病人資料】\n';
+        ['sbarText','orderSetText'].forEach(id => { const el = document.getElementById(id); el.value = tag + el.value; });
+      }
     }
 
     function renderGapsUI(ag, agCorr, calcOsm, osmGap, deltaRatio) {
@@ -789,11 +842,13 @@
 
     function renderToxinSpecificInputs(toxin) {
       const container = document.getElementById('toxinSpecificInputs');
+      if (container.dataset.toxin === toxin) return; // 只在切換毒物時重畫，避免覆蓋手動輸入
+      container.dataset.toxin = toxin;
       if (toxin === 'cyanide') {
         container.innerHTML = `
           <div class="font-bold text-slate-700 mb-1">🔥 火災濃煙 / 氰化物特異條件</div>
           <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="flagCO" checked class="rounded text-red-600 h-4 w-4" onchange="calculate()">
+            <input type="checkbox" id="flagCO" class="rounded text-red-600 h-4 w-4" onchange="calculate()">
             <span class="text-red-700 font-semibold">火場濃煙合併一氧化碳 (CO) 中毒 / CO-Hb 升高</span>
           </label>
         `;
@@ -802,8 +857,8 @@
           <div class="font-bold text-slate-700 mb-1">🩸 變性血紅素血症特異參數</div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10px] text-slate-500 font-semibold">Met-Hb 比例 (%)</label>
-              <input type="number" id="metHbVal" value="32" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
+              <label class="text-[10px] text-slate-500 font-semibold">Met-Hb 比例 (%)（僅供記錄，不影響試算）</label>
+              <input type="number" id="metHbVal" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
             </div>
             <div>
               <label class="flex items-center gap-1.5 mt-4 cursor-pointer text-red-700 font-bold">
@@ -819,11 +874,11 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="text-[10px] text-slate-500 font-semibold">Digoxin 濃度 (ng/mL)</label>
-              <input type="number" step="0.1" id="digoxinLevel" value="4.5" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
+              <input type="number" step="0.1" id="digoxinLevel" placeholder="請輸入" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
             </div>
             <div>
-              <label class="text-[10px] text-slate-500 font-semibold">血清鉀離子 K⁺ (mEq/L)</label>
-              <input type="number" step="0.1" id="potassium" value="5.8" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
+              <label class="text-[10px] text-slate-500 font-semibold">血清鉀離子 K⁺ (mEq/L)（僅供記錄，不影響試算）</label>
+              <input type="number" step="0.1" id="potassium" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
             </div>
           </div>
         `;
@@ -832,12 +887,12 @@
           <div class="font-bold text-slate-700 mb-1">🕒 APAP 攝入推估時間與劑量</div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10px] text-slate-500 font-semibold">攝入推估時間 (小時)</label>
-              <input type="number" id="apapTime" value="6" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
+              <label class="text-[10px] text-slate-500 font-semibold">攝入推估時間 (小時)（僅供記錄，不影響試算）</label>
+              <input type="number" id="apapTime" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
             </div>
             <div>
-              <label class="text-[10px] text-slate-500 font-semibold">推估攝入劑量 (公克)</label>
-              <input type="number" id="apapDose" value="15" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
+              <label class="text-[10px] text-slate-500 font-semibold">推估攝入劑量 (公克)（僅供記錄，不影響試算）</label>
+              <input type="number" id="apapDose" placeholder="僅供記錄" class="w-full border rounded p-1 font-mono text-xs" oninput="calculate()">
             </div>
           </div>
         `;
@@ -845,8 +900,8 @@
         container.innerHTML = `
           <div class="font-bold text-slate-700 mb-1">🌾 有機磷 / 膽鹼激性危象評估</div>
           <label class="flex items-center gap-2 cursor-pointer text-slate-700">
-            <input type="checkbox" id="flagSecretions" checked class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
-            <span>支氣管大量分泌物 (Bronchorrhea) / 肺水腫 / 嚴重肌束顫動</span>
+            <input type="checkbox" id="flagSecretions" class="rounded text-[#2a9d8f] h-4 w-4" onchange="calculate()">
+            <span>支氣管大量分泌物 (Bronchorrhea) / 肺水腫 / 嚴重肌束顫動（僅供記錄，不影響試算）</span>
           </label>
         `;
       } else {
@@ -1083,7 +1138,7 @@
         categoryBadge.innerText = '衛福部專案列管品項 (DigiFab)';
         categoryBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800';
 
-        const digLevel = parseFloat(document.getElementById('digoxinLevel') ? document.getElementById('digoxinLevel').value : 4.5) || 4.5;
+        const digLevel = txNum('digoxinLevel'); // 必填，已於 calculate() 檢查
         const calcVials = Math.ceil((digLevel * wt) / 100);
 
         doseBox.innerHTML = `
@@ -1221,6 +1276,7 @@ ${planToxin}
     function copySBAR() {
       if (TX_PAUSED) return;
       const sbarEl = document.getElementById('sbarText');
+      if (!sbarEl.value) { document.getElementById('txIncomplete').scrollIntoView({ block: 'center' }); return; }
       sbarEl.select();
       navigator.clipboard.writeText(sbarEl.value).then(() => {
         const toast = document.getElementById('copyToast');
@@ -1314,7 +1370,7 @@ ${planToxin}
 2. [床位動向] 照會加護病房 (ICU) 收治`;
 
       } else if (toxin === 'digoxin') {
-        const digLevel = parseFloat(document.getElementById('digoxinLevel') ? document.getElementById('digoxinLevel').value : 4.5) || 4.5;
+        const digLevel = txNum('digoxinLevel'); // 必填，已於 calculate() 檢查
         const calcVials = Math.ceil((digLevel * wt) / 100);
         meds = `1. [處方藥囑 - 首選解毒劑] Digoxin-specific Fab (DigiFab 40mg/支) ${calcVials} 支 (心跳停止/未知劑量經驗給予 10-20 支) in 100 mL 0.9% NS IV drip 30 min STAT (心搏驟停時 IV push)
 2. [降鉀處方] RI 10U + 50% Glucose 50 mL IV push; Sodium Bicarbonate 50 mEq IV; Lokelma 10g PO`;
@@ -1368,6 +1424,7 @@ ${procedures}
     function copyOrderSet() {
       if (TX_PAUSED) return;
       const orderEl = document.getElementById('orderSetText');
+      if (!orderEl.value) { document.getElementById('txIncomplete').scrollIntoView({ block: 'center' }); return; }
       orderEl.select();
       navigator.clipboard.writeText(orderEl.value).then(() => {
         const toast = document.getElementById('orderCopyToast');
