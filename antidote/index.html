@@ -1355,12 +1355,11 @@ ${planToxin}
         const maintFome = (wt * 10).toFixed(0);
         meds = `1. [處方藥囑 - 首選解毒劑] Fomepizole (Fomeject 1500mg/支) ${loadingFome} mg (15 mg/kg) in 100 mL D5W 或 0.9% NS IV drip run 30 min STAT
 2. [處方藥囑 - 維持劑量] Fomepizole ${maintFome} mg (10 mg/kg) IV drip run 30 min q12h (⚠️血液透析期間改為 q4h 給藥一次!)
-3. [處方藥囑 - 輔助代謝] Folic acid 或 Leucovorin 1-2 mg/kg IV q4-6h (加速甲酸分解)
-4. [處方藥囑 - 維持輸液] 0.9% Normal Saline 500 mL IV drip at 100 mL/hr`;
+3. [處方藥囑 - 輔助代謝] Folic acid 或 Leucovorin 1-2 mg/kg IV q4-6h (加速甲酸分解)`;
 
         labs = `1. [急件檢驗 STAT] Stat ABG, Lactate, 實測血清滲透壓 (Serum Osmolality), Na, K, Cl, Glucose, BUN, Cr, AST, ALT, 尿液常規 (草酸鈣結晶)
 2. [追蹤檢驗] 負荷劑量結束後 2 小時追蹤 ABG, AG, Osm Gap; 之後每 2-4 小時追蹤一次
-3. [檢驗送驗] 抽血甲醇/乙二醇檢體送外檢/毒物實驗室`;
+3. [檢驗送驗] 抽血甲醇檢體送外檢/毒物實驗室`;
 
         nursing = `1. [重症護理監測] 每 15 分鐘連續監測 ECG, SpO2, NIBP, 體溫
 2. [器官功能監測] 留置 Foley 導尿管，每小時記錄尿量 (Hourly Urine Output)
@@ -1373,9 +1372,8 @@ ${planToxin}
 
       } else if (toxin === 'cyanide') {
         meds = `1. [處方藥囑 - 首選解毒劑] Hydroxocobalamin (Cyanokit 5g 凍晶靜脈注射劑) 5 g (2瓶各2.5g溶於100mL 0.9% NS) IV infusion run 15 min STAT
-2. [處方藥囑 - 輔助硫代供體] 25% Sodium Thiosulfate (硫代硫酸鈉) 12.5 g (50 mL) IV infusion over 10-30 min
-3. [處方藥囑 - 呼吸支持] 100% 高濃度氧氣 (Non-rebreather mask 15 L/min 或插管純氧)
-4. [致命防呆攔截] ⛔合併火場濃煙/CO中毒者，嚴禁開立 Sodium Nitrite (亞硝酸鈉)!`;
+2. [處方藥囑 - 呼吸支持] 100% 高濃度氧氣 (Non-rebreather mask 15 L/min 或插管純氧)
+3. [致命防呆攔截] ⛔合併火場濃煙/CO中毒者，嚴禁開立 Sodium Nitrite (亞硝酸鈉)!`;
 
         labs = `1. [急件檢驗 STAT] Stat ABG, Lactate, CO-Hb (碳氧血紅素), Met-Hb, Na, K, Cl, Troponin-I, ECG, 胸部 X 光
 2. [追蹤檢驗] 給藥後 1 小時與 2 小時追蹤 Lactate 與動脈血氣分析`;
@@ -1441,8 +1439,7 @@ ${planToxin}
 
       } else if (toxin === 'organophosphate') {
         meds = `1. [處方藥囑 - 阿托品化首劑] Atropine 1 mg to 2 mg IV push STAT; 每 5 分鐘劑量加倍 (例 2mg->4mg->8mg) 直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025); 穩定後持續輸注 10-20% 負荷總量/hr (成人上限 2 mg/hr)
-2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)
-3. [處方藥囑 - 鎮靜與抗癲癇] Midazolam 5 mg IV push prn (控制抽搐並保護中樞受體)`;
+2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)`;
 
         labs = `1. [急件檢驗 STAT] Stat RBC-AChE, 血清假性膽鹼酯酶 (PChE), ABG, Lactate, 胸部 X 光 (評估吸入性肺炎與肺水腫)
 2. [追蹤檢驗] 每 2-4 小時追蹤動脈血氧與酸鹼平衡`;
