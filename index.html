@@ -241,6 +241,19 @@
     .tx-chips a:hover { background: #e6efef; color: var(--tx-ink); }
     .tx-chips a.is-active { background: var(--tx-deep); color: #fff; }
     .tx-chips a.is-dim { opacity: .38; }
+    /* 搜尋中：章節按鈕換成「符合的主題」按鈕，點了直接跳到該卡片 */
+    .tx-hits { display: none; }
+    .tx-hits button {
+        flex: none; font-size: .84rem; color: #0f5c53; background: #e3f3f0;
+        border: 1px solid #b9dfd8; border-radius: 999px; padding: .3rem .75rem; white-space: nowrap; cursor: pointer;
+    }
+    .tx-hits button:hover { background: #cfeae5; }
+    .tx-hits span { flex: none; font-size: .8rem; color: #64748b; padding: .35rem .2rem; white-space: nowrap; }
+    body.tx-searching .tx-hits.has-hits { display: flex; }
+    body.tx-searching .tx-hits.has-hits + #txChips { display: none; }
+    .tx-foot-more { font-size: .82rem; color: #9fb4bb; margin: 0 0 1.4rem; line-height: 1.9; }
+    .tx-foot-more a { color: #cfe0e5; text-decoration: underline; text-underline-offset: 2px; }
+    .tx-foot-more a:hover { color: var(--tx-gold); }
 
     /* 搜尋中：收起工具列，讓結果直接出現在搜尋列下方 */
     body.tx-searching #txToolsLabel, body.tx-searching .tx-tools { display: none; }
@@ -324,6 +337,7 @@
                    aria-label="搜尋毒藥物或症狀">
             <button id="searchButton" type="button">搜尋</button>
         </div>
+        <div class="tx-chips tx-hits" id="txHits" aria-label="符合的主題" aria-live="polite"></div>
         <nav class="tx-chips" id="txChips" aria-label="章節導覽">
             <a href="#toxidromes">中毒症候群</a>
             <a href="#important-gaps">間隙</a>
@@ -1651,15 +1665,15 @@
             </div>
             <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="酒精戒斷 戒酒 Alcohol withdrawal CIWA-Ar 震顫譫妄 DT delirium tremens 癲癇 Thiamine 維生素B1 Phenobarbital Wernicke">
                 <div>
-                    <h3 class="text-xl font-bold text-[#bc6c25] mb-4">酒精戒斷 (Alcohol withdrawal)</h3>
-                    <p class="text-gray-600 mb-4">依美國成癮醫學會 (ASAM) 2020 臨床指引。CIWA-Ar：輕度 &lt;10、中度 10–18、重度 ≥19。</p>
+                    <h3 class="text-xl font-bold text-[#bc6c25] mb-4">酒精戒斷：ASAM 2020 指引重點</h3>
+                    <p class="text-gray-600 mb-4">依美國成癮醫學會 (ASAM) 2020 臨床指引整理，補充「乙醇中毒與戒斷」卡片。CIWA-Ar：輕度 &lt;10、中度 10–18、重度 ≥19。</p>
                     <div class="bg-gray-100 p-4 rounded-md">
                         <h4 class="font-bold text-lg text-[#264653]">治療核心</h4>
                         <p class="text-sm mt-1 text-gray-700"><b>BZD 為第一線</b>，優先選長效製劑；明顯肝病者選肝代謝較少者。<b>以症狀觸發式給藥 (symptom-triggered) 為首選</b>；重度戒斷採前負荷式給藥。<br><b>Thiamine</b> 預防 Wernicke 腦病變，優先靜脈或肌肉注射；與葡萄糖的給予順序不拘。<br>低血鎂、心律不整或曾有戒斷癲癇者補充鎂。<br><b>Phenobarbital</b>：BZD 有禁忌時的替代，或重度／頑固戒斷的輔助，由有經驗者執行；靜脈使用限高度監測環境。</p>
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm"><b>時程：</b>停酒後 6–24 小時出現戒斷；癲癇最早 8 小時、可到 48 小時，約 24 小時達高峰；幻覺 12–24 小時；<b>震顫譫妄在 72–96 小時</b>，持續 2–3 天。<br>輕度，或中度而無併發因素、未醉、無癲癇或譫妄病史、無重大共病且能回診者，可由急診轉為門診處置，並可開立 1–2 天藥物。發生戒斷癲癇後應收治於可監測的單位。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm"><b>ASAM 所列時程</b>（各文獻有出入，應視為區間）：停酒後 6–24 小時出現戒斷；癲癇最早 8 小時、可到 48 小時，約 24 小時達高峰；幻覺 12–24 小時；<b>震顫譫妄在 72–96 小時</b>，持續 2–3 天。<br>輕度，或中度而無併發因素、未醉、無癲癇或譫妄病史、無重大共病且能回診者，可由急診轉為門診處置，並可開立 1–2 天藥物。發生戒斷癲癇後應收治於可監測的單位。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm"><b>癲癇可能是戒斷的第一個、也是唯一的表現。</b>譫妄病人不適用 CIWA-Ar（依賴病人自述）。譫妄超過 72 小時要另找原因（藥物性譫妄或其他 GABA 類藥物戒斷）。口服 Thiamine 吸收差。<br><b>不建議：</b>口服或靜脈酒精；Phenytoin（除非另有癲癇症）；單用抗精神病藥治療譫妄；單用 α2 致效劑或乙型阻斷劑預防或治療癲癇與譫妄。</p></div>
                     <p class="text-xs text-gray-500 mt-3">參考：<a href="https://pubmed.ncbi.nlm.nih.gov/32511109/" target="_blank" rel="noopener" class="underline">ASAM 2020 指引</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/38747203/" target="_blank" rel="noopener" class="underline">GRACE-4 2024</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/37923363/" target="_blank" rel="noopener" class="underline">Phenobarbital 統合分析</a></p>
                 </div>
@@ -3502,6 +3516,7 @@
                 <a href="teach/">翻轉教學檢核卡</a>
                 <a href="https://ck5227.github.io/oncall-ed/" target="_blank" rel="noopener">急診室小醫師(毒物前後測遊戲)</a>
             </nav>
+            <p class="tx-foot-more">作者以 <a href="https://claude.com/" target="_blank" rel="noopener">Claude</a> 與 <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> 製作的其他網站：<a href="https://ck5227.github.io/xocova-ddi/" target="_blank" rel="noopener">Xocova 藥物交互作用查詢</a>、<a href="https://ck5227.github.io/your-doctor-site/" target="_blank" rel="noopener">你的醫生（依症狀了解可能疾病）</a>、<a href="https://ck5227.github.io/TRINETX/" target="_blank" rel="noopener">TriNetX 研究操作指南</a>、<a href="https://ck5227.github.io/bestep-daily/" target="_blank" rel="noopener">BESTEP 校園英文每日練</a><br>本站原始碼：<a href="https://github.com/ck5227/toxicology" target="_blank" rel="noopener">GitHub ck5227/toxicology</a></p>
         </div>
         <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
             <p class="font-bold text-[#e9c46a] mb-2">作者</p>
@@ -3717,7 +3732,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(document.querySelectorAll('.content-card'));
     cards.forEach(card => {
         card.dataset.searchText = norm(card.textContent + ' ' + (card.dataset.keywords || ''));
+        const h = card.querySelector('h3, h4');
+        card.dataset.title = h ? h.textContent.trim() : '';
+        card.dataset.kw = norm(card.dataset.keywords || '');
     });
+    const hitBar = document.getElementById('txHits');
+    // 符合的主題按鈕：標題符合的排最前，其次是關鍵字符合，最後才是內文提到
+    const renderHits = (q, hitCards) => {
+        hitBar.textContent = '';
+        if (q === '' || !hitCards.length) { hitBar.classList.remove('has-hits'); return; }
+        const rank = c => norm(c.dataset.title).indexOf(q) !== -1 ? 0 : (c.dataset.kw.indexOf(q) !== -1 ? 1 : 2);
+        const sorted = hitCards.filter(c => c.dataset.title).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const n = document.createElement('span');
+        n.textContent = '符合 ' + hitCards.length + ' 項';
+        hitBar.appendChild(n);
+        sorted.slice(0, 15).forEach(([, , c]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = c.dataset.title.replace(/\s*[（(][A-Za-z][^）)]*[）)]\s*$/, '');
+            b.addEventListener('click', () => {
+                const y = c.getBoundingClientRect().top + window.scrollY - document.getElementById('txSticky').offsetHeight - 10;
+                window.scrollTo(0, y);
+                searchInput.blur();
+            });
+            hitBar.appendChild(b);
+        });
+        hitBar.scrollLeft = 0;
+        hitBar.classList.add('has-hits');
+    };
     sections.forEach(sec => {
         if (!sec.querySelector('.content-card')) sec.dataset.searchText = norm(sec.textContent);
     });
@@ -3746,6 +3788,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const q = norm(searchInput.value);
         let firstMatch = null;
         let anyVisible = false;
+        const hitCards = [];
 
         sections.forEach(section => {
             const inSection = Array.from(section.querySelectorAll('.content-card'));
@@ -3757,6 +3800,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (hit) {
                         sectionHit = true;
                         if (!firstMatch) firstMatch = card;
+                        hitCards.push(card);
                     }
                 });
                 section.classList.toggle('hidden', !sectionHit);
@@ -3777,6 +3821,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 搜尋中收起工具列，並把畫面定位到搜尋列貼頂的位置：
         // 結果永遠從同一個位置開始，打字時不會跳動，手機鍵盤開著也看得到第一筆。
         document.body.classList.toggle('tx-searching', q !== '');
+        renderHits(q, hitCards);
         if (q !== '' && !shouldScroll) {
             window.scrollTo(0, document.querySelector('.tx-hero').offsetHeight);
         }
