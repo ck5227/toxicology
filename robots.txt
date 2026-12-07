@@ -2,5 +2,6 @@
 
 User-agent: *
 Allow: /
+Disallow: /template.html
 
 Sitemap: https://tox.tw/sitemap.xml
