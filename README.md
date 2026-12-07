@@ -4,6 +4,12 @@
 
 網站：https://tox.tw/
 
+## About (English)
+
+ToxWeb is a free, open-source quick reference for clinical toxicology, written in Traditional Chinese for emergency clinicians. It covers toxidrome recognition and the mechanisms, clinical presentation, antidotes, disposition, and clinical pitfalls of pesticide, drug, illicit-substance, industrial-gas, and caustic poisonings, with an antidote table, a gastrointestinal decontamination flow, and hemodialysis indications. Bedside tools include an interactive toxidrome differential, antidote decision support, and a referral checklist. It is a static website with nothing to install: https://tox.tw/.
+
+Author: Chi-Syuan Pan, MD, emergency physician and toxicologist, Department of Emergency Medicine, China Medical University Hospital, Taiwan. For education only; it does not replace clinical judgment.
+
 ## 檔案結構
 
 ```
