@@ -905,7 +905,7 @@
       } else if (toxin === 'organophosphate') {
         container.innerHTML = `
           <div class="font-bold text-slate-700 mb-1">🌾 有機磷 / 膽鹼激性危象評估</div>
-          <div class="text-slate-500">本工具列出標準起始劑量；Atropine 滴定終點以呼吸道分泌物變乾、肺部囉音消失為準，不以心跳為終點。詳見 <a href="../organophosphate/" class="underline">有機磷專頁</a>。</div>
+          <div class="text-slate-500">本工具列出標準起始劑量；Atropine 滴定終點以呼吸道分泌物變乾、肺部囉音消失為準。詳見 <a href="../organophosphate/" class="underline">有機磷專頁</a>。</div>
         `;
       } else {
         container.innerHTML = `
@@ -1233,10 +1233,23 @@
       const clinicalFlagsStr = flagList.length > 0 ? flagList.join('、') : '目前暫無致命器官衰竭';
 
       let planToxin = '';
+      let recLine = '請毒物科專科醫師急會診。';
+      // 甲醇：依臺北榮總職業醫學及臨床毒物部〈甲醇中毒之治療〉(2023.03) 所列「優先考慮啟動血液透析」條件
+      const tvHD = [];
       if (toxin === 'methanol') {
-        planToxin = `首選給予 Fomepizole ${(wt*15).toFixed(0)}mg (15mg/kg) IV 輸注 30 分鐘，併用 Folic acid 或 Leucovorin 1–2 mg/kg IV q4–6h；評估符合 EXTRIP Grade 1D/2D 緊急血液透析門檻，請腎臟科急置放洗腎導管。透析期間 Fomepizole 調整為 q4h 給藥。`;
+        if (ph !== null && ph < 7.3) tvHD.push('pH < 7.25–7.3');
+        if (flagAKI) tvHD.push('腎衰竭');
+        if (flagVisual) tvHD.push('視覺障礙');
+        if (flagShock) tvHD.push('生命徵象惡化（休克低血壓）');
+      }
+      const hdLine = tvHD.length
+        ? `依臺北榮總臨床毒物部〈甲醇中毒之治療〉(2023.03)，本例符合優先考慮啟動血液透析的條件：${tvHD.join('、')}。透析時 Fomepizole 給藥頻率改為 q4h；改用連續性腎臟替代療法時為 q8h。`
+        : `依臺北榮總臨床毒物部〈甲醇中毒之治療〉(2023.03)，依目前輸入資料未符合優先考慮血液透析的條件（腎衰竭、視覺障礙、生命徵象惡化、pH < 7.25–7.3）；另兩項條件「血清甲醇濃度 > 50 mg/dL」與「電解質不平衡且藥物治療無效」本工具未輸入，請另行確認。`;
+      const flagCOsbar = document.getElementById('flagCO') ? document.getElementById('flagCO').checked : false;
+      if (toxin === 'methanol') {
+        planToxin = `首選給予 Fomepizole ${(wt*15).toFixed(0)}mg (15mg/kg) IV 輸注 30 分鐘，併用 Folic acid 或 Leucovorin 1–2 mg/kg IV q4–6h。${hdLine}`;
       } else if (toxin === 'cyanide') {
-        planToxin = `首選給予 Hydroxocobalamin (Cyanokit) 5g IV 輸注 15 分鐘，100% 高濃度氧氣支持。防呆提醒：禁忌優先使用亞硝酸鈉。`;
+        planToxin = `首選給予 Hydroxocobalamin (Cyanokit) 5g IV 輸注 15 分鐘，100% 高濃度氧氣支持。${flagCOsbar ? '合併火場濃煙／一氧化碳中毒：禁止優先使用亞硝酸鈉。' : ''}`;
       } else if (toxin === 'apap') {
         const cappedWt = Math.min(wt, 100);
         planToxin = `依體重上限防呆 (${cappedWt}kg) 啟動 NAC 3 階段靜脈輸注：第一階段 ${(cappedWt*150).toFixed(0)}mg/1hr，第二階段 ${(cappedWt*50).toFixed(0)}mg/4hr，第三階段 ${(cappedWt*100).toFixed(0)}mg/16hr。`;
@@ -1246,6 +1259,20 @@
         planToxin = `評估給予 DigiFab 特異性抗體。`;
       } else if (toxin === 'organophosphate') {
         planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。`;
+      }
+
+      if (toxin === 'methanol') {
+        recLine = '請毒物科／腎臟科專科醫師急會診，依上述條件評估血液透析（優先血液透析；血流動力學不穩定時考慮連續性腎臟替代療法）。';
+      } else if (toxin === 'cyanide') {
+        recLine = '請毒物科專科醫師急會診。血液透析無法有效清除氰化物，治療以解毒劑與 100% 氧氣為主；備妥氣管插管、呼吸器與升壓劑。';
+      } else if (toxin === 'apap') {
+        recLine = '請毒物科專科醫師急會診。NAC 為主要治療，多數不需透析；極大量攝入且有早期意識改變或嚴重代謝性酸中毒時，依 EXTRIP 評估透析。ALT/AST 翻倍且 INR > 2.0 時，照會胃腸肝膽科與器官移植團隊。';
+      } else if (toxin === 'methemoglobin') {
+        recLine = '請毒物科專科醫師急會診。常規血液透析無效；Met-Hb > 50% 合併休克，或確認蠶豆症無法使用甲烯藍時，照會血液科與血庫準備換血療法。';
+      } else if (toxin === 'digoxin') {
+        recLine = '請毒物科／心臟科專科醫師急會診。血液透析與血液灌洗均無法清除 Digoxin，治療為 DigiFab；備經靜脈心臟節律器，藥物難治性休克或心搏停止時評估 VA-ECMO。';
+      } else if (toxin === 'organophosphate') {
+        recLine = '請毒物科專科醫師急會診。血液灌流或透析不建議常規使用，核心為充分阿托品化；若需插管，避免優先使用 Succinylcholine。';
       }
 
       const sParts = [];
@@ -1278,7 +1305,7 @@ ${planToxin}
 如本院無此解毒劑存量，需立即通報並進線「衛生福利部全國解毒劑儲備網」(02-2871-7121) 啟動緊急跨院調撥。
 
 [R - Recommendation 建議]
-1. 請毒物科 / 腎臟科專科醫師急會診，共同評估是否需即刻執行緊急血液透析 (IHD/CRRT)。
+1. ${recLine}
 2. 藥劑部協助確認院內存量或協調轄區責任醫院調撥專案解毒劑。
 3. 安排加護病房 (ICU) 床位以利持續監測血行動力學及連續性治療。
 --------------------------------------------------
