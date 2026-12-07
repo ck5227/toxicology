@@ -1104,7 +1104,8 @@
         const flagG6PD = document.getElementById('flagG6PD') ? document.getElementById('flagG6PD').checked : false;
         const mbDose = (wt * 1.5).toFixed(0);
 
-        doseBox.innerHTML = `
+        const mbLabelRef = `<p class="mt-1">依據：ProvayBlue 仿單第 4 節將 G6PD 缺乏列為禁忌（<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232#section-4" target="_blank" rel="noopener" class="underline">DailyMed</a>）。</p>`;
+        const mbDoseBlock = flagG6PD ? '' : `
           <div class="p-4 bg-blue-50 border-l-4 border-blue-600 rounded-xl space-y-2">
             <div class="flex justify-between items-start">
               <h4 class="font-extrabold text-blue-950 text-sm">🚨 首選解毒劑：1% Methylene Blue（甲烯藍靜脈注射液）</h4>
@@ -1116,15 +1117,18 @@
               <p>• <strong>重複劑量：</strong> 60 分鐘後若發紺未緩解可重複一次（最高累積劑量不宜超過 7 mg/kg，防範甲烯藍自身誘發溶血）。</p>
             </div>
           </div>
+        `;
 
-          <div class="p-3.5 ${flagG6PD ? 'bg-red-600 text-white animate-pulse' : 'bg-red-50 text-red-950'} border-l-4 border-red-700 rounded-xl text-xs space-y-1">
-            <div class="font-bold text-xs flex items-center gap-1.5">
-              <span>⛔ 致命防呆警示：G6PD 缺乏症 (蠶豆症) 患者嚴禁使用 Methylene Blue！</span>
+        doseBox.innerHTML = mbDoseBlock + `
+          <div class="p-3.5 ${flagG6PD ? 'bg-red-600 text-white' : 'bg-red-50 text-red-950'} border-l-4 border-red-700 rounded-xl text-xs space-y-1">
+            <div class="font-bold ${flagG6PD ? 'text-sm' : 'text-xs'} flex items-center gap-1.5">
+              <span>${flagG6PD ? '⛔ 已勾選 G6PD 缺乏症 (蠶豆症)：禁用 Methylene Blue，本工具不顯示甲烯藍劑量' : '⛔ 致命防呆警示：G6PD 缺乏症 (蠶豆症) 患者嚴禁使用 Methylene Blue！'}</span>
             </div>
             <p>
               Methylene Blue 依賴紅血球 NADPH 進行還原反應。在 G6PD 缺乏患者體內無法還原，不僅完全無效，更會<strong>直接誘發嚴重急性血管內溶血 (Acute Hemolysis) 及 Heinz body 溶血性貧血！</strong>
             </p>
             <p class="font-bold underline mt-1">替代方案：改用大劑量 Vitamin C (Ascorbic acid 1.5–3g IV q6h)、高壓氧 (HBO) 或緊急換血治療 (Exchange Transfusion)。</p>
+            ${mbLabelRef}
           </div>
         `;
 
