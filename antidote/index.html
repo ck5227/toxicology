@@ -996,7 +996,6 @@
               <span>品項調度：Fomepizole (Fomeject 康立解 1.5g)</span>
               <span class="text-xs bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded">特定儲備醫院品項</span>
             </div>
-            <p class="text-xs text-indigo-900">• <strong>儲備醫院（114 年 6 月名單）：</strong> 臺北榮總、台大醫院、三軍總醫院（內湖）、林口長庚、台中榮總、中國醫藥大學附設醫院、中山醫學大學附設醫院、彰化基督教醫院、奇美醫院、柳營奇美醫院、佳里奇美醫院、高雄醫學大學附設中和紀念醫院（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-793.htm" target="_blank" rel="noopener" class="underline">儲備網名單</a>）。本頁舊版舉例的成大、高榮不在這份名單內。</p>
             <p class="text-xs text-indigo-900">• <strong>調度指令：</strong> 若貴院藥庫無常備，請立即進線 <strong>02-2871-7121</strong>（北榮臨床毒藥物防治諮詢中心），值班毒物專科醫師將協助指派最近儲備醫院供藥。</p>
             <p class="text-xs text-indigo-800">• <strong>調用後通報：</strong> 調用醫師於 24 小時內將異動通報單（轉入）傳真回管控中心，並於一週內將使用報告書及個案病歷摘要傳真或 e-mail 至管控中心（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-754.htm" target="_blank" rel="noopener" class="underline">非配置醫院的轉介流程</a>）。</p>
           </div>
@@ -1074,6 +1073,7 @@
               <p>• <strong>第 2 階段：</strong> <span class="font-bold font-mono text-emerald-950">${stage2} mg</span> (50 mg/kg)，靜脈輸注 <strong>4 小時</strong>。</p>
               <p>• <strong>第 3 階段：</strong> <span class="font-bold font-mono text-emerald-950">${stage3} mg</span> (100 mg/kg)，靜脈輸注 <strong>16 小時</strong>。</p>
               <p class="text-[11px] text-emerald-700 font-medium">總劑量：300 mg/kg 於 21 小時內輸注完成。稀釋體積依院內規範與所用產品之中文仿單（低體重與限液者需調整）。第 3 階段結束時，若未同時符合停藥條件（APAP &lt; 10 mcg/mL、INR &lt; 2、AST/ALT 正常或自高點顯著下降、臨床狀況良好），維持第 3 階段速率繼續輸注。詳見 <a href="../acetaminophen/" class="underline">乙醯胺酚專頁</a>。</p>
+              <p class="text-[11px] text-emerald-800">• <strong>儲備網列出的其他給法</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-794.htm" target="_blank" rel="noopener" class="underline">儲備網 N-Acetylcysteine</a>）：靜脈 2-bag：200 mg/kg（${(cappedWt*200).toFixed(0)} mg）滴注 4 小時，再 100 mg/kg（${(cappedWt*100).toFixed(0)} mg）至少 16 小時；靜脈 48 小時：140 mg/kg，再 70 mg/kg q4h × 12 次；口服 72 小時：140 mg/kg，再 70 mg/kg q4h × 17 次（意識不清應避免）。上面試算的 3-bag（150／50／100 mg/kg）與儲備網相同。儲備網：停藥前檢測 ALT、AST，異常則建議繼續給予；靜脈給藥速度不可過快（建議 60 分鐘）。</p>
             </div>
           </div>
         `;
@@ -1140,7 +1140,7 @@
 
         stockingBox.innerHTML = `
           <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900">
-            <strong>儲備調度：</strong> 甲烯藍 (Methylene Blue 1%) 採購醫院名單見<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-790.htm" target="_blank" rel="noopener" class="underline">儲備網甲烯藍採購醫院列表</a>；本院無庫存時致電 02-2871-7121。
+            <strong>儲備調度：</strong> 甲烯藍 (Methylene Blue 1%) 為解毒劑儲備網品項；本院無庫存時致電 02-2871-7121。
           </div>
         `;
 
@@ -1197,6 +1197,7 @@
             <div class="text-xs text-teal-900 space-y-1.5">
               <p>• <strong>1. Atropine (對抗毒蕈鹼症狀)：</strong> 依 AHA 2025：成人首劑 <strong>1–2 mg IV</strong>（兒童 0.02 mg/kg），每 5 分鐘劑量加倍，直到<strong>支氣管分泌物、支氣管痙攣與心搏過緩</strong>獲得改善；穩定後持續輸注，每小時給予總負荷劑量的 10–20%（成人上限 2 mg/h）。臨床上常以<strong>「阿托品化 (Atropinization)」</strong>判斷（氣管分泌物乾燥、收縮壓 &gt; 80 mmHg、心跳 &gt; 80 bpm、瞳孔不再針狀）。</p>
               <p>• <strong>2. Pralidoxime (PAM / 重活化膽鹼酯酶)：</strong> 依 AHA 2025：成人首劑 <strong>2 g</strong> 溶於 100 mL 0.9% NS 靜脈輸注 15–30 分鐘（<strong>不可推注</strong>），或 0.6 g IM（最多 3 劑）；維持以 <strong>1 g/h</strong> 持續靜脈滴注，直到臨床症狀改善穩定 24 小時以上。兒童 20–50 mg/kg，維持 10–20 mg/kg/h。</p>
+              <p>• <strong>儲備網劑量對照：</strong> <strong>Atropine</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-799.htm" target="_blank" rel="noopener" class="underline">儲備網 Atropine，2023/02/06</a>）：成人初始 1–2 mg，每 10–15 分鐘給予；兒童 0.05 mg/kg IV；維持每 10–30 分鐘依氣管分泌物密切觀察給藥，停藥時漸漸減量；亦可持續靜脈注射，成人每小時 0.004–0.016 mg/kg。監測呼吸狀況與囉音，瞳孔大小及心跳快慢不能作為監測。<strong>Pralidoxime</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-805.htm" target="_blank" rel="noopener" class="underline">儲備網 Pralidoxime，2023/2/6</a>）：成人 2 g IVD 30 分鐘，維持 10 mg/kg/hr（上限 500 mg/hr；本例 ${Math.min(wt*10,500).toFixed(0)} mg/hr）；兒童 30 mg/kg（上限 2 g），維持 10 mg/kg/hr；無症狀滿 24 小時可考慮停用；APACHE II ≧ 26 或用藥超過 72 小時仍有症狀，建議聯繫毒藥物諮詢中心。兩份來源的 Atropine 給藥間隔與 PAM 維持劑量不同，請依臨床與院內慣例選用。</p>
             </div>
           </div>
 
@@ -1265,9 +1266,9 @@
           ? `病人已確診蠶豆症 (G6PD 缺乏)：嚴禁使用 Methylene Blue，與毒物科討論換血治療或靜脈 Vitamin C。`
           : `給予 1% Methylene Blue ${(wt*1.5).toFixed(0)}mg (1.5mg/kg) 靜脈給予 5–30 分鐘；給藥前確認未併用血清素作用藥物。若確認蠶豆症 (G6PD 缺乏) 則嚴禁使用，與毒物科討論換血治療或靜脈 Vitamin C。`;
       } else if (toxin === 'digoxin') {
-        planToxin = `評估給予 DigiFab 特異性抗體。`;
+        planToxin = `評估給予 DigiFab：儲備網中心建議先給 1-2 支，1 小時無反應（心電圖、血液動力學、鉀離子）可重複；仿單公式（濃度×體重÷100）試算 ${Math.ceil((txNum('digoxinLevel') * wt) / 100)} 支。`;
       } else if (toxin === 'organophosphate') {
-        planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。`;
+        planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。儲備網劑量：Atropine 1-2 mg 每 10-15 分鐘；PAM 維持 10 mg/kg/hr（上限 500 mg/hr）。`;
       }
 
       if (toxin === 'methanol') {
@@ -1425,7 +1426,7 @@ ${planToxin}
       } else if (toxin === 'digoxin') {
         const digLevel = txNum('digoxinLevel'); // 必填，已於 calculate() 檢查
         const calcVials = Math.ceil((digLevel * wt) / 100);
-        meds = `1. [處方藥囑 - 首選解毒劑] Digoxin-specific Fab (DigiFab 40mg/支) ${calcVials} 支 (心跳停止/未知劑量經驗給予 10-20 支) in 100 mL 0.9% NS IV drip 30 min STAT (心搏驟停時 IV push)
+        meds = `1. [處方藥囑 - 首選解毒劑] Digoxin-specific Fab (DigiFab 40mg/支) 1-2 支（儲備網中心建議量；1 小時無反應可重複。仿單公式試算 ${calcVials} 支；心跳停止/未知劑量仿單建議 10-20 支）in 100 mL 0.9% NS IV drip 30 min STAT (心搏驟停時 IV push)
 2. [降鉀處方 - 僅於確認高血鉀時開立，請依實測血鉀判斷] RI 10U + 50% Glucose 50 mL IV push; Sodium Bicarbonate 50 mEq IV; Lokelma 10g PO`;
 
         labs = `1. [急件檢驗 STAT] Stat Digoxin level, K+, Na+, Mg2+, Ca2+, BUN, Cr, 12-lead ECG STAT
@@ -1440,7 +1441,8 @@ ${planToxin}
 
       } else if (toxin === 'organophosphate') {
         meds = `1. [處方藥囑 - 阿托品化首劑] Atropine 1 mg to 2 mg IV push STAT; 每 5 分鐘劑量加倍 (例 2mg->4mg->8mg) 直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025); 穩定後持續輸注 10-20% 負荷總量/hr (成人上限 2 mg/hr)
-2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)`;
+2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)
+3. [劑量對照 - 儲備網] Atropine 1-2 mg 每 10-15 分鐘；PAM 2 g IVD 30 min，維持 10 mg/kg/hr（上限 500 mg/hr）= ${Math.min(wt*10,500).toFixed(0)} mg/hr`;
 
         labs = `1. [急件檢驗 STAT] Stat RBC-AChE, 血清假性膽鹼酯酶 (PChE), ABG, Lactate, 胸部 X 光 (評估吸入性肺炎與肺水腫)
 2. [追蹤檢驗] 每 2-4 小時追蹤動脈血氧與酸鹼平衡`;
