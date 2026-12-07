@@ -266,11 +266,11 @@
                 <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
                     <div>
                         <label class="text-[10px] text-slate-500">Albumin (g/dL, 校正AG)</label>
-                        <input type="number" step="0.1" id="albumin" value="4.0" class="w-full border border-slate-200 rounded p-1 font-mono text-xs" oninput="calculate()">
+                        <input type="number" step="0.1" id="albumin" placeholder="選填" class="w-full border border-slate-200 rounded p-1 font-mono text-xs" oninput="calculate()">
                     </div>
                     <div>
                         <label class="text-[10px] text-slate-500">Ethanol (mg/dL, 校正Osm)</label>
-                        <input type="number" id="ethanol" value="0" class="w-full border border-slate-200 rounded p-1 font-mono text-xs" oninput="calculate()">
+                        <input type="number" id="ethanol" placeholder="選填" class="w-full border border-slate-200 rounded p-1 font-mono text-xs" oninput="calculate()">
                     </div>
                 </div>
             </div>
@@ -309,7 +309,7 @@
         <div class="lg:col-span-7 space-y-5" id="txResults">
             <div id="txIncomplete" role="status" style="padding:1rem 1.25rem;border:2px dashed #94a3b8;background:#f8fafc;color:#334155;border-radius:.75rem;font-size:.9rem;line-height:1.7">
                 <p style="font-weight:800">尚未產生試算</p>
-                <p>請先填左側標示「必填」的欄位（依所選毒物而定），或載入範例情境。標示「選填」的檢驗值可留白，留白就不會出現在結果中，也不會自動帶入任何數值。</p>
+                <p>請先填左側標示「必填」的欄位（依所選毒物而定），或載入範例情境。標示「選填」的檢驗值可留白，留白就不會出現在結果中，也不會自動帶入任何數值（白蛋白留白則不顯示校正後 AG；乙醇留白則滲透壓間隙標示為未校正）。</p>
                 <p id="txMissing" style="color:#b91c1c;font-weight:700"></p>
             </div>
             <div id="txSampleTag" role="alert" style="padding:.6rem 1rem;border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d;border-radius:.75rem;font-size:.85rem;font-weight:700">
@@ -704,8 +704,8 @@
 
     function clearAllInputs() {
       ['weight','age','ph','hco3','na','cl','glu','bun','measOsm','lactate'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('albumin').value = '4.0';
-      document.getElementById('ethanol').value = '0';
+      document.getElementById('albumin').value = '';
+      document.getElementById('ethanol').value = '';
       ['flagVisual','flagComa','flagShock','flagAKI'].forEach(id => { document.getElementById(id).checked = false; });
       delete document.getElementById('toxinSpecificInputs').dataset.toxin;
       document.body.classList.remove('tx-sample');
@@ -713,6 +713,7 @@
     }
 
     // 讀取數值：空白或非數字回傳 null，絕不帶入預設值
+    let txOgUncorrected = false;
     function txNum(id) {
       const el = document.getElementById(id);
       if (!el) return null;
@@ -736,7 +737,7 @@
       const LABELS = {weight:'體重', age:'年齡', ph:'pH', hco3:'HCO₃', na:'Na', cl:'Cl', glu:'血糖', bun:'BUN', measOsm:'實測滲透壓', lactate:'乳酸', albumin:'白蛋白', ethanol:'乙醇濃度', digoxinLevel:'Digoxin 濃度'};
       // 必填欄位依毒物而定：只要求該毒物試算真正用到的欄位
       const REQUIRED = {
-        methanol: ['weight','ph','hco3','na','cl'],   // 劑量用體重；EXTRIP 分級用 pH 與 AG
+        methanol: ['weight','ph'],   // 劑量用體重；北榮透析條件用 pH
         digoxin: ['weight','digoxinLevel'],           // Fab 支數 = 濃度 × 體重 / 100
         cyanide: ['weight'], methemoglobin: ['weight'], apap: ['weight'], organophosphate: ['weight']
       };
@@ -769,7 +770,9 @@
       // 未輸入的檢驗值不代入任何數字，對應的結果顯示「未輸入」
       const ag = has(na, cl, hco3) ? (na - (cl + hco3)) : null;
       const agCorr = (ag !== null && albumin !== null) ? ag + (2.5 * (4.0 - albumin)) : null;
-      const calcOsm = has(na, glu, bun, ethanol) ? (2 * na) + (glu / 18) + (bun / 2.8) + (ethanol / 4.6) : null;
+      // 未輸入乙醇濃度時仍算出滲透壓間隙，但標明「未校正乙醇」，且不給判讀
+      txOgUncorrected = (ethanol === null);
+      const calcOsm = has(na, glu, bun) ? (2 * na) + (glu / 18) + (bun / 2.8) + (ethanol === null ? 0 : ethanol / 4.6) : null;
       const osmGap = has(measOsm, calcOsm) ? measOsm - calcOsm : null;
 
       let deltaRatio = null;
@@ -823,7 +826,11 @@
       if (osmGap === null) {
         ogCard.className = 'p-3.5 rounded-xl border bg-slate-50 transition';
         ogStatEl.className = 'text-xs font-normal mt-1 text-slate-400';
-        ogStatEl.innerText = '未輸入實測滲透壓、Na、血糖、BUN 或乙醇';
+        ogStatEl.innerText = '未輸入實測滲透壓、Na、血糖或 BUN';
+      } else if (txOgUncorrected) {
+        ogCard.className = 'p-3.5 rounded-xl border bg-slate-50 transition';
+        ogStatEl.className = 'text-xs font-bold mt-1 text-slate-600';
+        ogStatEl.innerText = '未輸入乙醇濃度：此為未校正值，有飲酒時會偏高，請勿單獨據此判讀';
       } else if (osmGap > 25) {
         ogCard.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50/70 transition';
         ogStatEl.className = 'text-xs font-bold mt-1 text-red-600 flex items-center gap-1';
@@ -931,8 +938,13 @@
         const loadingFomepizole = (wt * 15).toFixed(0);
         const maintFomepizole = (wt * 10).toFixed(0);
 
-        const grade1D = (ph <= 7.15 || flagVisual || flagComa || flagAKI || ag > 24);
-        const grade2D = (!grade1D && ph < 7.3);
+        // 依臺北榮總職業醫學及臨床毒物部〈甲醇中毒之治療〉(2023.03)「優先考慮啟動血液透析」條件
+        const tvHD = [];
+        if (ph < 7.3) tvHD.push('pH < 7.25–7.3');
+        if (flagAKI) tvHD.push('腎衰竭');
+        if (flagVisual) tvHD.push('視覺障礙');
+        if (flagShock) tvHD.push('生命徵象惡化（休克低血壓）');
+        const tvSrc = '<p class="text-[11px] text-slate-500">依據：臺北榮總職業醫學及臨床毒物部〈甲醇中毒之治療〉(2023.03；本表為一般性原則，實際治療依個案與臨床判斷)。「血清甲醇濃度 &gt; 50 mg/dL」與「電解質不平衡且藥物治療無效」兩項條件本工具未輸入，請另行確認。本頁舊版採 EXTRIP 分級（pH ≤ 7.15、視力障礙、昏迷、腎衰竭、AG &gt; 24；<a href="https://pubmed.ncbi.nlm.nih.gov/25493973/" target="_blank" rel="noopener" class="underline">PubMed</a>）。</p>';
 
         doseBox.innerHTML = `
           <div class="p-4 bg-purple-50 border-l-4 border-purple-600 rounded-xl space-y-2">
@@ -958,34 +970,27 @@
           </div>
         `;
 
-        if (grade1D) {
-          extripBadge.innerText = 'EXTRIP: Grade 1D 強烈建議緊急透析';
-          extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-red-600 text-white animate-pulse';
+        if (tvHD.length) {
+          extripBadge.innerText = '北榮 2023：優先考慮血液透析';
+          extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-red-600 text-white';
           extripBox.innerHTML = `
             <div class="p-4 bg-red-50 border-l-4 border-red-600 rounded-xl space-y-1.5 text-xs text-red-950">
-              <div class="font-bold text-sm flex items-center gap-1.5 text-red-900">
-                <span>🚨 符合 EXTRIP Grade 1D 強烈血液透析 (IHD) 指徵！</span>
-              </div>
-              <p>病患已觸發絕對透析切點：${ph <= 7.15 ? '【pH ≤ 7.15 嚴重酸中毒】' : ''} ${flagVisual ? '【視力障礙/視野缺損】' : ''} ${flagComa ? '【中樞神經昏迷】' : ''} ${flagAKI ? '【腎衰竭/少尿】' : ''} ${ag > 24 ? '【陰離子間隙 > 24】' : ''}。</p>
-              <p class="font-semibold text-red-800">• 透析模式首選：間歇性血液透析 (Intermittent Hemodialysis, IHD)；若血行動力學極度不穩則考慮高流速 CRRT。</p>
-              <p class="text-[11px] text-red-700">• 停止透析指標：代謝性酸中毒完全校正，且血中甲醇濃度 &lt; 20 mg/dL（或 Osm Gap 回歸正常 &lt; 10）。</p>
-            </div>
-          `;
-        } else if (grade2D) {
-          extripBadge.innerText = 'EXTRIP: 酸中毒持續即需透析';
-          extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-500 text-white';
-          extripBox.innerHTML = `
-            <div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded-xl text-xs space-y-1 text-amber-950">
-              <div class="font-bold">⚠️ 代謝性酸中毒：預先照會血液透析</div>
-              <p>pH &lt; 7.3：先給 ADH 抑制劑與碳酸氫鈉。依 EXTRIP，<b>給予支持療法與解毒劑後酸中毒仍持續</b>即為透析適應症；EXTRIP 未訂滲透壓間隙門檻。<a href="https://pubmed.ncbi.nlm.nih.gov/25493973/" target="_blank" rel="noopener" class="underline">PubMed</a></p>
+              <div class="font-bold text-sm text-red-900">符合「優先考慮啟動血液透析」條件</div>
+              <p>本例符合：${tvHD.map(x => '【' + x + '】').join(' ')}。</p>
+              <p class="font-semibold text-red-800">• 優先考慮啟動血液透析 (HD)；若血流動力學不穩定，考慮連續性腎臟替代療法（CVVH、CVVHDF 等）。</p>
+              <p>• 血液透析時：乙醇劑量加倍，或 Fomepizole 給藥頻率改為 q4h；連續性腎臟替代療法時 Fomepizole 改為 q8h。</p>
+              ${ph < 7.3 ? '<p>• pH &lt; 7.3：給予 bicarbonate 以維持 pH &gt; 7.3。</p>' : ''}
+              <p class="text-[11px] text-red-700">• 治療終點：血清甲醇濃度 &lt; 20 mg/dL。</p>
+              ${tvSrc}
             </div>
           `;
         } else {
           extripBadge.innerText = '持續內科監測';
           extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700';
           extripBox.innerHTML = `
-            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
-              尚未達 EXTRIP 絕對緊急透析門檻。先以 Fomepizole 阻斷代謝毒素產生，每 2 小時追蹤一次 ABG、AG 與 Osm Gap。
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 space-y-1.5">
+              <p>依目前輸入資料，未符合優先考慮血液透析的條件（腎衰竭、視覺障礙、生命徵象惡化、pH &lt; 7.25–7.3）。</p>
+              ${tvSrc}
             </div>
           `;
         }
@@ -1285,7 +1290,7 @@
       if (abg.length) sLine += `\n目前動脈血 ${abg.join('、')}。`;
       const bArr = [];
       if (ag !== null) bArr.push(`• Anion Gap (陰離子間隙): ${ag.toFixed(1)} mmol/L (正常 8-12)`);
-      if (osmGap !== null) bArr.push(`• Osmolar Gap (滲透壓間隙): ${osmGap.toFixed(1)} mOsm/kg (正常 < 10)`);
+      if (osmGap !== null) bArr.push(`• Osmolar Gap (滲透壓間隙${txOgUncorrected ? '，未校正乙醇' : ''}): ${osmGap.toFixed(1)} mOsm/kg (正常 < 10)`);
       if (lactate !== null) bArr.push(`• 乳酸濃度 (Lactate): ${lactate.toFixed(1)} mmol/L`);
       const bLines = bArr.length ? bArr.join('\n') : '• （未輸入檢驗數值）';
 
@@ -1445,7 +1450,7 @@ ${planToxin}
       if (age !== null) pParts.push(`年齡 ${age} 歲`);
       if (ph !== null) pParts.push(`pH ${ph.toFixed(2)}`);
       if (ag !== null) pParts.push(`AG ${ag.toFixed(1)}`);
-      if (osmGap !== null) pParts.push(`OsmGap ${osmGap.toFixed(1)}`);
+      if (osmGap !== null) pParts.push(`OsmGap ${osmGap.toFixed(1)}${txOgUncorrected ? '（未校正乙醇）' : ''}`);
 
       const orderSet = `【急診重症毒物 SOP 醫藥囑套裝 — ${toxinMap[toxin]}】
 ==================================================
