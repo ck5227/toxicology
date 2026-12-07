@@ -242,6 +242,8 @@
     .tx-chips a.is-active { background: var(--tx-deep); color: #fff; }
     .tx-chips a.is-dim { opacity: .38; }
 
+    /* 搜尋中：收起工具列，讓結果直接出現在搜尋列下方 */
+    body.tx-searching #txToolsLabel, body.tx-searching .tx-tools { display: none; }
     .tx-eyebrow {
         font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: #64748b;
         margin: .25rem 0 .65rem; text-transform: uppercase;
@@ -346,7 +348,7 @@
 
 <main class="container mx-auto p-4 md:p-8">
 
-    <p class="tx-eyebrow">工具與教學</p>
+    <p class="tx-eyebrow" id="txToolsLabel">工具與教學</p>
     <nav class="tx-tools" aria-label="工具與教學">
         <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" style="--c:#c27c0e">
             <small>解毒劑 · 官方網站 ↗</small>
@@ -530,7 +532,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="巴拉刈 Paraquat 肺纖維化 脈衝療法 血液灌流 自由基">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="除草劑 巴拉刈 Paraquat 肺纖維化 脈衝療法 血液灌流 自由基">
                 <div>
                     <h3 class="text-xl font-bold text-[#003049] mb-4">巴拉刈 (Paraquat)</h3>
                     <p class="text-gray-600 mb-4">產生大量自由基，導致多重器官衰竭，特別是對肺部造成不可逆的纖維化。</p>
@@ -547,7 +549,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="嘉磷塞 Glyphosate 介面活性劑 surfactant 年年春">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="除草劑 嘉磷塞 Glyphosate 介面活性劑 surfactant 年年春">
                 <div>
                     <h3 class="text-xl font-bold text-[#40916c] mb-4"><a href="glyphosate/" class="hover:underline">嘉磷塞 (Glyphosate)</a></h3>
                     <p class="text-gray-600 mb-4">本身毒性低，主要毒性來自配方中的介面活性劑 (surfactant)，導致腸胃道腐蝕及全身性影響。</p>
@@ -578,7 +580,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="固殺草 Glufosinate 麩醯胺酸 血氨 延遲性神經毒性">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="除草劑 固殺草 Glufosinate 麩醯胺酸 血氨 延遲性神經毒性">
                 <div>
                     <h3 class="text-xl font-bold text-[#0096b7] mb-4">固殺草 (Glufosinate)</h3>
                     <p class="text-gray-600 mb-4">抑制麩醯胺酸合成酶，導致血氨升高，產生延遲性神經毒性。</p>
@@ -661,7 +663,7 @@
         <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">藥物中毒的處置核心在於支持性療法，並在適當時機使用特定解毒劑。對於躁動或抽搐的患者，Benzodiazepines 是第一線藥物。</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="乙醯胺酚 普拿疼 Acetaminophen Paracetamol NAC NAPQI 肝衰竭 Rumack 治療線 nomogram 兩袋法 20小時 21小時 三袋法 200mg/kg 10公克">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="乙醯胺酚 普拿疼 Panadol Tylenol 泰諾 退燒藥 止痛藥 Acetaminophen Paracetamol NAC NAPQI 肝衰竭 Rumack 治療線 nomogram 兩袋法 20小時 21小時 三袋法 200mg/kg 10公克">
                 <div>
                     <h3 class="text-xl font-bold text-[#e76f51] mb-4"><a href="acetaminophen/" class="hover:underline">乙醯胺酚 (Acetaminophen)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -795,7 +797,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鎮靜安眠 Sedative hypnotic Benzodiazepine BZD Zolpidem 史蒂諾斯 Flumazenil GABA">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鎮靜安眠 Sedative hypnotic Benzodiazepine BZD Zolpidem 史蒂諾斯 使蒂諾斯 Stilnox 安眠藥 鎮定劑 Flumazenil GABA">
                 <div>
                     <h3 class="text-xl font-bold text-[#457b9d] mb-4">鎮靜安眠藥 (Sedative-hypnotics)</h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -854,7 +856,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Depakin 帝拔癲 Valproic acid VPA 腸肝循環 MDAC 高血氨 L-carnitine">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Depakin Depakine 帝拔癲 抗癲癇藥 Valproic acid VPA 腸肝循環 MDAC 高血氨 L-carnitine">
                 <div>
                     <h3 class="text-xl font-bold text-[#3a86ff] mb-4"><a href="valproic-acid/" class="hover:underline">Valproic Acid (Depakin)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -872,7 +874,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Theophylline 茶鹼 PDE 低血鉀 癲癇 MDAC 血液透析 頑固性嘔吐 Esmolol">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Theophylline Aminophylline 茶鹼 氣喘藥 PDE 低血鉀 癲癇 MDAC 血液透析 頑固性嘔吐 Esmolol">
                 <div>
                     <h3 class="text-xl font-bold text-[#006d77] mb-4"><a href="theophylline/" class="hover:underline">茶鹼 (Theophylline)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -972,7 +974,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鈣離子通道阻斷劑 CCB calcium channel blocker 低血壓 心搏過緩 高血糖 HIDT 高劑量胰島素 緩釋 Norepinephrine IVLE HIE 升壓劑 vasopressor">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="血壓藥 降血壓藥 鈣離子通道阻斷劑 CCB calcium channel blocker 低血壓 心搏過緩 高血糖 HIDT 高劑量胰島素 緩釋 Norepinephrine IVLE HIE 升壓劑 vasopressor">
                 <div>
                     <h3 class="text-xl font-bold text-[#2a9d8f] mb-4"><a href="ccb-betablocker/" class="hover:underline">鈣離子通道阻斷劑 (CCB)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1057,7 +1059,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Metformin 二甲雙胍 MALA 乳酸中毒 metformin-associated lactic acidosis 糖尿病 EXTRIP 血液透析 HAGMA 複合體I 腎功能">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="糖尿病藥 降血糖藥 Metformin 二甲雙胍 MALA 乳酸中毒 metformin-associated lactic acidosis 糖尿病 EXTRIP 血液透析 HAGMA 複合體I 腎功能">
                 <div>
                     <h3 class="text-xl font-bold text-[#1d3557] mb-4">Metformin／乳酸中毒 (MALA)</h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1120,7 +1122,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="磺醯脲 磺醯脲類 Sulfonylurea Glibenclamide Glimepiride Gliclazide Glipizide 低血糖 Octreotide 善得定 葡萄糖 反彈性低血糖 降血糖藥 中風">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="糖尿病藥 磺醯脲 磺醯脲類 Sulfonylurea Glibenclamide Glimepiride Gliclazide Glipizide 低血糖 Octreotide 善得定 葡萄糖 反彈性低血糖 降血糖藥 中風">
                 <div>
                     <h3 class="text-xl font-bold text-[#388659] mb-4">磺醯脲類 (Sulfonylureas)</h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1502,7 +1504,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="甲醇 Methanol 毒性酒精 甲酸 視網膜 假酒 Fomepizole 血液透析 滲透壓間隙 ECTR">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="甲醇 Methanol 工業酒精 毒性酒精 甲酸 視網膜 假酒 Fomepizole 血液透析 滲透壓間隙 ECTR">
                 <div>
                     <h3 class="text-xl font-bold text-[#e76f51] mb-4"><a href="methanol/" class="hover:underline">甲醇 (Methanol)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1619,7 +1621,7 @@
         <h2 class="text-2xl font-bold text-center text-[#d00000] mb-8">腐蝕性物質 (Corrosives)</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="強酸 Strong Acid 腐蝕 Coagulative Necrosis 凝固性壞死 內視鏡 四禁">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="強酸 鹽酸 硫酸 Strong Acid 腐蝕 Coagulative Necrosis 凝固性壞死 內視鏡 四禁">
                 <div>
                     <h3 class="text-xl font-bold text-[#d00000] mb-4">強酸 (Strong Acids)</h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1636,7 +1638,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="強鹼 Strong Alkali 腐蝕 Liquefactive Necrosis 液化性壞死 食道穿孔 四禁">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="強鹼 氫氧化鈉 通樂 Strong Alkali 腐蝕 Liquefactive Necrosis 液化性壞死 食道穿孔 四禁">
                 <div>
                     <h3 class="text-xl font-bold text-[#d00000] mb-4">強鹼 (Strong Alkalis)</h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -3035,6 +3037,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         noResults.classList.toggle('hidden', anyVisible);
         if (!anyVisible) noResultsQ.textContent = searchInput.value.trim();
+
+        // 搜尋中收起工具列，並把畫面定位到搜尋列貼頂的位置：
+        // 結果永遠從同一個位置開始，打字時不會跳動，手機鍵盤開著也看得到第一筆。
+        document.body.classList.toggle('tx-searching', q !== '');
+        if (q !== '' && !shouldScroll) {
+            window.scrollTo(0, document.querySelector('.tx-hero').offsetHeight);
+        }
 
         if (q === '') {
             if (keepPosition) return;
