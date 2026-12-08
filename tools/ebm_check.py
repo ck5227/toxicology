@@ -43,7 +43,7 @@ TOPICS = [
     ("h2s/", "硫化氫", '("hydrogen sulfide"[ti] OR "hydrogen sulphide"[ti])'),
     ("paraquat/", "巴拉刈", '(paraquat[ti])'),
     ("glufosinate/", "固殺草", '(glufosinate[ti])'),
-    ("（首頁）一氧化碳", "一氧化碳／高壓氧", '("carbon monoxide"[ti])'),
+    ("carbon-monoxide/", "一氧化碳／高壓氧", '("carbon monoxide"[ti])'),
     ("（首頁）鴉片類", "鴉片類", '("opioid overdose"[ti] OR naloxone[ti])'),
     ("（首頁）變性血紅素", "變性血紅素血症", '(methemoglobinemia[ti] OR methaemoglobinaemia[ti] OR "methylene blue"[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),

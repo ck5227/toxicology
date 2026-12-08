@@ -20,7 +20,7 @@ TOPICS = [
     ("ccb-betablocker", "鈣離子阻斷劑／β 阻斷劑", "心血管", "sub", "ccb-betablocker", "../ccb-betablocker/"),
     ("digoxin",         "毛地黃",             "心血管", "sub",  "digoxin", "../digoxin/"),
     ("methanol",        "甲醇",               "化學氣體", "sub", "methanol", "../methanol/"),
-    ("co",              "一氧化碳",           "化學氣體", "main", "一氧化碳 (CO)</h3>", "../#chemical-gas-poisoning"),
+    ("co",              "一氧化碳",           "化學氣體", "main", "一氧化碳 (CO)</a></h3>", "../carbon-monoxide/"),
     ("cyanide",         "氰化物",             "化學氣體", "sub", "cyanide", "../cyanide/"),
 ]
 
