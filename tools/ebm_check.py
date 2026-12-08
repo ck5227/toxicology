@@ -44,7 +44,7 @@ TOPICS = [
     ("paraquat/", "巴拉刈", '(paraquat[ti])'),
     ("glufosinate/", "固殺草", '(glufosinate[ti])'),
     ("carbon-monoxide/", "一氧化碳／高壓氧", '("carbon monoxide"[ti])'),
-    ("（首頁）鴉片類", "鴉片類", '("opioid overdose"[ti] OR naloxone[ti])'),
+    ("opioids/", "鴉片類", '("opioid overdose"[ti] OR naloxone[ti])'),
     ("（首頁）變性血紅素", "變性血紅素血症", '(methemoglobinemia[ti] OR methaemoglobinaemia[ti] OR "methylene blue"[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("（首頁）Metformin", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
