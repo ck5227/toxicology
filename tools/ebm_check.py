@@ -49,7 +49,7 @@ TOPICS = [
     ("opioids/", "鴉片類", '("opioid overdose"[ti] OR naloxone[ti])'),
     ("（首頁）變性血紅素", "變性血紅素血症", '(methemoglobinemia[ti] OR methaemoglobinaemia[ti] OR "methylene blue"[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
-    ("（首頁）Metformin", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
+    ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
     ("（全站）活性碳", "活性碳／腸胃道除污", '("activated charcoal"[ti] OR "gastrointestinal decontamination"[ti] OR "whole bowel irrigation"[ti])'),
     ("（全站）體外移除", "EXTRIP／透析", '(EXTRIP[ti] OR "extracorporeal treatment"[ti])'),
