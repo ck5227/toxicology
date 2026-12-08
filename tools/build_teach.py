@@ -12,7 +12,7 @@ MAIN = read("index.html")
 TOPICS = [
     ("organophosphate", "有機磷／氨基甲酸鹽", "農藥",   "sub",  "organophosphate", "../organophosphate/"),
     ("paraquat",        "巴拉刈",             "農藥",   "main", "巴拉刈 (Paraquat)</h3>", "../#pesticide-poisoning"),
-    ("glufosinate",     "固殺草",             "農藥",   "main", "固殺草 (Glufosinate)</h3>", "../#pesticide-poisoning"),
+    ("glufosinate",     "固殺草",             "農藥",   "main", "固殺草 (Glufosinate)</a></h3>", "../glufosinate/"),
     ("sedatives",       "鎮靜安眠藥",         "藥物",   "main", "鎮靜安眠藥 (Sedative-hypnotics)</h3>", "../#pharmaceutical-poisoning"),
     ("acetaminophen",   "乙醯胺酚",           "藥物",   "sub",  "acetaminophen", "../acetaminophen/"),
     ("salicylates",     "水楊酸",             "藥物",   "sub",  "salicylates", "../salicylates/"),
@@ -64,7 +64,7 @@ cards, chips, tags = [], [], []
 for cid, title, tag, kind, key, link in TOPICS:
     body = sub_summary(key) if kind == "sub" else main_card(key)
     src = "專頁重點摘要" if kind == "sub" else "總覽卡片"
-    more = "完整處置專頁 →" if kind == "sub" else "回總覽看這一類 →"
+    more = "完整處置專頁 →" if (kind == "sub" or "#" not in link) else "回總覽看這一類 →"
     if tag not in tags: tags.append(tag)
     cards.append('''        <details class="tc-card" id="c-%s">
             <summary>
