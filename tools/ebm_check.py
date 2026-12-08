@@ -41,7 +41,7 @@ TOPICS = [
     ("ciguatera/", "熱帶魚毒", '(ciguatera[ti])'),
     ("aconitine/", "烏頭鹼", '(aconite[ti] OR aconitine[ti])'),
     ("h2s/", "硫化氫", '("hydrogen sulfide"[ti] OR "hydrogen sulphide"[ti])'),
-    ("（首頁）巴拉刈", "巴拉刈", '(paraquat[ti])'),
+    ("paraquat/", "巴拉刈", '(paraquat[ti])'),
     ("glufosinate/", "固殺草", '(glufosinate[ti])'),
     ("（首頁）一氧化碳", "一氧化碳／高壓氧", '("carbon monoxide"[ti])'),
     ("（首頁）鴉片類", "鴉片類", '("opioid overdose"[ti] OR naloxone[ti])'),
@@ -57,7 +57,7 @@ EVIDENCE = ('("practice guideline"[pt] OR guideline[pt] OR "consensus developmen
             'OR "systematic review"[pt] OR "meta-analysis"[pt] OR "randomized controlled trial"[pt] '
             'OR guideline*[ti] OR consensus[ti] OR recommendation*[ti] OR "position statement"[ti])')
 # 不需要毒物情境限定的主題（標題本身就是毒物學）
-NO_CTX = {"（全站）體外移除", "（全站）活性碳", "chlorfenapyr/", "indoxacarb/", "ciguatera/", "（首頁）巴拉刈", "glufosinate/"}
+NO_CTX = {"（全站）體外移除", "（全站）活性碳", "chlorfenapyr/", "indoxacarb/", "ciguatera/", "paraquat/", "glufosinate/"}
 # 永遠要看的權威來源（不論主題）
 AUTHORITY = [
     ("AHA 復甦指引（中毒）", '"American Heart Association"[ti] AND (poisoning[ti] OR toxicolog*[ti] OR "special circumstances"[ti])'),

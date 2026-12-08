@@ -11,7 +11,7 @@ MAIN = read("index.html")
 # (id, 卡片標題, 分類, 來源型態, 來源鍵, 專頁連結)
 TOPICS = [
     ("organophosphate", "有機磷／氨基甲酸鹽", "農藥",   "sub",  "organophosphate", "../organophosphate/"),
-    ("paraquat",        "巴拉刈",             "農藥",   "main", "巴拉刈 (Paraquat)</h3>", "../#pesticide-poisoning"),
+    ("paraquat",        "巴拉刈",             "農藥",   "main", "巴拉刈 (Paraquat)</a></h3>", "../paraquat/"),
     ("glufosinate",     "固殺草",             "農藥",   "main", "固殺草 (Glufosinate)</a></h3>", "../glufosinate/"),
     ("sedatives",       "鎮靜安眠藥",         "藥物",   "main", "鎮靜安眠藥 (Sedative-hypnotics)</h3>", "../#pharmaceutical-poisoning"),
     ("acetaminophen",   "乙醯胺酚",           "藥物",   "sub",  "acetaminophen", "../acetaminophen/"),
