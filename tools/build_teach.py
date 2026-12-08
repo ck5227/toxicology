@@ -13,7 +13,7 @@ TOPICS = [
     ("organophosphate", "有機磷／氨基甲酸鹽", "農藥",   "sub",  "organophosphate", "../organophosphate/"),
     ("paraquat",        "巴拉刈",             "農藥",   "main", "巴拉刈 (Paraquat)</a></h3>", "../paraquat/"),
     ("glufosinate",     "固殺草",             "農藥",   "main", "固殺草 (Glufosinate)</a></h3>", "../glufosinate/"),
-    ("sedatives",       "鎮靜安眠藥",         "藥物",   "main", "鎮靜安眠藥 (Sedative-hypnotics)</h3>", "../#pharmaceutical-poisoning"),
+    ("sedatives",       "鎮靜安眠藥",         "藥物",   "main", "鎮靜安眠藥 (Sedative-hypnotics)</a></h3>", "../sedative-hypnotics/"),
     ("acetaminophen",   "乙醯胺酚",           "藥物",   "sub",  "acetaminophen", "../acetaminophen/"),
     ("salicylates",     "水楊酸",             "藥物",   "sub",  "salicylates", "../salicylates/"),
     ("tca",             "三環抗鬱劑",         "藥物",   "sub",  "tca", "../tca/"),
