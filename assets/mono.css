@@ -49,3 +49,20 @@ header.tx-hero { border-bottom: 1px solid #e3e5e7; }
 header.tx-subhero .tx-subbrand { display: flex; margin-top: .9rem; }
 header.tx-subhero h1 { margin-top: .45rem; }
 #backToTopBtn { border: 1px solid rgba(255, 255, 255, .35); }
+
+/* 列印：只印內容，不印導覽、頁尾的英文說明與作者區塊 */
+@media print {
+    body { background: #fff !important; }
+    footer, #backToTopBtn, .tx-sticky, .tx-toolgroups, .tx-viewmode, .tx-fold-btn,
+    header.tx-subhero a, header.tx-hero .tx-back, header.tx-subhero ~ main > nav { display: none !important; }
+    header.tx-subhero, header.tx-hero { border-bottom: 1px solid #999; padding: 0 0 .5rem !important; }
+    main { padding: 0 !important; max-width: none !important; }
+    header.tx-subhero ~ main .shadow-xl, header.tx-subhero ~ main .shadow-lg { border: 0 !important; padding: .5rem 0 !important; margin-bottom: .5rem !important; }
+    .content-section h3 { break-after: avoid; }
+    .cmp, .dose, .disposition-box, .pitfall-box, .teach-box, .content-card { break-inside: avoid; }
+    a { color: inherit !important; text-decoration: none !important; }
+    main::after {
+        content: "臨床毒物學精要 ToxWeb（tox.tw）｜僅供醫療專業人員教育參考，不得取代臨床判斷。";
+        display: block; margin-top: 1rem; padding-top: .5rem; border-top: 1px solid #999; font-size: .75rem; color: #555;
+    }
+}

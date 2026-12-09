@@ -364,6 +364,21 @@
     body.tx-searching .tx-viewmode { display: none; }
     @media print { .tx-fold-btn, .tx-viewmode { display: none !important; } }
 
+    /* 內文彩色字統一黑色；紅色只留給警示 */
+    main h3, main h4, main h5 { color: #111 !important; }
+    main .disposition-box h5, main .pitfall-box h5, main .corrosive-note h5,
+    main .disposition-box h4, main .pitfall-box h4, main .corrosive-note h4 { color: inherit !important; }
+    main h4.text-red-700, main h5.text-red-700 { color: #b42318 !important; }
+    main span[class*="text-[#"], main p[class*="text-[#"], main div[class*="text-[#"],
+    main .text-green-700, main .text-teal-700, main .text-teal-800, main .text-purple-700 { color: #111 !important; }
+    main a.text-blue-700, main a.text-blue-600 { color: #111 !important; text-decoration: underline; text-underline-offset: 2px; }
+    main .text-red-600, main .text-red-500 { color: #b42318 !important; }
+    main div.rounded-full[class*="bg-[#"] { background-color: #111 !important; }
+    .content-card h3.text-center::before { display: none; }
+    main .flowchart-arrow, main .flowchart-arrow * { color: #111 !important; }
+    main .flowchart-node { background-color: #fff !important; color: #111 !important; border-color: #111 !important; }
+    main .bg-blue-50, main .bg-green-50, main .bg-gray-50, main .bg-teal-50, main .bg-yellow-50, main .bg-purple-50 { background-color: #fafafa !important; }
+
     .tx-foot-brand { font-weight: 900; font-size: 1.15rem; letter-spacing: .02em; }
     .tx-foot-brand b { color: var(--tx-gold); }
     .tx-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; margin: .8rem 0 1.4rem; font-size: .9rem; }
