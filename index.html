@@ -311,6 +311,35 @@
     .pitfall-box { background-color: #fdf3f2; border-left: 3px solid #d9534f; color: #7a2622; }
     .corrosive-note { background-color: transparent; border-left: 3px solid #d9534f; color: #7a2622; }
 
+    /* 頁首極簡黑白灰：白底、靠左、無漸層與金色 */
+    .tx-hero { background: #fff; color: #111; text-align: left; padding: 2.2rem 1rem 1.4rem; }
+    .tx-hero > * { max-width: 1248px; margin-left: auto; margin-right: auto; }
+    .tx-brand { display: flex; border: 0; border-radius: 0; padding: 0; color: #8a8f94; letter-spacing: .14em; font-size: .74rem; }
+    .tx-logo { color: #111; font-size: .82rem; letter-spacing: .06em; font-weight: 700; }
+    .tx-logo b { color: #111; font-weight: 700; }
+    .tx-brand i { background: #cfd3d6; }
+    .tx-hero h1 { margin-top: .7rem; color: #111; letter-spacing: .01em; font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 2.6rem); }
+    .tx-quote { margin-top: .5rem; font-style: normal; color: #8a8f94; font-size: .84rem; }
+    .tx-sticky { box-shadow: none; border-bottom: 1px solid #e3e5e7; }
+    .tx-search { border-color: #d5d8db; border-radius: 10px; }
+    .tx-search:focus-within { border-color: #111; box-shadow: none; }
+    .tx-search button { background: #111; border-radius: 7px; font-weight: 600; }
+    .tx-search button:hover { background: #333; }
+    .tx-chips a { background: transparent; border-color: #e3e5e7; color: #555; }
+    .tx-chips a:hover { background: #f2f3f4; color: #111; }
+    .tx-chips a.is-active { background: #111; border-color: #111; color: #fff; }
+    .tx-hits button { color: #111; background: #f2f3f4; border-color: #d5d8db; }
+    .tx-hits button:hover { background: #e6e8ea; }
+    .tx-tools b { color: #222; }
+    .tx-tools a:hover { border-color: #111; }
+    .tx-tools a:hover b { color: #111; }
+    .main-content-section > h2 { color: #111 !important; }
+    .main-content-section > h2::after { background: #111; height: 2px; width: 32px; }
+    footer.bg-\[\#264653\] { background-color: #141414 !important; }
+    footer .tx-foot-brand b, footer .tx-foot-links a:hover, footer .tx-foot-more a:hover { color: #fff; }
+    #backToTopBtn { background-color: #111 !important; }
+    @media (max-width: 640px) { .tx-hero { padding: 1.5rem .75rem 1rem; } }
+
     .tx-foot-brand { font-weight: 900; font-size: 1.15rem; letter-spacing: .02em; }
     .tx-foot-brand b { color: var(--tx-gold); }
     .tx-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; margin: .8rem 0 1.4rem; font-size: .9rem; }
