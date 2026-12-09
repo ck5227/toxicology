@@ -1,4 +1,4 @@
-/* 深色模式（只在系統設定為深色時載入）。只連到首頁與一般內容分頁；互動工具頁維持淺色。 */
+/* 深色模式（使用者在首頁選「深色」才載入）。首頁、一般內容分頁與工具頁共用。 */
 :root { color-scheme: dark; --tx-line: #2f3134; --tx-bg: #121314; }
 html, body { background-color: #121314 !important; color: #e4e4e4 !important; }
 
@@ -67,3 +67,25 @@ main .text-green-700, main .text-teal-700, main .text-teal-800, main .text-purpl
 main .flowchart-node { border-color: #8a8f94 !important; }
 main .flowchart-arrow, main .flowchart-arrow * { color: #a3a6aa !important; }
 main h3:not(.content-card h3), main h4, main h5, .content-card h4 { color: #f2f2f2 !important; }
+
+/* ===== 工具頁（解毒劑、轉診預警、SOP、教學、毒候群） ===== */
+.rf-card, .rf-out-body, .rf-chip span, .rf-field input, .rf-field select, .rf-field textarea, .rf-btn.ghost,
+.sp-card, .sp-stage, .tc-card, .tx-panel, .tx-chip, .tab-btn.active { background: #1b1c1e !important; }
+.rf-calc, .rf-sbar, .rf-privacy, .rf-flag, .sp-stage .when, .sp-four div, .sp-safe, .sp-rule, .sp-table tbody th,
+.tc-ans > summary, .tc-check label:hover, .tx-key, .tx-kbd, .tx-chip:hover, .tab-btn:hover, td.hallmark, .hallmark,
+.danger-box, .chip-con, .chip-pro, .disposition-box, .pitfall-box, .corrosive-note, .rf-btn.ghost:hover { background: #232427 !important; }
+.rf-card, .rf-out-body, .rf-chip span, .rf-field input, .rf-field select, .rf-field textarea, .rf-btn.ghost, .rf-sbar,
+.sp-card, .sp-stage, .sp-table th, .sp-table td, .tc-card, .tc-ans, .tx-panel, .tx-key, .tx-chip { border-color: #2f3134 !important; }
+.rf-chip input:checked + span { background: #e4e4e4 !important; color: #121314 !important; border-color: #e4e4e4 !important; }
+.rf-card > h2, .rf-out-body h3, .rf-calc, .rf-calc b, .rf-sbar, .rf-field input, .rf-field select, .rf-field textarea,
+.sp-card h2, .sp-card h3, .sp-stage .who, .sp-stage .when, .sp-table tbody th, .sp-four b, .sp-four span, .sp-quote,
+.tc-card h2, .tc-steps, .tc-steps b, .tc-check .k, .tc-ans > summary, .tx-key, .tx-kbd, .tx-chip, .tab-btn.active,
+.chip-con, .chip-pro, .danger-box, .danger-box *, .disposition-box, .pitfall-box, .corrosive-note, .kpi-label,
+.rf-flag, .rf-privacy, .rf-btn.ghost, #toxidrome label, main label { color: #e4e4e4 !important; }
+.rf-hint, .rf-field label, .rf-empty, .sp-meta, .tc-tag, .tc-count, .tc-pre, .tc-q ul, .tc-act, .tc-check input:checked + span,
+.list-item-label, .tx-label, .tx-note, .tab-btn, .hint, .text-gray-500, .text-slate-500, .text-slate-400 { color: #a3a6aa !important; }
+.rf-links a, .sp-card a, .sp-stage .tool a, .tc-q > summary, .tc-intro a, .tc-sum a, .tc-links a, .tc-count.done,
+.rf-copied, a.text-indigo-600, a.text-blue-700 { color: #8fd3c8 !important; }
+.sp-stage .no, html body header.tx-hero a.tx-back, html body header.tx-hero p.tx-sub { color: #a3a6aa !important; }
+.matrix th { background: #2a2c2f !important; color: #f2f2f2 !important; border-color: #2f3134 !important; }
+.matrix td, td.hallmark { color: #e4e4e4 !important; border-color: #2f3134 !important; }
