@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>河豚毒 (Tetrodotoxin) 中毒處置 — 呼吸支持、活性碳與 Neostigmine | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="河豚毒中毒處置：阻斷鈉離子通道造成上行性肌肉麻痺，死亡多因呼吸肌麻痺；整理 Micromedex 的活性碳時機、插管、低血壓、Neostigmine 劑量與預後。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/tetrodotoxin/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="河豚毒 (Tetrodotoxin) 中毒">
+<meta property="og:description" content="沒有解毒劑；監測呼吸、及時插管與呼吸器，預後通常良好；病人看似昏迷、瞳孔固定，其實可能完全清醒。">
+<meta property="og:url" content="https://tox.tw/tetrodotoxin/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "河豚毒 (Tetrodotoxin) 中毒",
+  "url": "https://tox.tw/tetrodotoxin/",
+  "inLanguage": "zh-Hant",
+  "description": "沒有解毒劑；監測呼吸、及時插管與呼吸器，預後通常良好；病人看似昏迷、瞳孔固定，其實可能完全清醒。",
+  "disambiguatingDescription": "Tetrodotoxin (pufferfish) poisoning: ascending paralysis, airway and ventilation, activated charcoal timing, neostigmine, prognosis.",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">河豚毒 (Tetrodotoxin) 中毒</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">沒有解毒劑；及時插管與呼吸器，預後通常良好</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">機轉:</span>阻斷神經（特別是骨骼肌）的<b>鈉離子通道</b>，造成麻痺。</li>
+            <li><span class="list-item-label">來源:</span>河豚的<b>卵巢、內臟與皮</b>毒素最高，肌肉通常無毒；藍環章魚、部分螺貝類、蠑螈也可能帶毒。</li>
+            <li><span class="list-item-label">表現:</span>口周麻木、頭暈；肌肉無力<b>先手臂、再到腿</b>；低血壓、心搏過緩、低體溫。數分鐘到數小時內發作。</li>
+            <li><span class="list-item-label">治療:</span><b>沒有解毒劑</b>；監測呼吸、及時插管與呼吸器。</li>
+            <li><span class="list-item-label">預後:</span>死亡多發生在前 <b>6–24 小時</b>；撐過 24 小時預後良好，通常數天內恢復。</li>
+            <li><span class="list-item-label">來源:</span>本頁除另註明外，皆依 Micromedex 毒物處置專論整理。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、呼吸道與呼吸</h3>
+        <ul>
+            <li>密切監測呼吸功能，可連續測<b>最大吸氣負壓 (NIF)</b>。</li>
+            <li>出現呼吸肌無力或呼吸功能受損 → <b>插管與呼吸器</b>。</li>
+            <li>死亡多因呼吸抑制與呼吸肌麻痺；咳嗽反射可能變差。</li>
+        </ul>
+        <div class="corrosive-note">
+            <p class="text-sm" style="margin-bottom:0"><b>看起來昏迷不代表沒意識：</b>病人可能像昏迷、瞳孔縮小或放大固定，但只要通氣足夠，其實<b>完全清醒</b>。</p>
+        </div>
+
+        <h3>二、除污</h3>
+        <ul>
+            <li>到院前：<b>不建議</b>（可能很快呼吸麻痺）。</li>
+            <li>到院後：早到院、還沒有神經肌肉症狀 → 給<b>活性碳</b>；已有中毒症狀者，<b>先保護呼吸道</b>才給。</li>
+        </ul>
+
+        <h3>三、支持性治療</h3>
+        <ul>
+            <li><b>低血壓</b>：0.9% NaCl，仍低加升壓劑。</li>
+            <li><b>抽搐</b>（少見）：確保氧合與通氣，給 BZD，仍持續加 Propofol 或 Barbiturate。</li>
+            <li><b>肌肉無力</b>：可考慮 Neostigmine，成人 <b>0.5 mg IV</b>，兒童 <b>0.02 mg/kg IV</b>。</li>
+        </ul>
+
+        <h3>四、診斷</h3>
+        <ul>
+            <li>吃河豚後很快出現腸胃與神經症狀即可懷疑。</li>
+            <li>確診靠食物殘餘或檢體（尿、血）驗出毒素；<b>尿液在暴露後 5 天內</b>都可驗。</li>
+            <li>有些河豚中毒其實是<b>麻痺性貝毒 (saxitoxin)</b>，臨床表現相同，兩種毒素都要驗。</li>
+            <li>鑑別：麻痺性貝毒、熱帶海魚毒 (ciguatera)、有機磷、肉毒桿菌、Guillain-Barré 症候群。</li>
+        </ul>
+
+        <h3>五、臨床陷阱</h3>
+        <div class="pitfall-box">
+            <ul style="margin-bottom:0">
+                <li>病程可能很快進展到呼吸衰竭。</li>
+                <li>看似昏迷、瞳孔固定，可能其實是清醒的。</li>
+                <li>報告的死亡率 13–60%，取決於能否及時診斷與呼吸支持。</li>
+            </ul>
+        </div>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>本頁標示「Micromedex」者參考 <b>Micromedex</b>（Merative）Tetrodotoxin 毒物處置專論，由作者整理為臨床快速參考，<b>不等同於原始資料庫內容</b>。 <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener">Micromedex</a></li>
+            <li>頁面建立：2026 年 12 月 10 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../ciguatera/" class="hover:underline">熱帶海魚毒 (Ciguatera)</a></li>
+            <li><a href="../botulism/" class="hover:underline">肉毒桿菌中毒</a></li>
+            <li><a href="../#plant-animal-poisoning" class="hover:underline">植物與動物中毒</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Tetrodotoxin (pufferfish) poisoning: ascending paralysis, airway and ventilation, activated charcoal timing, neostigmine, prognosis.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 10 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>
