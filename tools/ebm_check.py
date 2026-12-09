@@ -106,6 +106,7 @@ TOPICS = [
     ("metal-fume-fever/", "金屬燻煙熱 (Metal fume fever)", '("metal fume fever"[ti] OR "zinc oxide fume"[ti])'),
     ("ppd/", "染髮劑／PPD (Paraphenylenediamine)", '(paraphenylenediamine[ti] OR "hair dye"[ti]) AND (poisoning OR ingestion)'),
     ("2-chloroethanol/", "葡萄催芽劑 (2-Chloroethanol)", '("2-chloroethanol"[ti] OR "ethylene chlorohydrin"[ti])'),
+    ("colchicine/", "秋水仙鹼 (Colchicine)", '(colchicine[ti]) AND (poisoning OR overdose OR toxicity)'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
