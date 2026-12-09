@@ -55,7 +55,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 
 <style>
     /* 不依賴 Tailwind 產生 .hidden：JS 會動態套用這個 class，
@@ -63,7 +64,7 @@
     .hidden { display: none !important; }
 
     body {
-        font-family: 'Noto Sans TC', sans-serif;
+        font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Heiti TC', system-ui, sans-serif;
         background-color: #f0f4f8;
     }
     .kpi-card {
@@ -205,8 +206,7 @@
 
     .tx-sticky {
         position: sticky; top: 0; z-index: 40;
-        background: rgba(255, 255, 255, .94);
-        -webkit-backdrop-filter: saturate(160%) blur(8px); backdrop-filter: saturate(160%) blur(8px);
+        background: #fff;
         border-bottom: 1px solid var(--tx-line);
         box-shadow: 0 6px 18px -12px rgba(16, 42, 52, .35);
     }
@@ -289,6 +289,27 @@
     .content-card:not([class*="border-l-"]) { border-left: 1px solid var(--tx-line); }
     .content-card:hover { box-shadow: 0 2px 4px rgba(16, 42, 52, .06), 0 14px 30px -10px rgba(16, 42, 52, .18) !important; }
     .disposition-box, .pitfall-box, .corrosive-note { border-radius: 0 10px 10px 0; }
+
+    /* less is more：卡片標題同一深色、類別只留細色條；陰影改細邊框；色塊只留處置（淡綠）與陷阱（淡紅） */
+    .content-card { box-shadow: none !important; transition: border-color .15s; }
+    .content-card:hover { box-shadow: none !important; border-color: #c3d0d6; }
+    .content-card h3 { -webkit-text-fill-color: var(--tx-deep); }
+    .content-card.justify-between { justify-content: flex-start; }
+    .content-card p, .content-card li { line-height: 1.65; }
+    .flowchart-node { box-shadow: none; transition: none; }
+    .flowchart-node:hover { transform: none; box-shadow: none; }
+    .content-card:not([class*="border-l-"]) h3::before {
+        content: ""; display: inline-block; width: 4px; height: 1em; border-radius: 2px;
+        background: currentColor; margin-right: .55rem; vertical-align: -.12em;
+    }
+    .content-card .bg-gray-100 {
+        background: transparent !important; border-radius: 0 !important;
+        padding: .9rem 0 0 !important; border-top: 1px solid var(--tx-line);
+    }
+    .content-card .bg-teal-50 { background: transparent !important; }
+    .disposition-box { background-color: #f0f7f4; border-left: 3px solid #2a9d8f; color: #1f4d47; }
+    .pitfall-box { background-color: #fdf3f2; border-left: 3px solid #d9534f; color: #7a2622; }
+    .corrosive-note { background-color: transparent; border-left: 3px solid #d9534f; color: #7a2622; }
 
     .tx-foot-brand { font-weight: 900; font-size: 1.15rem; letter-spacing: .02em; }
     .tx-foot-brand b { color: var(--tx-gold); }
@@ -4133,8 +4154,11 @@ document.addEventListener('DOMContentLoaded', () => {
         hitBar.scrollLeft = 0;
         hitBar.classList.add('has-hits');
     };
+    const sectionCards = new Map();
     sections.forEach(sec => {
-        if (!sec.querySelector('.content-card')) sec.dataset.searchText = norm(sec.textContent);
+        const list = Array.from(sec.querySelectorAll('.content-card'));
+        sectionCards.set(sec, list);
+        if (!list.length) sec.dataset.searchText = norm(sec.textContent);
     });
 
     // 讓 modal 內的深入內容也能被搜尋到
@@ -4147,14 +4171,8 @@ document.addEventListener('DOMContentLoaded', () => {
         card.dataset.searchText += norm(tmp.textContent);
     });
 
-    // 平滑捲動；若瀏覽器沒有執行（例如關閉動畫），0.35 秒後改為直接跳到定位
-    const jumpTo = (el, block) => {
-        const y0 = window.scrollY;
-        el.scrollIntoView({ behavior: 'smooth', block: block });
-        setTimeout(() => {
-            if (Math.abs(window.scrollY - y0) < 2) el.scrollIntoView({ block: block });
-        }, 350);
-    };
+    // 直接定位，不用平滑捲動：頁面很長，平滑捲動慢，且會被章節列自己的捲動打斷而停在半路
+    const jumpTo = (el, block) => el.scrollIntoView({ behavior: 'auto', block: block });
 
     // keepPosition：清空搜尋時不要捲回頂端（由呼叫端自行定位）
     const performSearch = (shouldScroll, keepPosition) => {
@@ -4164,7 +4182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hitCards = [];
 
         sections.forEach(section => {
-            const inSection = Array.from(section.querySelectorAll('.content-card'));
+            const inSection = sectionCards.get(section);
             if (inSection.length) {
                 let sectionHit = false;
                 inSection.forEach(card => {
@@ -4201,9 +4219,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (q === '') {
             if (keepPosition) return;
-            const y0 = window.scrollY;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => { if (Math.abs(window.scrollY - y0) < 2) window.scrollTo(0, 0); }, 350);
+            window.scrollTo(0, 0);
             return;
         }
         // 只在按下 Enter 或搜尋鈕時捲動，避免打字過程中畫面一直跳。
@@ -4213,6 +4229,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     searchInput.addEventListener('input', () => performSearch(false));
+    window.addEventListener('pageshow', () => {
+        if (searchInput.value && !document.body.classList.contains('tx-searching')) {
+            searchInput.dispatchEvent(new Event('input'));
+        }
+    });
 
     /* ------------------------------------------------------------------
        章節導覽（固定搜尋列下方的章節按鈕）
@@ -4232,6 +4253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         setTimeout(() => {
             jumpTo(target, 'start');
+            spy();
             history.replaceState(null, '', '#' + target.id);
         }, 0);
     }));
@@ -4279,6 +4301,10 @@ document.addEventListener('DOMContentLoaded', () => {
     searchButton.addEventListener('click', () => performSearch(true));
     searchInput.addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); performSearch(true); }
+        if (e.key === 'Escape' && searchInput.value) {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+        }
     });
 
     /* ------------------------------------------------------------------
@@ -4290,9 +4316,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn      = document.getElementById('closeDetailModalButton');
     const closeBtn2     = document.getElementById('closeDetailModalButton2');
 
+    let modalOpener = null;
     const closeDetailModal = () => {
         detailModal.classList.add('hidden');
         document.body.style.overflow = '';
+        if (modalOpener) { modalOpener.focus({ preventScroll: true }); modalOpener = null; }
     };
 
     const openDetailModal = key => {
@@ -4307,7 +4335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.querySelectorAll('[data-detail]').forEach(btn => {
-        btn.addEventListener('click', () => openDetailModal(btn.dataset.detail));
+        btn.addEventListener('click', () => { modalOpener = btn; openDetailModal(btn.dataset.detail); });
     });
     [closeBtn, closeBtn2].forEach(b => b.addEventListener('click', closeDetailModal));
     detailModal.addEventListener('click', e => {
@@ -4325,7 +4353,7 @@ document.addEventListener('DOMContentLoaded', () => {
         backToTopBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
     }, { passive: true });
     backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
     });
 
 });
