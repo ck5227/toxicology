@@ -949,7 +949,7 @@
         if (flagAKI) tvHD.push('腎衰竭');
         if (flagVisual) tvHD.push('視覺障礙');
         if (flagShock) tvHD.push('生命徵象惡化（休克低血壓）');
-        const tvSrc = '<p class="text-[11px] text-slate-500">依據：臺北榮總職業醫學及臨床毒物部〈甲醇中毒之治療〉(2023.03；本表為一般性原則，實際治療依個案與臨床判斷)。「血清甲醇濃度 &gt; 50 mg/dL」與「電解質不平衡且藥物治療無效」兩項條件本工具未輸入，請另行確認。本頁舊版採 EXTRIP 分級（pH ≤ 7.15、視力障礙、昏迷、腎衰竭、AG &gt; 24；<a href="https://pubmed.ncbi.nlm.nih.gov/25493973/" target="_blank" rel="noopener" class="underline">PubMed</a>）。</p>';
+        const tvSrc = '<p class="text-[11px] text-slate-500">依據：臺北榮總職業醫學及臨床毒物部〈甲醇中毒之治療〉(2023.03；本表為一般性原則，實際治療依個案與臨床判斷)。「血清甲醇濃度 &gt; 50 mg/dL」與「電解質不平衡且藥物治療無效」兩項條件本工具未輸入，請另行確認。</p>';
 
         doseBox.innerHTML = `
           <div class="p-4 bg-purple-50 border-l-4 border-purple-600 rounded-xl space-y-2">
@@ -1027,7 +1027,6 @@
               <p>• <strong>第二劑：</strong> 症狀未明顯緩解時可再給 5 g，總劑量 10 g；第二劑輸注時間依臨床需要 15 分鐘（重症）至 2 小時。</p>
               <p>• <strong>儲備網使用條件：</strong> 限用於火災導致之氰化物中毒；合併出現昏迷 (GCS ≦ 8) 或抽搐、代謝性酸中毒且乳酸 &gt; 8 mmol/L (72 mg/dL) 等嚴重中毒症狀時，立即給予 5 g。</p>
               <p>• <strong>給藥前先抽血留檢體：</strong> 本藥會干擾多項檢驗數值，並使皮膚、尿液變紅；給藥後監測腎功能至第 7 天。</p>
-              <p class="text-[11px]">本頁舊版寫「2 瓶各 2.5 g，每瓶以 100 mL NS 配製」「15 分鐘至 2 小時內追加第二劑」，與儲備網現行文件不同，已依儲備網改寫。</p>
             </div>
           </div>
 
@@ -1055,7 +1054,7 @@
               <span>品項調度：Hydroxocobalamin (Cyanokit 5g)</span>
               <span class="text-xs bg-red-200 text-red-800 px-2 py-0.5 rounded">解毒劑儲備網配置品項</span>
             </div>
-            <p class="text-xs text-red-900">• <strong>調度：</strong> 本院無庫存或用罄時，致電北榮毒藥物中心 (02-2871-7121) 協調鄰近配置醫院調撥。本頁舊版寫「全國 71 家急救責任醫院皆配置」，家數查無可附的來源，已不列。</p>
+            <p class="text-xs text-red-900">• <strong>調度：</strong> 本院無庫存或用罄時，致電北榮毒藥物中心 (02-2871-7121) 協調鄰近配置醫院調撥。</p>
           </div>
         `;
 
@@ -1134,7 +1133,7 @@
               Methylene Blue 依賴紅血球 NADPH 進行還原反應。在 G6PD 缺乏患者體內無法還原，不僅完全無效，更會<strong>直接誘發嚴重急性血管內溶血 (Acute Hemolysis) 及 Heinz body 溶血性貧血！</strong>
             </p>
             <p class="font-bold mt-1">替代方案：換血治療 (Exchange Transfusion) 或靜脈 Vitamin C (Ascorbic acid)，請與毒物科討論。</p>
-            <p>Vitamin C 沒有公認劑量，效益證據有限（<a href="https://pubmed.ncbi.nlm.nih.gov/14579544/" target="_blank" rel="noopener" class="underline">Bradberry 2003</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/37468669/" target="_blank" rel="noopener" class="underline">Hammami 2024</a>）；個案報告曾用 5 g IV q6h 共 6 劑（<a href="https://pubmed.ncbi.nlm.nih.gov/27099330/" target="_blank" rel="noopener" class="underline">Reeves 2016</a>）。本頁舊版寫「Ascorbic acid 1.5–3 g IV q6h、高壓氧」，查無可附的來源，已不列為建議。</p>
+            <p>Vitamin C 沒有公認劑量，效益證據有限（<a href="https://pubmed.ncbi.nlm.nih.gov/14579544/" target="_blank" rel="noopener" class="underline">Bradberry 2003</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/37468669/" target="_blank" rel="noopener" class="underline">Hammami 2024</a>）；個案報告曾用 5 g IV q6h 共 6 劑（<a href="https://pubmed.ncbi.nlm.nih.gov/27099330/" target="_blank" rel="noopener" class="underline">Reeves 2016</a>）。</p>
             ${mbLabelRef}
           </div>
         `;
@@ -1143,7 +1142,7 @@
         extripBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700';
         extripBox.innerHTML = `
           <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
-            甲烯藍無效或禁用（如 G6PD 缺乏）的嚴重變性血紅素血症，可考慮換血治療：系統性回顧 32 例，多數因甲烯藍無效而換血，26 例存活，未報告與處置相關的併發症（<a href="https://pubmed.ncbi.nlm.nih.gov/32017306/" target="_blank" rel="noopener" class="underline">Singh 2020</a>）。本頁舊版寫「Met-Hb &gt; 50% 且休克時，換血為國際公認最有效之終極清除手段」，該門檻與說法查無可附的來源。
+            甲烯藍無效或禁用（如 G6PD 缺乏）的嚴重變性血紅素血症，可考慮換血治療：系統性回顧 32 例，多數因甲烯藍無效而換血，26 例存活，未報告與處置相關的併發症（<a href="https://pubmed.ncbi.nlm.nih.gov/32017306/" target="_blank" rel="noopener" class="underline">Singh 2020</a>）。
           </div>
         `;
 
@@ -1170,7 +1169,6 @@
               <p>• <strong>急救經驗劑量 (心搏停止/未知劑量休克)：</strong> 成人直接給予 <strong>10–20 支 (vials)</strong> 靜脈推注。</p>
               <p>• <strong>儲備網中心建議量：</strong> 第一次先給 <strong>1–2 支</strong>，1 小時無反應（依心電圖、血液動力學、鉀離子）可重複給予，再依臨床症狀評估是否繼續（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-758.htm" target="_blank" rel="noopener" class="underline">儲備網 Digoxin immune Fab</a>）。上面的公式與 10–20 支為仿單建議劑量。</p>
               <p>• <strong>注意：</strong> 給藥後血中 Digoxin 濃度會假性升高；可能出現過敏反應與低血鉀。儲備網：對 Digitoxin 或動植物強心配醣體（夾竹桃、海檬果、蟾酥等）效果存疑。</p>
-              <p class="text-[11px]">本頁舊版寫「小兒經驗劑量：未知劑量時給予 1–2 支」，查無可附的來源，已不列。</p>
             </div>
           </div>
 
