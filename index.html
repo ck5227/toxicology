@@ -362,6 +362,8 @@
     .tx-viewmode button { background: none; border: 0; padding: .2rem .45rem; color: #8a8f94; cursor: pointer; border-radius: 6px; }
     .tx-viewmode button[aria-pressed="true"] { color: #111; font-weight: 700; }
     body.tx-searching .tx-viewmode { display: none; }
+    .tx-viewmode { flex-wrap: wrap; }
+    .tx-vsep { width: 1px; height: .8rem; background: #d5d8db; margin: 0 .6rem; }
     @media print { .tx-fold-btn, .tx-viewmode { display: none !important; } }
 
     /* 內文彩色字統一黑色；紅色只留給警示 */
@@ -408,7 +410,7 @@
     }
 </style>
 <link rel="stylesheet" href="assets/mono.css">
-<link rel="stylesheet" href="assets/dark.css" media="screen and (prefers-color-scheme: dark)">
+<link rel="stylesheet" id="txDark" href="assets/dark.css" media="screen and (prefers-color-scheme: dark)"><script>try{var t=localStorage.getItem('txTheme'),l=document.getElementById('txDark');if(t==='light')l.media='not all';else if(t==='dark')l.media='screen'}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -479,7 +481,7 @@
         </div>
     </div>
 
-    <div class="tx-viewmode" role="group" aria-label="卡片顯示方式"><span>卡片</span><button type="button" id="txViewCompact" aria-pressed="true">精簡</button><span aria-hidden="true">／</span><button type="button" id="txViewFull" aria-pressed="false">完整</button></div>
+    <div class="tx-viewmode" role="group" aria-label="卡片顯示方式"><span>卡片</span><button type="button" id="txViewCompact" aria-pressed="true">精簡</button><span aria-hidden="true">／</span><button type="button" id="txViewFull" aria-pressed="false">完整</button><span class="tx-vsep" aria-hidden="true"></span><span>外觀</span><button type="button" data-theme="auto" aria-pressed="true">自動</button><span aria-hidden="true">／</span><button type="button" data-theme="light" aria-pressed="false">淺色</button><span aria-hidden="true">／</span><button type="button" data-theme="dark" aria-pressed="false">深色</button></div>
 
     <div id="noResults" class="hidden text-center py-16 text-gray-500">
         <p class="text-lg">找不到符合「<span id="noResultsQuery" class="font-semibold text-gray-700"></span>」的資料</p>
@@ -4295,6 +4297,21 @@ document.addEventListener('DOMContentLoaded', () => {
     setView(savedView !== 'full', false);
     document.getElementById('txViewCompact').addEventListener('click', () => setView(true, true));
     document.getElementById('txViewFull').addEventListener('click', () => setView(false, true));
+    // 外觀：自動（跟系統）／淺色／深色，所有頁面共用同一個設定
+    const darkLink = document.getElementById('txDark');
+    const themeBtns = Array.from(document.querySelectorAll('[data-theme]'));
+    const applyTheme = mode => {
+        if (darkLink) darkLink.media = mode === 'light' ? 'not all' : (mode === 'dark' ? 'screen' : 'screen and (prefers-color-scheme: dark)');
+        themeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === mode ? 'true' : 'false'));
+    };
+    let savedTheme = 'auto';
+    try { savedTheme = localStorage.getItem('txTheme') || 'auto'; } catch (e) {}
+    applyTheme(savedTheme);
+    themeBtns.forEach(b => b.addEventListener('click', () => {
+        applyTheme(b.dataset.theme);
+        try { b.dataset.theme === 'auto' ? localStorage.removeItem('txTheme') : localStorage.setItem('txTheme', b.dataset.theme); } catch (e) {}
+    }));
+
     // 收合後版面高度改變：若網址帶章節錨點，重新定位一次
     if (location.hash.length > 1) {
         const hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
