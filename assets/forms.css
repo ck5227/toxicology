@@ -1,0 +1,17 @@
+/* 前後測頁面補充樣式：assets/style.css 沒有收錄、但測驗頁用到的 Tailwind v3 工具類別（取代 cdn.tailwindcss.com） */
+.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}
+.inline-flex{display:inline-flex}
+.h-7{height:1.75rem}.w-7{width:1.75rem}.w-16{width:4rem}.w-24{width:6rem}
+.ml-2{margin-left:.5rem}.pb-6{padding-bottom:1.5rem}.pt-6{padding-top:1.5rem}.pl-1{padding-left:.25rem}
+.px-3\.5{padding-left:.875rem;padding-right:.875rem}
+.rounded-2xl{border-radius:1rem}
+.space-y-8>:not([hidden])~:not([hidden]){margin-top:2rem;margin-bottom:0}
+.text-justify{text-align:justify}.tracking-tight{letter-spacing:-.025em}
+.bg-indigo-50{background-color:#eef2ff}.bg-indigo-100{background-color:#e0e7ff}.bg-indigo-600{background-color:#4f46e5}
+.bg-emerald-600{background-color:#059669}.bg-amber-600{background-color:#d97706}
+.bg-slate-800{background-color:#1e293b}.bg-slate-900{background-color:#0f172a}
+.border-slate-400{border-color:#94a3b8}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-emerald-400{border-color:#34d399}
+.hover\:bg-indigo-700:hover{background-color:#4338ca}.hover\:bg-emerald-700:hover{background-color:#047857}.hover\:bg-amber-700:hover{background-color:#b45309}
+.hover\:bg-slate-50:hover{background-color:#f8fafc}.hover\:bg-slate-200:hover{background-color:#e2e8f0}.hover\:bg-slate-900:hover{background-color:#0f172a}
+.last\:border-0:last-child{border-width:0}
+@media (min-width:768px){.md\:p-10{padding:2.5rem}}
