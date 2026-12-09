@@ -1,0 +1,68 @@
+/* 深色模式（只在系統設定為深色時載入）。只連到首頁與一般內容分頁；互動工具頁維持淺色。 */
+:root { color-scheme: dark; --tx-line: #2f3134; --tx-bg: #121314; }
+html, body { background-color: #121314 !important; color: #e4e4e4 !important; }
+
+/* 底色 */
+.bg-white, .tx-sticky, header.tx-subhero, header.tx-hero, .tx-hero, .tx-search, .tx-tools a, .tx-note,
+.content-card, .flowchart-node, main .flowchart-node { background-color: #1b1c1e !important; }
+.bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-slate-50, .bg-slate-100, .bg-slate-200,
+.bg-blue-50, .bg-green-50, .bg-teal-50, .bg-yellow-50, .bg-purple-50, .bg-red-50, .bg-amber-50,
+.dose, .cmp tbody th, .tx-hits button, main .bg-blue-50, main .bg-green-50, main .bg-gray-50, main .bg-teal-50 { background-color: #232427 !important; }
+.cmp thead th { background-color: #2a2c2f !important; color: #f2f2f2 !important; }
+[style*="background:#f0fdfa"], [style*="background:#fffbeb"], [style*="background:#fef3c7"], [style*="background:#fef2f2"],
+[style*="background:#f8fafc"], [style*="background:#f2f3f4"], [style*="background:#fff"] { background: #232427 !important; }
+
+/* 邊框 */
+.content-card, .tx-search, .tx-tools a, .tx-chips a, .tx-sticky, header.tx-subhero, header.tx-hero, .cmp th, .cmp td, .dose,
+.border-slate-200, .border-gray-200, .border-slate-100, .border-slate-300, .content-section h3,
+header.tx-subhero ~ main .shadow-xl, header.tx-subhero ~ main .shadow-lg, header.tx-subhero ~ main .shadow-md { border-color: #2f3134 !important; }
+.content-card:hover { border-color: #4a4d51 !important; }
+
+/* 文字 */
+h1, h2, h3, h4, h5, b, strong, th,
+.text-\[\#264653\], .text-gray-800, .text-gray-900, .text-slate-800, .text-slate-900, .text-black,
+header.tx-subhero h1, header.tx-subhero b, header.tx-hero h1, .tx-logo, .tx-logo b,
+main h3:not(.content-card h3), main h4, main h5, .content-section h3, .content-section h4, .tx-tools b,
+main span[class*="text-[#"], main p[class*="text-[#"], main div[class*="text-[#"], .flowchart-node, main .flowchart-node,
+.main-content-section > h2 { color: #f2f2f2 !important; }
+.content-card h3 { -webkit-text-fill-color: #f2f2f2 !important; }
+.text-gray-700, .text-gray-600, .text-slate-700, .text-slate-600, p, li, td { color: #d4d4d4; }
+.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400, .tx-quote, .tx-brand, .tx-eyebrow, .tx-viewmode,
+.tx-viewmode button, .tx-fold-btn, header.tx-subhero p, header.tx-subhero a, header.tx-subhero .tx-subbrand,
+[style*="color:#475569"], [style*="color:#64748b"], [style*="color:#94a3b8"], [style*="color:#334155"] { color: #a3a6aa !important; }
+.tx-viewmode button[aria-pressed="true"], .tx-fold-btn:hover, header.tx-subhero a:hover { color: #f2f2f2 !important; }
+a.text-blue-700, a.text-blue-600, main a.text-blue-700, main a.text-blue-600, .content-section a { color: #e4e4e4 !important; }
+.text-red-500, .text-red-600, .text-red-700, .text-red-800, main .text-red-600, main .text-red-500, main h4.text-red-700,
+[style*="color:#991b1b"], [style*="color:#b91c1c"], [style*="color:#7f1d1d"] { color: #ff8a80 !important; }
+[style*="color:#78350f"], .text-amber-800, .text-amber-900 { color: #f5c98a !important; }
+[style*="color:#2c5282"], [style*="color:#134e4a"] { color: #b9d7f0 !important; }
+.text-green-600, .text-green-700, .text-teal-700, .text-teal-800, .text-emerald-600 { color: #8fd4c4 !important; }
+
+/* 處置／陷阱 */
+.disposition-box { background-color: #14302b !important; color: #bfe6dd !important; }
+.pitfall-box { background-color: #361c1a !important; color: #f3c3bf !important; }
+.corrosive-note { color: #f3c3bf !important; }
+.disposition-box *, .pitfall-box *, .corrosive-note * { color: inherit !important; }
+.teach-box { color: #d4d4d4 !important; border-left-color: #e4e4e4 !important; }
+
+/* 黑色按鈕反白 */
+.tx-search button, .tx-chips a.is-active, #backToTopBtn, .detail-btn, main div.rounded-full[class*="bg-[#"],
+header.tx-hero .tx-hotline b { background-color: #ececec !important; color: #111 !important; border-color: #ececec !important; }
+.tx-search button:hover, .detail-btn:hover { background-color: #fff !important; }
+.tx-search input { color: #f2f2f2 !important; }
+.tx-chips a { color: #b5b8bc !important; }
+.tx-chips a:hover { background: #232427 !important; color: #f2f2f2 !important; }
+.tx-hits button { color: #f2f2f2 !important; border-color: #3a3c40 !important; }
+.main-content-section > h2::after { background: #e4e4e4 !important; }
+header.tx-hero .tx-hotline { background: #1b1c1e !important; border-color: #e4e4e4 !important; }
+header.tx-hero .tx-hotline span { color: #e4e4e4 !important; }
+footer { background-color: #0b0b0c !important; }
+header.tx-subhero .tx-logo, header.tx-subhero .tx-logo b, header.tx-hero .tx-logo, header.tx-hero .tx-logo b { color: #f2f2f2 !important; }
+.list-item-label { color: #a3a6aa !important; }
+header.tx-subhero .tx-subbrand i, header.tx-hero .tx-brand i { background: #3a3c40 !important; }
+footer .bg-\[\#1d3a47\] { background-color: #18191b !important; }
+.modal-overlay { background-color: rgba(0, 0, 0, .7); }
+input, select, textarea { background-color: #232427 !important; color: #f2f2f2 !important; border-color: #3a3c40 !important; }
+main .text-green-700, main .text-teal-700, main .text-teal-800, main .text-purple-700 { color: #f2f2f2 !important; }
+main .flowchart-node { border-color: #8a8f94 !important; }
+main .flowchart-arrow, main .flowchart-arrow * { color: #a3a6aa !important; }

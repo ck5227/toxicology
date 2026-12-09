@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>臨床毒物學精要 ToxWeb — 中毒症候群、解毒劑與臨床陷阱快速查詢</title>
-<meta name="description" content="臨床毒物學快速參考：中毒症候群辨識、農藥／藥物／毒品／工業氣體／腐蝕性物質中毒之機轉、臨床表現、解毒劑、處置動向與臨床陷阱，附解毒劑對照、腸胃道除污流程與血液透析適應症。 ToxWeb: a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by an emergency physician and toxicologist. Toxidromes, antidotes, disposition, and clinical pitfalls, with bedside tools.">
+<meta name="description" content="急診中毒快速查詢：中毒症候群、農藥、藥物、毒品、氣體與腐蝕性物質的處置動向、解毒劑與臨床陷阱。毒物及急診專科醫師整理，免費使用。">
 <meta name="author" content="潘麒亘 醫師 (Chi-Syuan Pan, MD)">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tox.tw/">
@@ -365,7 +365,7 @@
     @media print { .tx-fold-btn, .tx-viewmode { display: none !important; } }
 
     /* 內文彩色字統一黑色；紅色只留給警示 */
-    main h3, main h4, main h5 { color: #111 !important; }
+    main h3:not(.content-card h3), main h4, main h5 { color: #111 !important; }
     main .disposition-box h5, main .pitfall-box h5, main .corrosive-note h5,
     main .disposition-box h4, main .pitfall-box h4, main .corrosive-note h4 { color: inherit !important; }
     main h4.text-red-700, main h5.text-red-700 { color: #b42318 !important; }
@@ -408,6 +408,7 @@
     }
 </style>
 <link rel="stylesheet" href="assets/mono.css">
+<link rel="stylesheet" href="assets/dark.css" media="screen and (prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -753,7 +754,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">任何程度的發紺都需就醫；只有輕微頭痛或噁心可居家。給 Methylene blue 後觀察 <b>8 小時</b>，注意復發。MetHb 復發、或 dapsone 等清除慢的藥物需住院；有疑慮時住院繼續觀察。G6PD 缺乏者禁用 Methylene Blue（Micromedex）。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">輕微皮膚接觸、或只嚐到味道且無症狀或症狀輕微並持續改善者，可居家監測。蓄意攝入或症狀超過輕微者需留院；顯著暴露者觀察至少 <b>8 小時</b>，期間無症狀且無變性血紅素血症可考慮出院；蓄意過量者出院前需精神科評估。G6PD 缺乏者禁用 Methylene Blue（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">需與其他會造成發紺的毒物作鑑別診斷。SpO₂ 讀數不準確。</p></div>
                 </div>
             </div>
@@ -4487,5 +4488,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 </script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
 </body>
 </html>

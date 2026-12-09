@@ -23,6 +23,18 @@
     .text-indigo-700, .text-emerald-600, .text-emerald-900, .text-amber-800, .text-amber-900, .text-amber-950 { color: #111 !important; }
     .border-indigo-200, .border-emerald-400, .border-amber-200 { border-color: #d5d8db !important; }
     .shadow-sm, .shadow, .shadow-md, .shadow-lg { box-shadow: none !important; }
+    @media screen and (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; }
+      body { background-color: #121314 !important; color: #e4e4e4 !important; }
+      .bg-white { background-color: #1b1c1e !important; }
+      .bg-slate-50, .bg-slate-100, .bg-indigo-50, .bg-indigo-100, .bg-emerald-50, .bg-amber-50, .hover\:bg-slate-50:hover, .hover\:bg-slate-200:hover { background-color: #232427 !important; }
+      .border-slate-200, .border-slate-100, .border-slate-300, .border-slate-400, .border-slate-200\/80, .border-indigo-200, .border-emerald-400, .border-amber-200 { border-color: #2f3134 !important; }
+      .text-slate-900, .text-slate-800, .text-indigo-700, .text-emerald-900, .text-emerald-600, .text-amber-800, .text-amber-900, .text-amber-950 { color: #f2f2f2 !important; }
+      .text-slate-700, .text-slate-600 { color: #d4d4d4 !important; }
+      .text-slate-500, .text-slate-400 { color: #a3a6aa !important; }
+      .bg-indigo-600, .bg-indigo-700, .bg-slate-900, .bg-slate-800 { background-color: #ececec !important; color: #111 !important; }
+      .bg-emerald-600, .bg-emerald-700, .bg-amber-600, .bg-amber-700 { background-color: #1b1c1e !important; color: #f2f2f2 !important; box-shadow: inset 0 0 0 1px #e4e4e4; }
+    }
   </style>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -43,7 +55,6 @@
       <div class="flex items-center gap-2">
         <button id="btnFormA" onclick="switchForm('A')" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white shadow-sm hover:bg-indigo-700">Form A 試卷</button>
         <button id="btnFormB" onclick="switchForm('B')" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Form B 試卷</button>
-        <button id="btnToggleAns" onclick="toggleAnswers()" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-emerald-600 text-white hover:bg-emerald-700">顯示詳解與答案</button>
         <button onclick="window.print()" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-slate-800 text-white hover:bg-slate-900 flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
           列印試卷
@@ -100,8 +111,6 @@
           "(C) 心跳速率上升超過 100 次/分且收縮壓回升至 120 mmHg 以上",
           "(D) 腸道蠕動音完全消失且患者意識完全清醒恢復對答"
         ],
-        ans: 1,
-        rationale: "有機磷中毒的致死主要死因為呼吸衰竭（大量分泌物 bronchorrhea 與痙攣 bronchospasm）。阿托品化最核心且首要的達標指標是「雙肺呼吸音轉為清晰，支氣管分泌物明顯乾涸（Clear lungs and dry secretions）」。瞳孔大小不可作為滴定指標；單純心跳快若肺部仍濕，不可停用 Atropine。"
       },
       {
         num: 2,
@@ -113,8 +122,6 @@
           "(C) 落在治療線上方需立即啟動 NAC，首劑負荷劑量為 3,000 mg（50 mg/kg，以 500 mL D5W 滴注 4 小時）",
           "(D) 已超過 4 小時黃金胃排空期，NAC 已無法預防中毒性肝衰竭，應直接安排緊急血液灌流（Hemoperfusion）"
         ],
-        ans: 1,
-        rationale: "Rumack-Matthew Nomogram 治療線在 4 小時切點為 150 mcg/mL。病患 4 小時濃度 180 mcg/mL 顯著高於治療線，具高度肝毒性風險，應立即啟動 IV NAC。首劑負荷劑量為 150 mg/kg，60 kg 計算即為 150 × 60 = 9,000 mg (9 g)。"
       },
       {
         num: 3,
@@ -126,8 +133,6 @@
           "(C) 靜脈注射高劑量 Sodium Bicarbonate（1–2 mEq/kg）以進行血液鹼化",
           "(D) 立即聯繫腎臟科安排緊急血液透析（Hemodialysis），以快速廓清體內蓄積之 Amlodipine"
         ],
-        ans: 0,
-        rationale: "重度 CCB 中毒會抑制胰臟胰島素釋放，且心肌缺血時代謝由游離脂肪酸轉為極度依賴葡萄糖。常規升壓劑無效時應儘速給予 HIET（胰島素正性肌力與微循環改善機轉）。Amlodipine 分佈體積極大，洗腎完全無效。"
       },
       {
         num: 4,
@@ -139,8 +144,6 @@
           "(C) 優先給予純 Beta-blocker（如 Propranolol）以迅速降低過高的血壓與心跳速率",
           "(D) 立即給予高劑量 Aspirin 肛門栓劑降溫，並僅實施強力四肢肢體約束，嚴格避免使用中樞神經鎮靜劑"
         ],
-        ans: 0,
-        rationale: "交感風暴躁動首選 Benzodiazepines（BZD）鎮靜以切斷骨骼肌收縮與產熱源頭。Haloperidol 會抑制排汗、降低癲癇門檻並惡化肌僵硬，嚴格禁用；純 Beta-blocker 會引發未拮抗之 Alpha 活化而使血壓急遽飆升；退燒藥對周邊高產熱無效。"
       },
       {
         num: 5,
@@ -152,8 +155,6 @@
           "(C) 安排緊急血液灌流（Hemoperfusion），因其對小分子揮發性醇類之清除率遠優於血液透析",
           "(D) 立即進行高壓氧治療（HBOT），以改善視神經缺氧損傷並逆轉酸中毒"
         ],
-        ans: 0,
-        rationale: "甲醇代謝物甲酸會破壞視神經並引發致死性酸中毒。EXTRIP 指引明確指出：嚴重複合酸中毒（pH < 7.15）或出現視覺症狀者，為緊急血液透析的絕對適應症，能迅速廓清甲醇與甲酸並挽救視力。"
       }
     ];
 
@@ -168,8 +169,6 @@
           "(C) 判定患者已進入阿托品中毒狀態（Atropine toxicity），應立刻給予 Physostigmine 進行逆轉",
           "(D) 停止給予 Atropine，僅單純調高 Pralidoxime（PAM）輸注劑量即可在數分鐘內完全止住支氣管分泌物"
         ],
-        ans: 1,
-        rationale: "阿托品化的救命核心是「肺部支氣管分泌物乾涸」。心搏過速常因嚴重缺氧或節前神經活化所致，在雙肺滿布水泡音與大量痰沫時，心跳快絕非停藥理由，此時冒然停藥病患必窒息死亡。應繼續加倍或追加 Atropine 直至呼吸道乾燥。"
       },
       {
         num: 2,
@@ -181,8 +180,6 @@
           "(C) 因就醫已超過 6 小時，肝臟內毒性代謝物 NAPQI 已與細胞完全不可逆鍵結，此時施打 NAC 已失去保護效力",
           "(D) 應直接跳過負荷劑量，以每小時 100 mg 之低劑量維持滴注，以避免引發過敏性休克"
         ],
-        ans: 0,
-        rationale: "Rumack-Matthew Nomogram 治療線隨時間對數下降，6 小時切點約 106 mcg/mL。病患測得 125 mcg/mL 明顯落於危險區，應立即投予 IV NAC。體重 50 kg 之首劑 Loading dose 即為 150 mg/kg × 50 kg = 7,500 mg。"
       },
       {
         num: 3,
@@ -194,8 +191,6 @@
           "(C) 立即給予 Flumazenil 0.5 mg 靜脈注射以逆轉中樞傳導阻滯",
           "(D) 安排緊急腹膜透析（Peritoneal Dialysis），因親脂性藥物最容易穿透腹膜清除"
         ],
-        ans: 0,
-        rationale: "Propranolol 具高親脂性與心肌膜穩定毒性。傳統升壓劑與升糖素失敗時，應儘速使用 20% 靜脈脂肪乳劑（ILE，脂質池吸附心肌組織毒物）並合併 HIET 增強心肌能量代謝。Amiodarone 具心肌抑制危險，嚴禁用於此類心律不整。"
       },
       {
         num: 4,
@@ -207,8 +202,6 @@
           "(C) 應立即肌肉注射 Chlorpromazine 或 Haloperidol 等典型抗精神病藥物，迅速達成抗多巴胺肌肉鬆弛",
           "(D) 出現抽搐或肌陣攣時應首選 Phenytoin 靜脈點滴，作為維持抗癲癇之第一線藥物"
         ],
-        ans: 1,
-        rationale: "MDMA 毒性高熱（40.2°C）致命關鍵為中樞多巴胺/血清素引發的骨骼肌劇烈震顫產熱。第一線必須給予大劑量 Benzodiazepines 阻斷肌陣攣與骨骼肌高代謝，並同步以冰水蒸發與冷輸液降溫。抗精神病藥物會抑制排汗並加重肌肉僵直；普拿疼退燒藥無效。"
       },
       {
         num: 5,
@@ -220,13 +213,11 @@
           "(C) 安排緊急全腸道灌洗（Whole Bowel Irrigation, WBI），以吸附腸道內殘留之乙二醇分子",
           "(D) 靜脈注射高劑量維生素 C（Ascorbic acid），以促進乙二醇之抗氧化代謝"
         ],
-        ans: 0,
-        rationale: "乙二醇代謝物草酸會與鈣離子形成結晶沉積腎小管造成急性腎壞死與重度酸中毒。EXTRIP 指引明確規範：酸中毒嚴重（pH < 7.15）或急性腎損傷（Cr 3.2 mg/dL）即為緊急血液透析之絕對適應症，能迅速廓清母體與酸性代謝物。"
       }
     ];
 
     let currentForm = 'A';
-    let showAnswers = false;
+    const showAnswers = false; // 學員版不含答案；答案在教師版
 
     function renderForm() {
       const data = (currentForm === 'A') ? dataA : dataB;
@@ -297,21 +288,9 @@
       renderForm();
     }
 
-    function toggleAnswers() {
-      showAnswers = !showAnswers;
-      const btn = document.getElementById('btnToggleAns');
-      if (showAnswers) {
-        btn.innerText = "隱藏詳解與答案";
-        btn.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-amber-600 text-white hover:bg-amber-700";
-      } else {
-        btn.innerText = "顯示詳解與答案";
-        btn.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-emerald-600 text-white hover:bg-emerald-700";
-      }
-      renderForm();
-    }
-
     // Initial render
     renderForm();
   </script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
 </body>
 </html>

@@ -332,6 +332,7 @@ __CARDS__
 })();
 </script>
 
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
 </body>
 </html>
 '''

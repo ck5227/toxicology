@@ -104,6 +104,7 @@
     .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
 </style>
 <link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" href="../assets/dark.css" media="screen and (prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -187,7 +188,7 @@
             <ul style="margin-bottom:0">
                 <li>以 0.9% 生理食鹽水<b>稀釋 10 倍</b>，搭配 <b>15 微米過濾膜</b>的無菌輸液套，階段性調整輸注速率（疾管署）。</li>
                 <li><b>成人（17 歲以上）</b>：1 瓶。起始 0.5 mL/min 30 分鐘，可耐受則每 30 分鐘加倍，最快 2 mL/min（Micromedex）。</li>
-                <li><b>兒童（1–16 歲）</b>：成人劑量的 20–100%，依體重計算。超過 30 kg：（體重 kg ＋ 30）% ；30 kg 以下：（體重 kg × 2）%。起始 0.01 mL/kg/min 30 分鐘（不超過 0.5 mL/min），可耐受則每 30 分鐘增加 0.01 mL/kg/min，最快 0.03 mL/kg/min（不超過 2 mL/min）（Micromedex）。</li>
+                <li><b>兒童（1–16 歲）</b>：成人劑量的 20–100%，依體重計算。起始 0.01 mL/kg/min 30 分鐘（不超過 0.5 mL/min），可耐受則每 30 分鐘增加 0.01 mL/kg/min，最快 0.03 mL/kg/min（不超過 2 mL/min）（Micromedex）。</li>
                 <li><b>嬰兒（未滿 1 歲）</b>：成人劑量的 10%，不論體重；速率同兒童（Micromedex）。</li>
                 <li>未滿 17 歲者，使用前務必詳閱疾管署附的使用說明與仿單（疾管署）。</li>
             </ul>
@@ -274,5 +275,6 @@
     </div>
 </footer>
 
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
 </body>
 </html>
