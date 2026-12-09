@@ -66,3 +66,4 @@ input, select, textarea { background-color: #232427 !important; color: #f2f2f2 !
 main .text-green-700, main .text-teal-700, main .text-teal-800, main .text-purple-700 { color: #f2f2f2 !important; }
 main .flowchart-node { border-color: #8a8f94 !important; }
 main .flowchart-arrow, main .flowchart-arrow * { color: #a3a6aa !important; }
+main h3:not(.content-card h3), main h4, main h5, .content-card h4 { color: #f2f2f2 !important; }
