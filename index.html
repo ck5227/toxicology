@@ -410,7 +410,7 @@
     }
 </style>
 <link rel="stylesheet" href="assets/mono.css">
-<link rel="stylesheet" id="txDark" href="assets/dark.css" media="screen and (prefers-color-scheme: dark)"><script>try{var t=localStorage.getItem('txTheme'),l=document.getElementById('txDark');if(t==='light')l.media='not all';else if(t==='dark')l.media='screen'}catch(e){}</script>
+<link rel="stylesheet" id="txDark" href="assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -481,7 +481,7 @@
         </div>
     </div>
 
-    <div class="tx-viewmode" role="group" aria-label="卡片顯示方式"><span>卡片</span><button type="button" id="txViewCompact" aria-pressed="true">精簡</button><span aria-hidden="true">／</span><button type="button" id="txViewFull" aria-pressed="false">完整</button><span class="tx-vsep" aria-hidden="true"></span><span>外觀</span><button type="button" data-theme="auto" aria-pressed="true">自動</button><span aria-hidden="true">／</span><button type="button" data-theme="light" aria-pressed="false">淺色</button><span aria-hidden="true">／</span><button type="button" data-theme="dark" aria-pressed="false">深色</button></div>
+    <div class="tx-viewmode" role="group" aria-label="卡片顯示方式"><span>卡片</span><button type="button" id="txViewCompact" aria-pressed="true">精簡</button><span aria-hidden="true">／</span><button type="button" id="txViewFull" aria-pressed="false">完整</button><span class="tx-vsep" aria-hidden="true"></span><span>外觀</span><button type="button" data-theme="light" aria-pressed="true">淺色</button><span aria-hidden="true">／</span><button type="button" data-theme="dark" aria-pressed="false">深色</button></div>
 
     <div id="noResults" class="hidden text-center py-16 text-gray-500">
         <p class="text-lg">找不到符合「<span id="noResultsQuery" class="font-semibold text-gray-700"></span>」的資料</p>
@@ -633,7 +633,7 @@
                     <p class="text-xs text-center mt-2 text-gray-500">關鍵區別：酵素抑制是可逆的。</p>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">症狀通常較短暫，多數可在急診觀察後出院。若 Atropine 需求量大或有呼吸抑制，則需住院。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">症狀通常較輕微且短暫。若 Atropine 需求量大或有呼吸抑制，則需住院。毒物種類不明時，不應因為「可能是 carbamate」而延誤 PAM（見有機磷分頁）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">部分胺基甲酸鹽（如：加保利）可能導致嚴重中樞神經抑制。</p></div>
                 </div>
             </div>
@@ -666,7 +666,7 @@
                     <div class="corrosive-note"><h5 class="font-bold">腐蝕性注意</h5><p class="text-sm">毒性主要來自具腐蝕性的介面活性劑。</p></div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">輕微腸胃症狀者可觀察後出院。若大量攝入或出現低血壓、呼吸困難等症狀，需住院治療。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">非蓄意或職業暴露、症狀輕微或無症狀者可在家觀察。蓄意暴露或症狀超過輕微者送醫觀察 4–6 小時，或至症狀改善；有顯著持續症狀者入院。蓄意過量出院前需精神科評估（Micromedex）。呼吸窘迫、肺水腫、腎衰竭或酸中毒需透析、高血鉀，任一項出現即收治加護病房。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">低估介面活性劑的潛在毒性，可能導致休克和呼吸衰竭。</p></div>
                 </div>
             </div>
@@ -696,7 +696,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">具高死亡風險。出現神經學症狀或呼吸抑制者，需收入加護病房。</p><p class="text-sm mt-1">台灣數據：毒藥物諮詢中心 131 例（口服 115 例），蓄意口服後死亡 7 例（6.1%）；年齡 ≥ 61 歲、服用量 ≥ 13.9 克與嚴重中毒相關（Mao 2012）。長庚體系 95 例：年長、意識改變、合併巴拉刈與死亡相關；口服且未合併巴拉刈者，年齡 &gt; 70 歲且檢傷 GCS &lt; 9 可預測死亡（Hsiao 2021）。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">具高死亡風險。出現神經學症狀或呼吸抑制者，需收入加護病房。有腸胃道症狀者應在醫療機構觀察 24–48 小時，以防延遲出現的中樞神經、呼吸與心血管毒性（陳 2021）。</p><p class="text-sm mt-1">台灣數據：毒藥物諮詢中心 131 例（口服 115 例），蓄意口服後死亡 7 例（6.1%）；年齡 ≥ 61 歲、服用量 ≥ 13.9 克與嚴重中毒相關（Mao 2012）。長庚體系 95 例：年長、意識改變、合併巴拉刈與死亡相關；口服且未合併巴拉刈者，年齡 &gt; 70 歲且檢傷 GCS &lt; 9 可預測死亡（Hsiao 2021）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">神經學症狀（如癲癇、昏迷）可在一段無症狀期之後才出現，文獻中的潛伏期在攝入後 48 小時內（Cha 2018）；韓國 45 例中，GCS &lt; 8 出現在 11 小時內、癲癇 34 小時內、呼吸衰竭 14 小時內（Lee 2016）。</p><p class="text-xs text-gray-500 mt-1">本卡舊版寫法：神經學症狀（如癲癇、昏迷）可能在攝入後 24-48 小時才出現。</p><p class="text-xs text-gray-500 mt-2">參考：<a href="https://pubmed.ncbi.nlm.nih.gov/22480254/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Mao 2012（台灣 131 例）</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/34392143/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Hsiao 2021（長庚 95 例）</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/21288152/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Mao 2011（高血氨）</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/26632409/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Lee 2016</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/28741381/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Cha 2018</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/36399183/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">Kim 2023</a></p></div>
                 </div>
             </div>
@@ -711,7 +711,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">多數皮膚接觸者可居家觀察。若有全身性過敏反應或大量誤食，需至急診評估。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">非蓄意輕微暴露且持續無症狀者可居家。蓄意暴露、症狀超過輕微，或有支氣管痙攣、急性過敏反應者應送醫；經支持治療後症狀仍持續者可能需入院。蓄意過量出院前需精神科評估（Micromedex）。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
@@ -937,7 +937,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">根據 Rumack-Matthew nomogram 及肝功能指數決定。有風險者需住院完成 NAC 療程。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">根據 Rumack-Matthew nomogram 及肝功能指數決定。有風險者需住院完成 NAC 療程。攝入時間不明時，只要 APAP 濃度可被檢測到，或 AST/ALT 已上升，就應開始 NAC（Micromedex）。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
@@ -991,7 +991,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">輕症可觀察。中重度血清素症候群（高熱、肌肉僵硬）需收入加護病房。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">非蓄意、劑量低（Citalopram ≤ 100 mg 或 Escitalopram ≤ 50 mg）且症狀輕微者可居家。所有蓄意攝入、症狀超過輕微或劑量較高者皆應送醫。蓄意過量後有中度毒性者監測 QTc 至少 13 小時；重度毒性收治加護病房。心電圖監測時間：Citalopram &gt; 600 mg 或 Escitalopram &gt; 300 mg 監測 8 小時；Citalopram &gt; 1000 mg 或 Escitalopram &gt; 500 mg 監測 13 小時（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">需與抗精神藥物惡性症候群 (NMS) 作鑑別診斷。</p></div>
                 </div>
             </div>
@@ -1071,7 +1071,7 @@
                     <h3 class="text-xl font-bold text-[#fb8500] mb-4"><a href="methotrexate/" class="hover:underline">Methotrexate (MTX)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
                         <li><span class="list-item-label">機轉:</span>葉酸拮抗劑，抑制 DNA 合成。</li>
-                        <li><span class="list-item-label">表現:</span>黏膜炎、骨髓抑制、腎衰竭、中毒性表皮壞死溶解症 (TEN)。</li>
+                        <li><span class="list-item-label">表現:</span>黏膜炎、骨髓抑制、腎衰竭。</li>
                     </ul>
                     <div class="bg-gray-100 p-4 rounded-md">
                         <h4 class="font-bold text-lg text-[#264653]">治療核心: Leucovorin 救援、水份補充、尿液鹼化</h4>
@@ -1082,8 +1082,7 @@
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
-                            <li>MTX 引起的皮膚壞死需與 SJS/TEN 鑑別，前者通常較不嚴重且組織學表現不同。</li>
-                            <li>嚴重的骨髓抑制可能導致免疫力低下及敗血症，是主要的死亡原因之一。</li>
+                                                        <li>嚴重的骨髓抑制可能導致免疫力低下及敗血症，是主要的死亡原因之一。</li>
                         </ul>
                     </div>
                 </div>
@@ -1101,7 +1100,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">所有有症狀的患者皆需住院觀察。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">非蓄意攝入 &lt; 20 mg/kg 且無症狀者可居家。蓄意攝入、≥ 20 mg/kg 或有症狀者送醫，至少觀察 4–6 小時，待症狀改善且濃度下降方可離院。症狀惡化、顯著運動失調／中樞神經抑制或濃度持續上升者入院，嚴重者收治加護病房（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">具有非線性的零級排泄動力學，微小的劑量增加可能導致血中濃度的不成比例大幅上升。</p></div>
                 </div>
             </div>
@@ -1119,7 +1118,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">有症狀或血中濃度高者需住院。嚴重高血氨或昏迷可考慮血液透析。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">非蓄意攝入 &lt; 50 mg/kg 且無症狀者可居家。蓄意攝入、≥ 50 mg/kg 或有症狀者送醫，速效劑型至少觀察 6 小時、緩釋劑型至少 12 小時。濃度持續上升或出現中樞神經抑制者入院，嚴重者收治加護病房（Micromedex）。血液透析（EXTRIP）：VPA &gt; 1300 mg/L、腦水腫或休克時建議；VPA &gt; 900 mg/L、需機械通氣的昏迷或呼吸抑制、急性高血氨、pH ≤ 7.10 時建議考慮。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">即使在治療濃度範圍內也可能發生高血氨腦病變。</p></div>
                 </div>
             </div>
@@ -1136,7 +1135,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">任何症狀性患者或血中濃度高者皆需住院。頑固性低血壓或癲癇者需入 ICU。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">非慢性使用者、非蓄意攝入 &lt; 10 mg/kg 且無症狀者可居家。急性攝入速效劑型且症狀輕微者，可在急診觀察並追蹤濃度。所有慢性中毒、攝入緩釋劑型，或症狀惡化／血中濃度上升者皆需入院，通常建議收治加護病房（Micromedex）。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
@@ -1159,11 +1158,11 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">任何重大出血皆需住院，危及生命者需入加護病房。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">蓄意、大量、有共病或有症狀者需就醫。無症狀且初始 INR 正常者可門診追蹤，但 INR 可能數天後才上升，需每天驗兩次 INR。有出血、或 INR 明顯升高合併重大共病者住院；低血壓或大出血入加護病房。蓄意過量出院前需精神科評估（Micromedex）。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
-                            <li>維他命 K 作用緩慢，急性大出血需立即給予 PCC 或 FFP。</li>
+                            <li>維他命 K 作用緩慢，嚴重出血以 <b>4F-PCC（優於血漿）</b>快速反轉，並同時給維他命 K 5–10 mg 緩慢 IV（Micromedex）。</li>
                             <li><b>Superwarfarin (長效型抗凝血鼠藥)：</b>半衰期可長達數週至數月，需長期補充維他命 K 治療。</li>
                         </ul>
                     </div>
@@ -1219,7 +1218,7 @@
                     <p class="text-xs text-center mt-2 text-gray-500">來源為毛地黃、夾竹桃、海檬果等植物，但臨床上視為藥物中毒處理。</p>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">所有需使用 Fab 或有嚴重症狀者，應收入加護病房。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">所有需使用 Fab 或有嚴重症狀者，應收入加護病房。連續心電圖監測至少 12–24 小時（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">慢性中毒患者的血中濃度可能在「治療範圍內」，但仍有嚴重毒性。</p></div>
                 </div>
             </div>
@@ -1278,7 +1277,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">任何全身性毒性反應皆需收入加護病房密切監測。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">Lidocaine 攝入 &lt; 6 mg/kg 且無症狀者可居家。所有有症狀者送醫；變性血紅素血症可能復發，需觀察至少 8 小時。持續性心律不整、意識改變、癲癇或呼吸衰竭者收治加護病房（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">早期的中樞神經症狀 (如暈眩、口周麻木) 可能很短暫或不明顯，但隨後可能快速出現嚴重的心臟毒性。</p></div>
                 </div>
             </div>
@@ -1333,7 +1332,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">嚴重酸中毒或符合上述 EXTRIP 門檻者應收入加護病房，並儘早與腎臟科討論透析。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">蓄意攝入，或有輕微腸胃不適以外症狀者需就醫觀察：速效劑型 4–6 小時，緩釋劑型至少 12 小時（緩釋劑型高峰延後，太早出院會漏掉）。觀察期間無症狀、無代謝性酸中毒、無低血糖可出院。嚴重代謝性酸中毒入加護病房；蓄意過量出院前需精神科評估（Micromedex）。符合上述 EXTRIP 門檻者評估透析。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
@@ -1857,7 +1856,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">風險極高，常需收入加護病房進行積極支持性療法。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">多數經支持性治療後恢復迅速，但可出現橫紋肌溶解、急性腎損傷、致命心律不整與高熱。GCS ≤ 13 與痙攣和需要加護病房照護相關（林 2022）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">常規尿液藥物篩檢通常無法檢出，需高度臨床懷疑。</p></div>
                 </div>
             </div>
@@ -2019,7 +2018,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">根據臨床症狀（特別是神經學與心臟表現）而非單一 COHb 數值決定。有昏迷、神經學異常或心肌缺血者需住院並評估高壓氧。所有病人出院前應安排神經認知追蹤，因 DNS 可在數天至數週後才出現。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">根據臨床症狀（特別是神經學與心臟表現）而非單一 COHb 數值決定。有意識改變或神經、心臟、呼吸、精神症狀者，以及孕婦，依上方 ECHM 建議評估高壓氧。無論是否接受高壓氧，都要安排神經認知追蹤，DNS 可在暴露後 2–40 天才出現（ACEP 2025）。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
@@ -2047,7 +2046,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">絕對緊急！所有疑似個案皆需立即處置並收入加護病房。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">依臨床分級處置：<b>輕度</b>（意識清楚、血壓正常）支持性治療即可；<b>中度</b>（意識混亂、GCS ≥ 8、血壓穩定）立即送醫，乳酸 &gt; 10 mmol/L 則施打解毒劑；<b>嚴重</b>（GCS &lt; 8）或心跳停止，除 ACLS 外應盡早給予 Hydroxocobalamin 5 g（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">等待實驗室確認診斷是致命的延誤；聞到杏仁味不可靠。</p></div>
                 </div>
             </div>
@@ -2064,7 +2063,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">高死亡率，任何有症狀暴露皆需收入加護病房密切監測。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">嚴重程度與暴露濃度直接相關：低至中濃度以眼睛與呼吸道刺激為主；中高濃度可出現肺水腫、休克或突然昏倒；高濃度可在數分鐘內因呼吸麻痺死亡。給予 100% 氧氣，必要時及早插管（Micromedex）。</p></div>
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">高濃度下會發生嗅覺疲勞，聞不到臭雞蛋味不代表安全。</p></div>
                 </div>
             </div>
@@ -2095,7 +2094,7 @@
                         <li><span class="list-item-label">常見來源:</span>假酒、工業溶劑。</li>
                     </ul>
                     <div class="bg-gray-100 p-4 rounded-md">
-                        <h4 class="font-bold text-lg text-[#264653]">解毒劑: Fomepizole，需血液透析</h4>
+                        <h4 class="font-bold text-lg text-[#264653]">解毒劑: Fomepizole；血液透析依 EXTRIP 評估</h4>
                     </div>
                 </div>
                 <div>
@@ -2116,7 +2115,7 @@
                         <li><span class="list-item-label">常見來源:</span>抗凍劑、煞車油。</li>
                     </ul>
                     <div class="bg-gray-100 p-4 rounded-md">
-                        <h4 class="font-bold text-lg text-[#264653]">解毒劑: Fomepizole，需血液透析</h4>
+                        <h4 class="font-bold text-lg text-[#264653]">解毒劑: Fomepizole；血液透析依 EXTRIP 評估</h4>
                     </div>
                 </div>
                 <div>
@@ -2362,7 +2361,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">除極輕微暴露外，皆需住院嚴密監測心臟及電解質。</p><p class="text-sm mt-1">台灣數據（毒藥物諮詢中心 1991–2010，324 例）：84% 為皮膚暴露，80% 為職業暴露（半導體業占 61%）；低血鈣 8.6%、低血鎂 1.2%、低血鉀 1.5%；多數為輕度（56.5%）或中度（36.7%），4 例重度，其中 2 例死於心律不整與休克。葡萄糖酸鈣浸泡可減輕局部疼痛與組織傷害（Wu 2014）。</p></div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">無症狀、只是誤嚐或舔到，或輕微皮膚暴露且止痛藥可控制疼痛者可居家（依濃度不同，症狀可能延遲出現）。自傷目的的暴露需就醫：觀察 4–6 小時仍無症狀，或內視鏡無灼傷或僅 Grade I 且可進食者，可出院；出院前需精神科評估。蓄意暴露且有症狀，或有心律不整、低血壓、肺部併發症、深部組織破壞者收加護病房。所有口服 HF 者會診毒物科或毒藥物諮詢中心（Micromedex）。</p><p class="text-sm mt-1">台灣數據（毒藥物諮詢中心 1991–2010，324 例）：84% 為皮膚暴露，80% 為職業暴露（半導體業占 61%）；低血鈣 8.6%、低血鎂 1.2%、低血鉀 1.5%；多數為輕度（56.5%）或中度（36.7%），4 例重度，其中 2 例死於心律不整與休克。葡萄糖酸鈣浸泡可減輕局部疼痛與組織傷害（Wu 2014）。</p></div>
                     <div class="pitfall-box">
                         <h5 class="font-bold">臨床陷阱</h5>
                         <ul class="list-disc list-inside text-sm">
@@ -4297,19 +4296,19 @@ document.addEventListener('DOMContentLoaded', () => {
     setView(savedView !== 'full', false);
     document.getElementById('txViewCompact').addEventListener('click', () => setView(true, true));
     document.getElementById('txViewFull').addEventListener('click', () => setView(false, true));
-    // 外觀：自動（跟系統）／淺色／深色，所有頁面共用同一個設定
+    // 外觀：預設淺色；選深色才切換，所有頁面共用同一個設定
     const darkLink = document.getElementById('txDark');
     const themeBtns = Array.from(document.querySelectorAll('[data-theme]'));
     const applyTheme = mode => {
-        if (darkLink) darkLink.media = mode === 'light' ? 'not all' : (mode === 'dark' ? 'screen' : 'screen and (prefers-color-scheme: dark)');
+        if (darkLink) darkLink.media = mode === 'dark' ? 'screen' : 'not all';
         themeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === mode ? 'true' : 'false'));
     };
-    let savedTheme = 'auto';
-    try { savedTheme = localStorage.getItem('txTheme') || 'auto'; } catch (e) {}
+    let savedTheme = 'light';
+    try { if (localStorage.getItem('txTheme') === 'dark') savedTheme = 'dark'; } catch (e) {}
     applyTheme(savedTheme);
     themeBtns.forEach(b => b.addEventListener('click', () => {
         applyTheme(b.dataset.theme);
-        try { b.dataset.theme === 'auto' ? localStorage.removeItem('txTheme') : localStorage.setItem('txTheme', b.dataset.theme); } catch (e) {}
+        try { localStorage.setItem('txTheme', b.dataset.theme); } catch (e) {}
     }));
 
     // 收合後版面高度改變：若網址帶章節錨點，重新定位一次
