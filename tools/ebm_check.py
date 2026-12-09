@@ -44,6 +44,7 @@ TOPICS = [
     ("paraquat/", "巴拉刈", '(paraquat[ti])'),
     ("glufosinate/", "固殺草", '(glufosinate[ti])'),
     ("carbon-monoxide/", "一氧化碳／高壓氧", '("carbon monoxide"[ti])'),
+    ("botulism/", "肉毒桿菌中毒", '(botulism[ti] OR botulinum[ti])'),
     ("amphetamine/", "安非他命", '(amphetamine[ti] OR methamphetamine[ti])'),
     ("nps/", "新興毒品／合成卡西酮", '(cathinone*[ti] OR mephedrone[ti] OR "new psychoactive substances"[ti] OR "novel psychoactive"[ti])'),
     ("anticoagulants/", "抗凝血劑", '(warfarin[ti] OR superwarfarin[ti] OR brodifacoum[ti] OR "anticoagulant rodenticide"[ti] OR andexanet[ti] OR idarucizumab[ti])'),

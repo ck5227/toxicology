@@ -262,16 +262,16 @@
         font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: #64748b;
         margin: .25rem 0 .65rem; text-transform: uppercase;
     }
-    .tx-tools { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); margin-bottom: 3rem; }
+    .tx-tools { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 2.5rem; }
     .tx-tools a {
-        display: flex; flex-direction: column; gap: .3rem;
-        background: #fff; border: 1px solid var(--tx-line); border-radius: 14px; padding: 1rem 1.1rem 1.05rem;
+        display: flex; flex-direction: column; gap: .1rem;
+        background: #fff; border: 1px solid var(--tx-line); border-radius: 10px; padding: .6rem .8rem .65rem;
         transition: border-color .15s, box-shadow .2s;
     }
-    .tx-tools a:hover { border-color: var(--c); box-shadow: 0 12px 28px -16px rgba(16, 42, 52, .35); }
-    .tx-tools small { font-size: .72rem; font-weight: 700; letter-spacing: .08em; color: var(--c); }
-    .tx-tools b { font-size: 1.02rem; font-weight: 700; color: var(--tx-deep); line-height: 1.35; }
-    .tx-tools span { font-size: .8rem; color: #64748b; line-height: 1.6; }
+    .tx-tools a:hover { border-color: var(--c); }
+    .tx-tools small { font-size: .66rem; font-weight: 700; letter-spacing: .06em; color: var(--c); }
+    .tx-tools b { font-size: .9rem; font-weight: 700; color: var(--tx-deep); line-height: 1.35; }
+    .tx-tools span { display: none; }
 
     .main-content-section { scroll-margin-top: var(--tx-stick); }
     .main-content-section > h2 { letter-spacing: .02em; }
@@ -303,12 +303,10 @@
         .tx-sticky-inner { padding: .55rem .75rem .35rem; }
         .tx-search input { font-size: 1rem; }
         .tx-search button { padding: .5rem .85rem; }
-        /* 手機：工具列收成兩欄小卡，只留標題（描述在各工具頁內） */
-        .tx-tools { grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: 2.25rem; }
-        .tx-tools a { padding: .75rem .85rem; }
-        .tx-tools a:first-child { grid-column: 1 / -1; }
-        .tx-tools span { display: none; }
-        .tx-tools b { font-size: .95rem; }
+        /* 手機：工具列兩欄小卡，只留標題（描述在各工具頁內） */
+        .tx-tools { grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: 2rem; }
+        .tx-tools a { padding: .5rem .7rem .55rem; }
+        .tx-tools b { font-size: .86rem; }
     }
     @media print { .tx-sticky { position: static; } }
     #backToTopBtn {
@@ -2632,6 +2630,26 @@
                     </div>
                 </div>
             </div>
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="肉毒桿菌 肉毒桿菌中毒 Botulism Clostridium botulinum 抗毒素 BAT 七價 疾管署 1922 法定傳染病 眼皮下垂 複視 吞嚥困難 下行性麻痺 呼吸衰竭 真空包裝 罐頭 醃製 醫美 嬰兒">
+                <div>
+                    <h3 class="text-xl font-bold text-[#d00000] mb-4"><a href="botulism/" target="_blank" rel="noopener" class="hover:underline">肉毒桿菌中毒 (Botulism)</a></h3>
+                    <ul class="list-none text-gray-700 space-y-2 mb-4">
+                        <li><span class="list-item-label">機轉:</span>毒素與周邊神經及腦神經的突觸前神經末梢<b>不可逆結合</b>。</li>
+                        <li><span class="list-item-label">潛伏期:</span>一般 12–36 小時，最晚可到 96 小時。</li>
+                        <li><span class="list-item-label">表現:</span>複視、眼皮下垂、瞳孔放大、口乾、吞嚥與說話困難、肢體無力、呼吸困難。</li>
+                    </ul>
+                    <div class="bg-gray-100 p-4 rounded-md">
+                        <h4 class="font-bold text-lg text-[#264653]">治療核心: 呼吸支持、<b>七價抗毒素</b></h4>
+                        <p class="text-sm mt-1 text-gray-700">早期、積極的呼吸支持，考慮早期插管；抗毒素儘早給，<b>不等檢驗結果</b>。台灣向<b>疾管署區管中心或 1922</b> 申請，給藥前先採血 40 mL 送驗。法定傳染病，須通報。</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="disposition-box"><h5 class="font-bold">處置與動向</h5><p class="text-sm">有症狀者入加護病房；很可能暴露者即使無症狀也住院觀察；暴露存疑且無症狀者可門診密切追蹤（Micromedex）。</p></div>
+                    <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">高達 70% 的事件只有單一病人，早期症狀不具特異性，沒想到就會漏掉。抗毒素不會立即緩解症狀，呼吸支持不能鬆懈。</p></div>
+                    <p class="text-xs text-gray-500 mt-3">參考：Micromedex；<a href="https://www.cdc.gov.tw/Uploads/files/201810/984d5bc6-a7c1-4988-83dc-efadd2562ba0.pdf" target="_blank" rel="noopener" class="underline">疾管署抗毒素申請及使用注意事項</a></p>
+                </div>
+            </div>
+
             <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="蟾蜍 蟾酥 癩蛤蟆 Toad Chan Su Bufadienolide 強心配醣體 毛地黃 Digoxin Fab 六神丸 中藥 心搏過緩 高血鉀">
                 <div>
                     <h3 class="text-xl font-bold text-[#8338ec] mb-4">蟾蜍／蟾酥 (Toad venom, Chan Su)</h3>

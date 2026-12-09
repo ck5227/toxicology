@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>肉毒桿菌中毒處置 — 呼吸支持與抗毒素申請 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="肉毒桿菌中毒處置：早期辨識、積極呼吸支持與插管時機、七價抗毒素劑量與輸注速率、台灣向疾管署申請抗毒素與採檢流程、食因型／創傷型／嬰兒型的差異、住院條件。整理 Micromedex 與疾管署。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/botulism/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="肉毒桿菌中毒 (Botulism) 處置">
+<meta property="og:description" content="先想到才救得到；顧呼吸、儘早給抗毒素，不等檢驗。台灣向疾管署區管中心或 1922 申請。">
+<meta property="og:url" content="https://tox.tw/botulism/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "肉毒桿菌中毒 (Botulism) 處置",
+  "url": "https://tox.tw/botulism/",
+  "inLanguage": "zh-Hant",
+  "description": "先想到才救得到；顧呼吸、儘早給抗毒素，不等檢驗。台灣向疾管署區管中心或 1922 申請。",
+  "disambiguatingDescription": "Botulism: early recognition, aggressive respiratory support, heptavalent antitoxin dosing, how to obtain antitoxin in Taiwan (Taiwan CDC), disposition.",
+  "dateModified": "2026-12-09",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">肉毒桿菌中毒 (Botulism)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">先想到才救得到；顧呼吸、儘早給抗毒素，不等檢驗</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">關鍵:</span>想到肉毒桿菌中毒的可能，是處置的關鍵；呼吸道支持與特定治療應在檢驗結果出來<b>之前</b>開始（Micromedex）。</li>
+            <li><span class="list-item-label">呼吸:</span>加護病房內早期、積極的呼吸支持是治療主軸；考慮早期或預防性插管（Micromedex）。</li>
+            <li><span class="list-item-label">抗毒素:</span>七價抗毒素儘早給，不因檢驗而延遲（Micromedex）。台灣向<b>疾管署區管中心或 1922</b> 申請（疾管署）。</li>
+            <li><span class="list-item-label">通報:</span>法定傳染病，發現疑似病例須依法通報（疾管署）。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、認識與診斷</h3>
+        <ul>
+            <li>潛伏期變異大，一般 <b>12–36 小時</b>，最晚曾有暴露後 96 小時才出現症狀；有共病者風險較高（Micromedex）。</li>
+            <li>毒素吸收入血後，與周邊神經及腦神經的突觸前神經末梢<b>不可逆結合</b>（Micromedex）。</li>
+            <li>疾管署申請表列出的評估項目：視覺模糊（複視）、眼皮下垂、瞳孔放大、口乾、吞嚥困難、說話困難、呼吸困難、排尿困難、近端與遠端肢體無力；腸道症狀有嘔吐、腹瀉、便秘、腹脹（疾管署）。</li>
+            <li>鑑別診斷：Guillain-Barré 症候群、重症肌無力、Eaton-Lambert 症候群、白喉、蜱麻痺、重金屬中毒、鈣或鎂中毒、aminoglycoside 毒性、有機磷中毒、眼鏡蛇科蛇咬傷、熱帶魚毒 (ciguatera)、小兒麻痺、多發性硬化症等（Micromedex）。</li>
+        </ul>
+
+        <h3>二、監測（Micromedex）</h3>
+        <ul>
+            <li>連續血氧；嬰兒的經皮 pCO₂ 可能是臨床惡化最敏感的指標。</li>
+            <li>入院時與之後連續做<b>床邊肺功能</b>（用力肺活量 FVC、吸氣力），可及早發現即將呼吸衰竭。</li>
+            <li>血液氣體可能只有輕微異常，但換氣儲備已大幅下降；<b>呼吸衰竭可能很快發生</b>。</li>
+            <li>心電圖與連續心電監測（毒素可能有直接心臟毒性）；監測水分與電解質。</li>
+            <li>肌電圖有助於確認診斷。</li>
+        </ul>
+        <h4>治療前先留檢體：兩個來源寫法不同</h4>
+        <table class="cmp">
+            <thead><tr><th style="width:26%">來源</th><th>寫法</th></tr></thead>
+            <tbody>
+                <tr><th>疾管署（台灣）</th><td>使用抗毒素<b>之前</b>，先採血 <b>40 mL（血清 20 mL）</b>送疾管署檢驗，判定是否為肉毒桿菌中毒並鑑定毒素型別；血液檢體以送驗一次為原則。</td></tr>
+                <tr><th>Micromedex</th><td>治療前抽血清 10 mL 驗毒素。標準方法是小鼠生物試驗，需 24 小時，結果<b>不能用來決定是否治療</b>。確診靠在血清、糞便或食物中驗出毒素，或在糞便、食物中分離出細菌。</td></tr>
+            </tbody>
+        </table>
+        <p>在台灣依疾管署規定採檢。</p>
+
+        <h3>三、呼吸道（Micromedex）</h3>
+        <ul>
+            <li>早期、積極的呼吸支持；考慮早期或預防性插管。長期呼吸器支持可能需要氣切。</li>
+            <li>轉院：儘快以救護車轉到能提供加護照護的醫院；轉送前先插管，或由熟練插管的人員陪同。</li>
+            <li>未插管的嬰兒：頸後墊小布巾支撐（不墊到枕部與肩膀），床頭抬高 30 度，使用床墊不會彎折的嬰兒床，可減少吸入並改善通氣。</li>
+        </ul>
+
+        <h3>四、抗毒素</h3>
+        <h4>台灣怎麼拿（疾管署，2018 年 9 月版）</h4>
+        <ol>
+            <li>疾管署專案進口<b>七價肉毒桿菌抗毒素</b>（BAT，A–G 型，馬血清製劑），儲備在 6 個區管制中心。</li>
+            <li>通報疑似病例；聯繫疾管署<b>區管中心</b>或撥 <b>1922</b>。主治醫師與疾管署防疫醫師討論病況，評估是否使用。</li>
+            <li>同意後填寫使用申請表暨同意書、上傳病歷摘要，疾管署把藥送到醫院。</li>
+            <li>給藥前先採檢（見上表）；用藥後依時程填寫追蹤調查表。</li>
+        </ol>
+        <ul>
+            <li>因醫學美容等人為注射肉毒桿菌素而中毒者，以及非本國籍、無居留證且未加入健保者，需<b>自費</b>使用（疾管署）。</li>
+            <li>抗毒素只能阻止血中游離毒素繼續傷害神經肌肉接合處，<b>無法移除已結合的毒素，不會立即緩解症狀</b>；恢復需數週到數月。維持換氣等支持性療法更為重要（疾管署）。</li>
+            <li>屬專案進口、未取得藥物許可證；可能引發過敏反應，也可能干擾血糖檢測值，使用前須向病人或家屬說明（疾管署）。</li>
+        </ul>
+        <div class="dose">
+            <p><b>七價抗毒素給法</b></p>
+            <ul style="margin-bottom:0">
+                <li>以 0.9% 生理食鹽水<b>稀釋 10 倍</b>，搭配 <b>15 微米過濾膜</b>的無菌輸液套，階段性調整輸注速率（疾管署）。</li>
+                <li><b>成人（17 歲以上）</b>：1 瓶。起始 0.5 mL/min 30 分鐘，可耐受則每 30 分鐘加倍，最快 2 mL/min（Micromedex）。</li>
+                <li><b>兒童（1–16 歲）</b>：成人劑量的 20–100%，依體重計算。超過 30 kg：（體重 kg ＋ 30）% ；30 kg 以下：（體重 kg × 2）%。起始 0.01 mL/kg/min 30 分鐘（不超過 0.5 mL/min），可耐受則每 30 分鐘增加 0.01 mL/kg/min，最快 0.03 mL/kg/min（不超過 2 mL/min）（Micromedex）。</li>
+                <li><b>嬰兒（未滿 1 歲）</b>：成人劑量的 10%，不論體重；速率同兒童（Micromedex）。</li>
+                <li>未滿 17 歲者，使用前務必詳閱疾管署附的使用說明與仿單（疾管署）。</li>
+            </ul>
+        </div>
+
+        <h3>五、依類型處置</h3>
+        <h4>食因型</h4>
+        <ul>
+            <li>剛吃下已知含毒素的食物時，腸胃道除污可能有幫助，但這種情況很少見。活性碳可能使 A 型毒素失去活性，最佳劑量未定（Micromedex）。</li>
+            <li>有便秘、沒有腸阻塞的有症狀病人，可考慮活性碳併用單劑瀉劑；沒有腸阻塞時可灌腸移除未吸收的毒素（Micromedex）。</li>
+            <li>引起症狀所需的毒素量極少，即使積極除污仍可能發病（Micromedex）。</li>
+        </ul>
+        <h4>創傷型</h4>
+        <ul>
+            <li>標準傷口清潔、清除壞死組織，並給抗微生物治療（Micromedex）。除了抗毒素，傷口應擴創引流並以抗生素治療（疾管署）。</li>
+        </ul>
+        <h4>嬰兒型（Micromedex）</h4>
+        <ul>
+            <li>同樣可能需要加護的呼吸照護。多數嬰兒血中沒有游離毒素，一般不使用抗毒素。</li>
+            <li>美國另有人類來源的肉毒桿菌免疫球蛋白 (BIG)：1.5 mL/kg（75 mg/kg）單次靜脈輸注，起始 0.5 mL/kg/hr，15 分鐘後可耐受則加到 1 mL/kg/hr。此藥由美國的專案計畫供應。</li>
+            <li>通常可耐受腸道餵食；短期腸蠕動不良時給靜脈維持輸液，長期腸阻塞可能需要中央靜脈營養。</li>
+            <li><b>避免瀉劑</b>；持續便秘可用軟便劑或甘油栓劑。沒有任何除污方法證實有效。</li>
+        </ul>
+        <p>加速排除沒有角色（Micromedex）。</p>
+
+        <h3>六、處置與動向（Micromedex）</h3>
+        <div class="disposition-box">
+            <ul style="margin-bottom:0">
+                <li>所有可能暴露者都應就醫評估。</li>
+                <li><b>有症狀：入加護病房。</b></li>
+                <li>很可能暴露（已有確定的臨床個案）者，即使無症狀也應住院密切觀察。</li>
+                <li>暴露存疑且無症狀者，可門診密切追蹤。</li>
+                <li>疑似嬰兒型肉毒桿菌中毒：入加護病房。</li>
+                <li>一懷疑就會診熟悉此病的神經科、毒物科或重症醫師；現場隨時要有能插管的醫師。</li>
+            </ul>
+        </div>
+
+        <h3>七、臨床陷阱</h3>
+        <div class="pitfall-box">
+            <ul style="margin-bottom:0">
+                <li>高達 70% 的事件只有單一病人，或者你看到的就是第一個病人；沒想到就會做出不適當的動向決定（Micromedex）。</li>
+                <li>早期症狀輕微且不具特異性，可能被歸因於其他疾病，包括精神科診斷（Micromedex）。</li>
+                <li>血液氣體接近正常不代表安全：換氣儲備可能已大幅下降（Micromedex）。</li>
+                <li>給了抗毒素不會馬上好轉，呼吸支持不能鬆懈（疾管署）。</li>
+                <li>抗毒素要在採檢之後才給（疾管署）。</li>
+            </ul>
+        </div>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>本頁標示「Micromedex」者參考 <b>Micromedex</b>（Merative）Botulism 毒物處置專論，由作者整理為臨床快速參考，<b>不等同於原始資料庫內容</b>。原文的抗毒素取得管道為美國 CDC，本頁改列台灣疾管署流程。 <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener">Micromedex</a></li>
+            <li>衛生福利部疾病管制署。專案進口肉毒桿菌抗毒素申請及使用注意事項（107 年 9 月）。 <a href="https://www.cdc.gov.tw/Uploads/files/201810/984d5bc6-a7c1-4988-83dc-efadd2562ba0.pdf" target="_blank" rel="noopener">疾管署 PDF</a>（本頁標示「疾管署」者出自此文件；申請流程與聯絡窗口請以疾管署最新公告為準）</li>
+            <li>頁面建立：2026 年 12 月 9 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及疾管署、毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../organophosphate/" class="hover:underline">有機磷中毒</a></li>
+            <li><a href="../ciguatera/" class="hover:underline">熱帶魚毒 (Ciguatera)</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Botulism: early recognition, aggressive respiratory support, heptavalent antitoxin dosing, how to obtain antitoxin in Taiwan (Taiwan CDC), disposition.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 9 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
