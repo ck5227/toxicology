@@ -180,7 +180,7 @@
     /* ===== 2026-11 質感改版（ToxWeb） ===== */
     :root {
         --tx-ink: #1d3a47; --tx-deep: #264653; --tx-teal: #2a9d8f; --tx-gold: #e9c46a;
-        --tx-line: #e2e8ec; --tx-bg: #f3f6f8; --tx-stick: 118px;
+        --tx-line: #e2e8ec; --tx-bg: #f6f6f5; --tx-stick: 118px;
     }
     body { background-color: var(--tx-bg); }
 
@@ -340,6 +340,14 @@
     #backToTopBtn { background-color: #111 !important; }
     @media (max-width: 640px) { .tx-hero { padding: 1.5rem .75rem 1rem; } }
 
+    /* 卡片內標題與按鈕統一黑色 */
+    .content-card h3 { -webkit-text-fill-color: #111; }
+    .content-card h4 { color: #111 !important; }
+    .detail-btn { background-color: #111; color: #fff; }
+    .detail-btn:hover { background-color: #333; }
+    .prose h4 { color: #111; }
+    .flowchart-node { border: 1px solid #111; color: #111; }
+
     .tx-foot-brand { font-weight: 900; font-size: 1.15rem; letter-spacing: .02em; }
     .tx-foot-brand b { color: var(--tx-gold); }
     .tx-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; margin: .8rem 0 1.4rem; font-size: .9rem; }
@@ -368,6 +376,7 @@
         z-index: 100;
     }
 </style>
+<link rel="stylesheet" href="assets/mono.css">
 </head>
 <body class="text-gray-800">
 
@@ -4064,7 +4073,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h4>為什麼只有 Level C？五篇 RCT 的實際樣貌</h4>
                 <p>ACEP 政策整理的隨機試驗如下。五篇中<b>只有兩篇支持 HBO₂</b>，而且設計差異極大（納入時間窗、是否排除昏迷者、壓力 2.0–3.0 ATA、是否盲化都不同），因此一直被批評不足以回答這個問題：</p>
                 <table style="width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0">
-                    <thead><tr style="background:#264653;color:#fff">
+                    <thead><tr style="background:#f2f3f4;color:#111">
                         <th style="border:1px solid #e2e8f0;padding:.35rem">試驗</th>
                         <th style="border:1px solid #e2e8f0;padding:.35rem">人數</th>
                         <th style="border:1px solid #e2e8f0;padding:.35rem">壓力</th>

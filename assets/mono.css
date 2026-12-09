@@ -1,0 +1,51 @@
+/* 極簡黑白灰（全站共用，2026-12）。顏色只留給「處置」（淡綠）與「陷阱」（淡紅）。
+   放在各頁 <style> 之後載入，用來蓋過舊的深綠／金色配色。 */
+body { background-color: #f6f6f5 !important; }
+.text-\[\#264653\] { color: #111 !important; }
+.bg-\[\#264653\] { background-color: #141414 !important; }
+.bg-\[\#1d3a47\] { background-color: #1f1f1f !important; }
+footer .text-\[\#e9c46a\] { color: #fff !important; }
+
+/* 分頁頁首：白底黑字 */
+header.tx-subhero { background: #fff !important; color: #111 !important; border-bottom: 1px solid #e3e5e7; }
+header.tx-subhero h1, header.tx-subhero b { color: #111 !important; }
+header.tx-subhero p { color: #555 !important; }
+header.tx-subhero a { color: #6b7075 !important; }
+header.tx-subhero a:hover { color: #111 !important; }
+header.tx-subhero .tx-subbrand { border: 0; border-radius: 0; padding: 0; color: #8a8f94 !important; letter-spacing: .14em; }
+header.tx-subhero .tx-logo, header.tx-subhero .tx-logo b { color: #111 !important; font-weight: 700; }
+header.tx-subhero .tx-subbrand i { background: #cfd3d6; }
+
+/* 分頁內容：細邊框取代陰影，標題黑色 */
+header.tx-subhero ~ main .shadow-xl,
+header.tx-subhero ~ main .shadow-lg,
+header.tx-subhero ~ main .shadow-md { box-shadow: none !important; border: 1px solid #e3e5e7; }
+.content-section h3 { color: #111; border-bottom: 1px solid #e3e5e7; }
+.content-section h4 { color: #111; }
+.cmp th, .cmp td { border-color: #e3e5e7; }
+.cmp thead th { background-color: #f2f3f4; color: #111; }
+.cmp tbody th { background-color: #fafafa; color: #111; }
+.dose { background-color: #fafafa; border-color: #e3e5e7; }
+.disposition-box { background-color: #f0f7f4; border-left: 3px solid #2a9d8f; color: #1f4d47; }
+.pitfall-box { background-color: #fdf3f2; border-left: 3px solid #d9534f; color: #7a2622; }
+.corrosive-note { background-color: transparent; border-left: 3px solid #d9534f; color: #7a2622; }
+.teach-box { background-color: transparent; border-left: 3px solid #111; color: #222; }
+
+/* 工具頁（解毒劑 CDSS）頁首 */
+header.tx-hero { background: #fff !important; color: #111 !important; }
+header.tx-hero h1 { color: #111 !important; }
+header.tx-hero .tx-brand { border-color: transparent; color: #8a8f94; }
+header.tx-hero .tx-logo, header.tx-hero .tx-logo b { color: #111; }
+header.tx-hero .tx-brand i { background: #cfd3d6; }
+header.tx-hero .tx-sub, header.tx-hero .tx-back { color: #6b7075 !important; }
+header.tx-hero .tx-back:hover { color: #111 !important; }
+header.tx-hero .tx-hotline { background: #fff; border: 1px solid #111; color: #111; }
+header.tx-hero .tx-hotline span { color: #111; }
+header.tx-hero .tx-hotline b { background: #111; color: #fff; }
+header.tx-hero .tx-hotline:hover { border-color: #111; background: #f2f3f4; }
+header.tx-hero { border-bottom: 1px solid #e3e5e7; }
+
+/* 分頁頁首：返回連結與品牌小字各自一行 */
+header.tx-subhero .tx-subbrand { display: flex; margin-top: .9rem; }
+header.tx-subhero h1 { margin-top: .45rem; }
+#backToTopBtn { border: 1px solid rgba(255, 255, 255, .35); }

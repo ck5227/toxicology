@@ -218,6 +218,7 @@ PAGE = '''<!DOCTYPE html>
         .tc-card { break-inside: avoid; margin-bottom: 1rem; box-shadow: none !important; }
     }
 </style>
+<link rel="stylesheet" href="../assets/mono.css">
 </head>
 <body>
 
