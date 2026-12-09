@@ -257,21 +257,21 @@
     .tx-foot-more a:hover { color: var(--tx-gold); }
 
     /* 搜尋中：收起工具列，讓結果直接出現在搜尋列下方 */
-    body.tx-searching #txToolsLabel, body.tx-searching .tx-tools { display: none; }
+    body.tx-searching .tx-toolgroups { display: none; }
     .tx-eyebrow {
         font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: #64748b;
         margin: .25rem 0 .65rem; text-transform: uppercase;
     }
-    .tx-tools { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 2.5rem; }
+    .tx-toolgroups { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; margin-bottom: 2.75rem; }
+    .tx-tools { display: grid; gap: .45rem; grid-template-columns: repeat(3, 1fr); }
     .tx-tools a {
-        display: flex; flex-direction: column; gap: .1rem;
-        background: #fff; border: 1px solid var(--tx-line); border-radius: 10px; padding: .6rem .8rem .65rem;
-        transition: border-color .15s, box-shadow .2s;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        background: #fff; border: 1px solid var(--tx-line); border-radius: 999px; padding: .5rem .75rem;
+        transition: border-color .15s, color .15s;
     }
     .tx-tools a:hover { border-color: var(--c); }
-    .tx-tools small { font-size: .66rem; font-weight: 700; letter-spacing: .06em; color: var(--c); }
-    .tx-tools b { font-size: .9rem; font-weight: 700; color: var(--tx-deep); line-height: 1.35; }
-    .tx-tools span { display: none; }
+    .tx-tools b { font-size: .86rem; font-weight: 600; color: var(--tx-deep); line-height: 1.3; }
+    .tx-tools a:hover b { color: var(--c); }
 
     .main-content-section { scroll-margin-top: var(--tx-stick); }
     .main-content-section > h2 { letter-spacing: .02em; }
@@ -304,9 +304,10 @@
         .tx-search input { font-size: 1rem; }
         .tx-search button { padding: .5rem .85rem; }
         /* 手機：工具列兩欄小卡，只留標題（描述在各工具頁內） */
-        .tx-tools { grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: 2rem; }
-        .tx-tools a { padding: .5rem .7rem .55rem; }
-        .tx-tools b { font-size: .86rem; }
+        .tx-toolgroups { grid-template-columns: 1fr; gap: .9rem; margin-bottom: 2rem; }
+        .tx-tools { gap: .35rem; }
+        .tx-tools a { padding: .45rem .4rem; border-radius: 12px; }
+        .tx-tools b { font-size: .78rem; }
     }
     @media print { .tx-sticky { position: static; } }
     #backToTopBtn {
@@ -361,39 +362,24 @@
 
 <main class="container mx-auto p-4 md:p-8">
 
-    <p class="tx-eyebrow" id="txToolsLabel">工具與教學</p>
-    <nav class="tx-tools" aria-label="工具與教學">
-        <a href="assessment/" style="--c:#065c63">
-            <small>教學 · 正式評量</small>
-            <b>毒物前後測</b>
-            <span>依教師指定的階段與卷別，選擇前測或後測 A／B 卷。</span>
-        </a>
-        <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" style="--c:#c27c0e">
-            <small>解毒劑 · 官方網站 ↗</small>
-            <b>全國解毒劑儲備網</b>
-            <span>衛福部官方網站：各醫院解毒劑庫存、最近醫院查詢與治療指引。北榮毒物諮詢 24H：02-2871-7121。</span>
-        </a>
-        <a href="antidote/" style="--c:#c27c0e">
-            <small>解毒劑 · CDSS</small>
-            <b>解毒劑 CDSS 決策副駕</b>
-            <span>依體重試算解毒劑劑量、陰離子／滲透壓間隙與 EXTRIP 透析門檻，並對照儲備網調度條件。</span>
-        </a>
-        <a href="referral/" style="--c:#e76f51">
-            <small>NP 前哨</small>
-            <b>外院轉診預警檢核表</b>
-            <span>接外院轉診電話時 2 分鐘收斂毒物、攝入量 mg/kg、外院處置與到院時間，列出需預先調撥的解毒劑，一鍵複製 SBAR 預警。</span>
-        </a>
-        <a href="sop/" style="--c:#264653">
-            <small>教學 · SOP</small>
-            <b>三階協同 SOP 指引</b>
-            <span>NP 前哨預警 → 一線查證提案 → 主治醫師討論修正的 SBAR 標準作業流程。</span>
-        </a>
-        <a href="teach/" style="--c:#264653">
-            <small>教學 · 檢核卡</small>
-            <b>翻轉教學檢核卡</b>
-            <span>12 套常見急性中毒：學員先提案，主治醫師逐項檢核與提問，再翻開重點核對。</span>
-        </a>
-    </nav>
+    <div class="tx-toolgroups" id="txToolsLabel">
+        <div>
+            <p class="tx-eyebrow">臨床工具</p>
+            <nav class="tx-tools" aria-label="臨床工具">
+                <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" style="--c:#c27c0e" title="衛福部官方網站：各醫院解毒劑庫存、最近醫院查詢與治療指引。北榮毒物諮詢 24H：02-2871-7121。"><b>解毒劑儲備網 ↗</b></a>
+                <a href="antidote/" style="--c:#c27c0e" title="依體重試算解毒劑劑量、陰離子／滲透壓間隙與 EXTRIP 透析門檻，並對照儲備網調度條件。"><b>解毒劑 CDSS</b></a>
+                <a href="referral/" style="--c:#e76f51" title="接外院轉診電話時 2 分鐘收斂毒物、攝入量、外院處置與到院時間，列出需預先調撥的解毒劑，一鍵複製 SBAR 預警。"><b>轉診預警檢核表</b></a>
+            </nav>
+        </div>
+        <div>
+            <p class="tx-eyebrow">教學</p>
+            <nav class="tx-tools" aria-label="教學">
+                <a href="assessment/" style="--c:#065c63" title="依教師指定的階段與卷別，選擇前測或後測 A／B 卷。"><b>毒物前後測</b></a>
+                <a href="sop/" style="--c:#264653" title="NP 前哨預警 → 一線查證提案 → 主治醫師討論修正的 SBAR 標準作業流程。"><b>三階協同 SOP</b></a>
+                <a href="teach/" style="--c:#264653" title="12 套常見急性中毒：學員先提案，主治醫師逐項檢核與提問，再翻開重點核對。"><b>翻轉教學檢核卡</b></a>
+            </nav>
+        </div>
+    </div>
 
     <div id="noResults" class="hidden text-center py-16 text-gray-500">
         <p class="text-lg">找不到符合「<span id="noResultsQuery" class="font-semibold text-gray-700"></span>」的資料</p>
@@ -4054,7 +4040,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <h4>劑量與時機</h4>
                 <ul>
-                    <li><b>壓力：</b>文獻多採 2.5–3.0 ATA；有資料顯示在此範圍內有劑量反應關係。</li>
+                    <li><b>壓力：</b>文獻多採 2.5–3.0 ATA；有資料顯示在此範圍內有劑量反應關係。2026 年回溯研究（312 人）：第一次用 2.8 ATA 者的 DNS 低於 2.0 ATA（19.3% 對 36.2%；校正 OR 0.45），次數 1 次與 3 次無顯著差異；屬回溯性、非隨機資料（<a href="https://doi.org/10.1080/15563650.2026.2666318" target="_blank" rel="noopener">Gur 2026</a>）。</li>
                     <li><b>次數：</b>Weaver 的方案為 24 小時內 3 次。Annane 2011：昏迷病人做兩次 HBO₂，1 個月完全恢復率反而低於一次（47% 對 68%）。<span class="text-xs text-gray-500">（舊版寫法：Annane 研究顯示增加到 3 次以上並未帶來額外效益。）</span></li>
                     <li><b>時機：</b>回溯性資料顯示暴露後<b>數小時內</b>接受 HBO₂ 的神經學結果優於延遲者，越早越好。ACEP 2025 未涵蓋暴露結束超過 24 小時才就醫者，這<b>不是通用治療截止時間</b>；若考慮 HBO₂，及早與高壓氧中心討論，並評估轉送時間與風險。<span class="text-xs text-gray-500">（舊版寫法：一般建議 24 小時內，越早越好。）</span></li>
                     <li><b>昏厥 (syncope) 是不良神經學預後的強力預測因子</b>，問診務必主動追問有無短暫失去意識。</li>
