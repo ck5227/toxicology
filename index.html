@@ -16,7 +16,6 @@
 <meta property="og:description" content="中毒症候群、解毒劑、處置動向與臨床陷阱快速查詢。 Free, open-source clinical toxicology quick reference (Traditional Chinese): toxidromes, antidotes, disposition, pitfalls, and bedside tools.">
 <meta property="og:url" content="https://tox.tw/">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary">
 
 <script type="application/ld+json">
 {
@@ -348,6 +347,23 @@
     .prose h4 { color: #111; }
     .flowchart-node { border: 1px solid #111; color: #111; }
 
+    /* 卡片精簡顯示：只留標題、第一句與處置動向；點「展開」看全部。搜尋中與列印時一律完整顯示 */
+    @media screen {
+        body.tx-compact:not(.tx-searching) .content-card.is-folded .tx-x { display: none !important; }
+        body.tx-compact:not(.tx-searching) .main-content-section .grid { align-items: start; }
+    }
+    .tx-fold-btn {
+        display: none; align-self: flex-start; margin-top: .85rem; padding: .1rem 0; background: none; border: 0;
+        font-size: .82rem; font-weight: 600; color: #6b7075; cursor: pointer; letter-spacing: .04em;
+    }
+    .tx-fold-btn:hover { color: #111; }
+    body.tx-compact:not(.tx-searching) .tx-fold-btn { display: inline-block; }
+    .tx-viewmode { display: flex; justify-content: flex-end; align-items: center; gap: .15rem; margin: -1.6rem 0 1.4rem; font-size: .8rem; color: #8a8f94; }
+    .tx-viewmode button { background: none; border: 0; padding: .2rem .45rem; color: #8a8f94; cursor: pointer; border-radius: 6px; }
+    .tx-viewmode button[aria-pressed="true"] { color: #111; font-weight: 700; }
+    body.tx-searching .tx-viewmode { display: none; }
+    @media print { .tx-fold-btn, .tx-viewmode { display: none !important; } }
+
     .tx-foot-brand { font-weight: 900; font-size: 1.15rem; letter-spacing: .02em; }
     .tx-foot-brand b { color: var(--tx-gold); }
     .tx-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; margin: .8rem 0 1.4rem; font-size: .9rem; }
@@ -377,6 +393,13 @@
     }
 </style>
 <link rel="stylesheet" href="assets/mono.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="text-gray-800">
 
@@ -440,13 +463,15 @@
         </div>
     </div>
 
+    <div class="tx-viewmode" role="group" aria-label="卡片顯示方式"><span>卡片</span><button type="button" id="txViewCompact" aria-pressed="true">精簡</button><span aria-hidden="true">／</span><button type="button" id="txViewFull" aria-pressed="false">完整</button></div>
+
     <div id="noResults" class="hidden text-center py-16 text-gray-500">
         <p class="text-lg">找不到符合「<span id="noResultsQuery" class="font-semibold text-gray-700"></span>」的資料</p>
         <p class="text-sm mt-2">試試其他關鍵字，例如：有機磷、乙醯胺酚、QRS、心搏過緩、解毒劑、血液透析</p>
     </div>
 
     <section id="toxidromes" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-2">中毒症候群 (Toxidrome) 快速識別</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-2">中毒症候群快速識別</h2>
         <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">中毒症候群是根據生命徵象和理學檢查所呈現的一組特定症狀，能快速縮小可能的中毒物質範圍。</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#e76f51] content-card" data-keywords="抗膽鹼 anticholinergic 熱 盲 紅 狂 乾 瞳孔放大 譫妄 曼陀羅 TCA">
@@ -512,7 +537,7 @@
     </section>
 
     <section id="important-gaps" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">重要間隙概念 (Important Gaps)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">重要間隙概念</h2>
         <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">對於不明原因中毒，應常規檢測血中氣體、乳酸和電解質以評估酸鹼狀態。</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 content-card" data-keywords="anion gap 陰離子間隙 mudpiles goldmark HAGMA 代謝性酸中毒">
@@ -545,7 +570,7 @@
     </section>
 
     <section id="pesticide-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">農藥中毒 (Pesticide Poisoning)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">農藥中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="有機磷 OP organophosphate 陶斯松 Chlorpyrifos 大滅松 Dimethoate 達馬松 Methamidophos 托福松 Terbufos 膽鹼 acetylcholinesterase Atropine PAM Pralidoxime 間期症候群 IMS 巴拉松 芬殺松">
@@ -866,7 +891,7 @@
     </section>
 
     <section id="pharmaceutical-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">藥物中毒 (Pharmaceutical Poisoning)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">藥物中毒</h2>
         <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">藥物中毒的處置核心在於支持性療法，並在適當時機使用特定解毒劑。對於躁動或抽搐的患者，Benzodiazepines 是第一線藥物。</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
@@ -1713,7 +1738,7 @@
     </section>
 
     <section id="abuse-drug-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">毒品中毒 (Drug of Abuse Poisoning)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">毒品中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div id="card-opioid" style="scroll-margin-top:7rem" class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鴉片類藥物 海洛因 Opioids Heroin Fentanyl 吩坦尼 Morphine 嗎啡 Methadone 美沙冬 Oxycodone 呼吸抑制 Naloxone 納洛酮 針尖樣瞳孔 戒斷 通氣 球囊面罩 Codeine 可待因 咳嗽藥水 Buprenorphine 丁基原啡因">
@@ -1944,7 +1969,7 @@
     </section>
 
     <section id="chemical-gas-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">工業化學品與氣體中毒 (Chemical &amp; Gas Poisoning)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">工業化學品與氣體中毒</h2>
         <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">當暴露史不明時，應根據症狀影響的氣道部位來評估與治療。處置原則為脫離現場、給予氧氣，並針對特定功能障礙進行支持性治療。</p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
@@ -2269,7 +2294,7 @@
     </section>
 
     <section id="caustic-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#d00000] mb-8">腐蝕性物質 (Corrosives)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#d00000] mb-8">腐蝕性物質</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="強酸 鹽酸 硫酸 Strong Acid 腐蝕 Coagulative Necrosis 凝固性壞死 內視鏡 四禁">
@@ -2352,7 +2377,7 @@
     </section>
 
     <section id="plant-animal-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">植物與動物中毒 (Plant &amp; Animal Poisoning)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">植物與動物中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div id="card-snakebite" style="scroll-margin-top:7rem" class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="毒蛇咬傷 Snakebite 血清 龜殼花 赤尾鮐 赤尾青竹絲 青竹絲 眼鏡蛇 雨傘節 鎖鏈蛇 百步蛇">
@@ -2976,7 +3001,7 @@
     </section>
 
     <section id="pediatric-poisoning" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">兒童中毒特點 (Pediatric Poisoning)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">兒童中毒特點</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div class="bg-white p-6 rounded-lg shadow-xl content-card" data-keywords="兒童 生理差異 代謝率 體表面積 肝臟代謝">
@@ -3204,7 +3229,7 @@
     </section>
 
     <section id="other-poisonings" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">其他重要中毒 (Other Important Poisonings)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">其他重要中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鉛 Lead 腹痛 貧血 垂腕症 wrist drop 螯合劑 職業">
@@ -3908,7 +3933,7 @@
     </section>
 
     <section id="recommended-resources" class="mb-12 main-content-section">
-        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">推薦資源 (Recommended Resources)</h2>
+        <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">推薦資源</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div class="bg-white p-6 rounded-lg shadow-md">
                 <h3 class="font-bold text-xl text-[#2a9d8f] mb-4 text-center">推薦網站</h3>
@@ -4208,6 +4233,57 @@ document.addEventListener('DOMContentLoaded', () => {
         tmp.innerHTML = detail.content;
         card.dataset.searchText += norm(tmp.textContent);
     });
+
+    /* ------------------------------------------------------------------
+       卡片精簡顯示：有「處置與動向」的卡片預設收合，只留標題、第一句與處置
+       ------------------------------------------------------------------ */
+    const setView = (compact, save) => {
+        document.body.classList.toggle('tx-compact', compact);
+        document.getElementById('txViewCompact').setAttribute('aria-pressed', compact ? 'true' : 'false');
+        document.getElementById('txViewFull').setAttribute('aria-pressed', compact ? 'false' : 'true');
+        if (save) { try { localStorage.setItem('txView', compact ? 'compact' : 'full'); } catch (e) {} }
+    };
+    cards.forEach(card => {
+        const title = card.querySelector('h3');
+        const dispo = card.querySelector('.disposition-box');
+        if (!title || !dispo) return;
+        const keep = [title, dispo];
+        let lead = title.nextElementSibling;
+        if (lead && lead.tagName === 'P') keep.push(lead);
+        let hidden = 0;
+        const mark = el => Array.from(el.children).forEach(ch => {
+            if (keep.indexOf(ch) !== -1) return;
+            if (keep.some(k => ch.contains(k))) mark(ch);
+            else { ch.classList.add('tx-x'); hidden++; }
+        });
+        mark(card);
+        if (!hidden) return;
+        card.classList.add('is-folded');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tx-fold-btn';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '展開 ＋';
+        btn.addEventListener('click', () => {
+            const folded = card.classList.toggle('is-folded');
+            btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+            btn.textContent = folded ? '展開 ＋' : '收合 －';
+            if (folded && card.getBoundingClientRect().top < document.getElementById('txSticky').offsetHeight) {
+                window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - document.getElementById('txSticky').offsetHeight - 10);
+            }
+        });
+        card.appendChild(btn);
+    });
+    let savedView = null;
+    try { savedView = localStorage.getItem('txView'); } catch (e) {}
+    setView(savedView !== 'full', false);
+    document.getElementById('txViewCompact').addEventListener('click', () => setView(true, true));
+    document.getElementById('txViewFull').addEventListener('click', () => setView(false, true));
+    // 收合後版面高度改變：若網址帶章節錨點，重新定位一次
+    if (location.hash.length > 1) {
+        const hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (hashTarget) hashTarget.scrollIntoView();
+    }
 
     // 直接定位，不用平滑捲動：頁面很長，平滑捲動慢，且會被章節列自己的捲動打斷而停在半路
     const jumpTo = (el, block) => el.scrollIntoView({ behavior: 'auto', block: block });
