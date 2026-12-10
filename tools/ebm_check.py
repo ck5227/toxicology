@@ -125,6 +125,7 @@ TOPICS = [
     ("fire-ant/", "紅火蟻", '("fire ant"[ti] OR "fire ants"[ti] OR solenopsis[ti]) AND (sting* OR anaphylaxis)'),
     ("spider-bite/", "蜘蛛咬傷", '(latrodectus[ti] OR "widow spider"[ti] OR macrothele[ti]) AND (envenomation OR bite*)'),
     ("paederus/", "隱翅蟲皮膚炎", '(paederus[ti]) AND dermatitis'),
+    ("ginkgo-seed/", "銀杏果", '(ginkgo[ti]) AND (seed* OR nut*) AND (poisoning OR seizure*)'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
