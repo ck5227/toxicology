@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>汞中毒處置 — 元素、無機、有機汞的差別與螯合 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="汞中毒處置：依 Micromedex 整理元素汞（吸入才危險）、無機汞（腐蝕與腎衰竭、儘早螯合）、有機汞（BAL 禁忌）的處置、螯合劑量與動向。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/mercury/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="汞中毒 (Mercury)">
+<meta property="og:description" content="元素汞吞下幾乎不吸收，吸入蒸氣才危險；無機汞腐蝕性腸胃炎與腎衰竭，儘早 BAL 或 Unithiol；有機汞 BAL 禁忌，尿汞會偽低。">
+<meta property="og:url" content="https://tox.tw/mercury/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "汞中毒 (Mercury)",
+  "url": "https://tox.tw/mercury/",
+  "inLanguage": "zh-Hant",
+  "description": "元素汞吞下幾乎不吸收，吸入蒸氣才危險；無機汞腐蝕性腸胃炎與腎衰竭，儘早 BAL 或 Unithiol；有機汞 BAL 禁忌，尿汞會偽低。",
+  "disambiguatingDescription": "Mercury poisoning: elemental, inorganic and organic mercury, chelation with dimercaprol, succimer, unithiol.",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">汞中毒 (Mercury)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">先分形態：元素、無機、有機汞是三種不同的病</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">元素汞:</span>吞下幾乎不吸收；<b>吸入蒸氣</b>才危險（加熱、吸塵器）。吸入觀察 6–12 小時。</li>
+            <li><span class="list-item-label">無機汞:</span>腐蝕性腸胃炎、腎衰竭：大量輸液，<b>儘早螯合</b>。</li>
+            <li><span class="list-item-label">有機汞:</span>神經毒性有潛伏期；<b>BAL 禁忌</b>；驗全血汞，<b>尿汞會偽低</b>。</li>
+            <li><span class="list-item-label">Succimer:</span>10 mg/kg 口服 q8h × 5 天，再 q12h × 14 天。</li>
+            <li><span class="list-item-label">來源:</span>本頁除另註明外，皆依 Micromedex 毒物處置專論整理。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、三種形態比較（Micromedex）</h3>
+        <table class="cmp"><thead><tr><th>形態</th><th>主要途徑與毒性</th><th>螯合</th><th>動向</th></tr></thead><tbody><tr><td>元素汞（溫度計、水銀）</td><td><b>吸入蒸氣</b>才是主要毒性（加熱或吸塵器吸過）；吞下幾乎不吸收（0.1%）</td><td>急性重症應螯合；慢性有症狀考慮。BAL 5 mg/kg IM，之後 2.5 mg/kg 每日 1–2 次共 10 天；可口服時改 Succimer</td><td>吸入：觀察 6–12 小時看呼吸道是否惡化；重症入 ICU</td></tr><tr><td>無機汞（汞鹽，如氯化汞）</td><td>腐蝕性腸胃炎、休克、<b>腎衰竭</b></td><td>有腸胃症狀、蓄意或大量誤食：<b>儘早</b> BAL 或 IV Unithiol，可口服時改 Succimer。早期螯合可預防或減輕腎損傷</td><td>少量無腐蝕或腸胃毒性：觀察 8 小時；嘔吐、腹瀉、腐蝕、腎功能不全住院</td></tr><tr><td>有機汞（甲基汞、二甲基汞）</td><td>腸胃吸收 &gt;90%，進入腦與胎盤；神經毒性有潛伏期</td><td>重症首選 IV Unithiol；Succimer 次之；D-penicillamine 二線。<b>BAL 禁忌</b>（增加腦內有機汞）</td><td>所有急性誤食與二甲基汞暴露住院；會診毒物科與神經科</td></tr></tbody></table>
+
+        <h3>二、元素汞</h3>
+        <ul>
+            <li>誤食：照 X 光記錄位置與移動；大量、滯留、黏膜發炎或瘻管可全腸灌洗；幾乎不需手術。吸入肺部的汞可姿勢引流或抽吸。</li>
+            <li>吸入：移到新鮮空氣，100% 潮濕氧氣，必要時插管；支氣管痙攣給 β2 促效劑；重度肺毒性入 ICU。</li>
+            <li>打翻的水銀：通風 15 分鐘，用厚紙板或膠帶撿起；若用了吸塵器，集塵袋立即用兩層塑膠袋密封丟棄。一支溫度計約含 500 mg 汞，被吸塵器汽化可造成嚴重傷害。</li>
+            <li>血、尿汞濃度通常需外送，不影響急性處置。</li>
+            <li>不需活性碳；透析與血液灌流沒有角色。</li>
+        </ul>
+
+        <h3>三、無機汞</h3>
+        <ul>
+            <li>大量等張輸液補充腸胃流失並治療低血壓；容積足夠後仍低血壓加升壓劑。輸液不足會進展為多重器官衰竭。</li>
+            <li>少量誤食不需腸胃道除污；早期就診、腸蠕動差的大量誤食可考慮活性碳與洗胃；X 光持續見汞做全腸灌洗。</li>
+            <li>疑腸胃道腐蝕：腸胃科內視鏡。</li>
+            <li>螯合：BAL 5 mg/kg IM，之後 2.5 mg/kg 每日 1–2 次共 10 天（無法口服時）；可口服改 Succimer，不需間隔。治療 14 天或尿中測不到汞。</li>
+            <li>透析不能移除無機汞，但腎衰竭時可能需要。</li>
+        </ul>
+
+        <h3>四、有機汞</h3>
+        <ul>
+            <li>顯著暴露：<b>症狀出現前</b>就應儘早螯合；哺乳立即停止（擠出丟棄）。</li>
+            <li>急性誤食：積極腸胃道除污（洗胃、活性碳、全腸灌洗）。</li>
+            <li>Succimer 10 mg/kg q8h × 5 天，再每日兩次 × 2 週；D-penicillamine 500 mg 每日兩次 × 12 週為二線。</li>
+            <li><b>BAL 禁忌</b>：會增加腦內有機汞。</li>
+            <li>甲基汞主要經膽道排除，<b>尿汞會偏低而誤導</b>；要驗全血汞。</li>
+            <li>二甲基汞皮膚暴露：立即住院並螯合。</li>
+            <li>Unithiol 劑量依當地供應與毒物科指示。</li>
+        </ul>
+
+        <h3>五、處置與動向</h3>
+        <table class="cmp">
+            <tbody>
+                <tr><th style="width:18%">居家</th><td>元素汞：短暫低劑量吸入且無症狀；誤食量少於一支體溫計且無腹痛（可擇期照 X 光）。無機汞：少量非蓄意且無症狀、無嘔吐。有機汞：慢性暴露可轉門診。</td></tr>
+                <tr><th style="width:18%">送醫</th><td>元素汞：自傷、有急慢性症狀、接觸加熱過的汞、空氣濃度高、誤食超過一支體溫計或有腹痛、汞注入軟組織。所有急性有機汞暴露。</td></tr>
+                <tr><th style="width:18%">住院</th><td>元素汞重症（喘、低血氧、嚴重腸胃症狀）入 ICU。無機汞嘔吐、腹瀉、腐蝕、腎功能不全。所有急性有機汞誤食與二甲基汞暴露。</td></tr>
+                <tr><th style="width:18%">會診</th><td>毒物科；有機汞同時會診神經科；職業暴露通報。</td></tr>
+            </tbody>
+        </table>
+
+        <h3>六、臨床陷阱</h3>
+        <div class="pitfall-box">
+            <ul style="margin-bottom:0">
+                <li>搞錯汞的形態。</li>
+                <li>近期吃海鮮會使尿汞升高。</li>
+                <li>有機汞潛伏期低估毒性；用尿汞評估甲基汞會錯誤安心。</li>
+                <li>無機汞未及早螯合，會進展為腎衰竭。</li>
+                <li>用吸塵器清理水銀會使汞汽化。</li>
+            </ul>
+        </div>
+
+        <h3>七、補充</h3>
+        <ul>
+            <li>BAL（Dimercaprol）美國廠商已於 2023 年停產；無法取得時改用其他螯合劑，台灣供應情形請洽毒物諮詢中心。</li>
+        </ul>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>本頁標示「Micromedex」者參考 <b>Micromedex</b>（Merative）Mercury, elemental；Mercury, inorganic；Mercury, organic 毒物處置專論，由作者整理為臨床快速參考，<b>不等同於原始資料庫內容</b>。 <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener">Micromedex</a></li>
+            <li>頁面建立：2026 年 12 月 10 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../lead/" class="hover:underline">鉛中毒</a></li>
+            <li><a href="../arsenic/" class="hover:underline">砷中毒</a></li>
+            <li><a href="../#other-poisonings" class="hover:underline">其他中毒</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Mercury poisoning: elemental, inorganic and organic mercury, chelation with dimercaprol, succimer, unithiol.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 10 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>
