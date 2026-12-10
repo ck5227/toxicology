@@ -137,6 +137,7 @@ TOPICS = [
     ("lead/", "鉛中毒", '(lead[ti]) AND (poisoning[ti] OR chelation[ti] OR encephalopathy[ti])'),
     ("mercury/", "汞中毒", '(mercury[ti] OR methylmercury[ti] OR mercuric[ti]) AND (poisoning[ti] OR toxicity[ti] OR intoxication[ti])'),
     ("arsenic/", "砷中毒", '(arsenic[ti]) AND (poisoning[ti] OR toxicity[ti] OR intoxication[ti])'),
+    ("thallium/", "鉈中毒", 'thallium[ti] AND (poisoning[ti] OR toxicity[ti] OR intoxication[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
