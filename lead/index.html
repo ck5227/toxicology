@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>鉛中毒處置 — 找出來源、血鉛分級螯合、腦病變處理 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="鉛中毒處置：依 Micromedex 整理找出並移除暴露來源、兒童與成人依血鉛濃度的螯合劑量（Succimer、BAL、CaNa2EDTA）、腦病變處理與住院條件。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/lead/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="鉛中毒 (Lead poisoning)">
+<meta property="og:description" content="最重要是找出並移除來源；兒童血鉛 ≥45 μg/dL 螯合，≥70 住院並用針劑螯合；無腦病變且 &lt;70 可口服 Succimer；X 光見腸道鉛異物做全腸灌洗；活性碳不建議。">
+<meta property="og:url" content="https://tox.tw/lead/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "鉛中毒 (Lead poisoning)",
+  "url": "https://tox.tw/lead/",
+  "inLanguage": "zh-Hant",
+  "description": "最重要是找出並移除來源；兒童血鉛 ≥45 μg/dL 螯合，≥70 住院並用針劑螯合；無腦病變且 <70 可口服 Succimer；X 光見腸道鉛異物做全腸灌洗；活性碳不建議。",
+  "disambiguatingDescription": "Lead poisoning: source removal, chelation by blood lead level, succimer, dimercaprol, edetate calcium disodium, encephalopathy.",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">鉛中毒 (Lead poisoning)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">沉默的神經毒：最重要的治療是找出並移除來源</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">來源:</span><b>找出並移除暴露來源</b>（居家環境、職業、嗜好）是最重要的治療。</li>
+            <li><span class="list-item-label">螯合:</span>兒童血鉛 <b>≥45 μg/dL</b> 螯合；無腦病變且 &lt;70 可門診口服 <b>Succimer</b>。</li>
+            <li><span class="list-item-label">住院:</span>兒童 <b>≥70 μg/dL</b> 或有症狀；腦病變入 ICU，先 BAL 再 CaNa₂EDTA。</li>
+            <li><span class="list-item-label">除污:</span>X 光見腸道鉛異物：<b>全腸灌洗</b>；活性碳不建議。</li>
+            <li><span class="list-item-label">來源:</span>本頁除另註明外，皆依 Micromedex 毒物處置專論整理。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、處置</h3>
+        <ul>
+            <li>最重要：找出鉛暴露來源並移除（居家環境評估、病人與家屬職業史、嗜好）。</li>
+            <li>血鉛高時追蹤血鉛、篩檢貧血，並考慮腹部 X 光找腸道內的鉛。</li>
+            <li>X 光見腸道鉛異物：PEG 全腸灌洗。活性碳吸附鉛很少或沒有，不建議；洗胃無證據。</li>
+            <li>腦病變：抽搐用 IV BZD，可能對抗癲癇藥有抗性，需 Barbiturate 昏迷與積極控制顱內壓；腦水腫可用通氣、Mannitol 和／或 Dexamethasone。顱內壓高時<b>腰椎穿刺危險</b>。</li>
+            <li>透析、血液灌流、尿液鹼化、多劑活性碳都沒有證據。</li>
+        </ul>
+
+        <h3>二、依血鉛濃度螯合（Micromedex）</h3>
+        <table class="cmp"><thead><tr><th>對象</th><th>條件（血鉛 μg/dL）</th><th>螯合</th></tr></thead><tbody><tr><td>兒童</td><td>腦病變</td><td>BAL 75 mg/m² IM q4h × 5 天（450 mg/m²/天）；第 2 劑 BAL 後立即開始 CaNa₂EDTA 1500 mg/m²/天，連續輸注或分 2–4 次，5 天</td></tr><tr><td>兒童</td><td>有症狀（無腦病變）或 &gt;69</td><td>BAL 50–75 mg/m² q4h × 3–5 天；第 2 劑後加 CaNa₂EDTA 1000–1500 mg/m²/天 × 5 天</td></tr><tr><td>兒童</td><td>無症狀 45–69</td><td><b>Succimer</b> 350 mg/m²（10 mg/kg）口服 q8h × 5 天，再 q12h × 14 天；或 CaNa₂EDTA 1000 mg/m²/天 × 5 天；或 D-penicillamine 15–30 mg/kg/天分 3–4 次（二線）</td></tr><tr><td>兒童</td><td>無症狀 20–44</td><td>不常規螯合（曾用 Succimer）</td></tr><tr><td>成人</td><td>腦病變</td><td>BAL 75 mg/m² IM q4h × 5 天；第 2 劑後加 CaNa₂EDTA 1000–1500 mg/m²/天 × 5 天</td></tr><tr><td>成人</td><td>疑似腦病變或 &gt;100</td><td>BAL 50–75 mg/m² q4h × 3–5 天；第 2 劑後加 CaNa₂EDTA 1500 mg/m²/天 × 5 天</td></tr><tr><td>成人</td><td>輕微症狀或 70–100</td><td>Succimer 350 mg/m²（10 mg/kg）q8h × 5 天，再 q12h × 14 天</td></tr><tr><td>成人</td><td>無症狀且 &lt;70</td><td>不常規螯合</td></tr></tbody></table><ul><li>CaNa₂EDTA 用於腦病變合併腦水腫時，靜脈輸注可能使顱內壓致命性上升；這類病人偏好肌肉注射，若需靜脈避免快速輸注。</li><li>BAL（Dimercaprol）美國廠商已於 2023 年停產；無法取得時改用其他藥物。台灣供應情形請洽毒物諮詢中心。</li><li>血鉛改善且可口服時，BAL 可直接改為 Succimer。螯合結束時與之後數週到數月追蹤血鉛，偵測反彈（骨骼釋出）或再暴露。</li></ul>
+
+        <h3>三、處置與動向</h3>
+        <table class="cmp">
+            <tbody>
+                <tr><th style="width:18%">門診</th><td>多數無症狀暴露：可門診處理，前提是能阻止再暴露並安排追蹤。</td></tr>
+                <tr><th style="width:18%">急診</th><td>有症狀，或可能大量誤食（例如吞下鉛製小飾品、鑰匙圈）：立即評估；X 光排除大量誤食後無症狀者可回家。</td></tr>
+                <tr><th style="width:18%">住院</th><td>有症狀，或兒童血鉛 ≥70 μg/dL；腦病變入 ICU。出院條件：症狀改善、改口服螯合、確定已移除暴露。</td></tr>
+                <tr><th style="width:18%">通報</th><td>諮詢毒物中心；通知衛生單位做居家環境評估；職業性鉛中毒通知職業安全主管機關（美國為 OSHA）。</td></tr>
+            </tbody>
+        </table>
+
+        <h3>四、臨床陷阱</h3>
+        <div class="pitfall-box">
+            <ul style="margin-bottom:0">
+                <li>嬰幼兒沒有篩檢或病史問不完整而漏診。</li>
+                <li>沒有找出並移除來源，螯合後又再暴露。</li>
+                <li>可表現為全血球減少與骨髓發育不良，被誤以為惡性腫瘤。</li>
+                <li>幼兒、異食癖、缺鐵者對鉛的神經發育影響更敏感。</li>
+                <li>鑑別：其他原因的腹痛、貧血與腦病變（感染、營養）。</li>
+            </ul>
+        </div>
+
+        <h3>爭議（Controversial）</h3>
+        <ul>
+            <li>成人螯合門檻：Micromedex 治療總覽一處寫「有症狀或血鉛 &gt;50 μg/dL 的成人應螯合」，劑量表則寫「無症狀且 &lt;70 μg/dL 不常規螯合」。本頁依劑量表；50–69 之間無症狀者請諮詢毒物科。</li>
+        </ul>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>本頁標示「Micromedex」者參考 <b>Micromedex</b>（Merative）Lead 毒物處置專論，由作者整理為臨床快速參考，<b>不等同於原始資料庫內容</b>。 <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener">Micromedex</a></li>
+            <li>頁面建立：2026 年 12 月 10 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../antidote/" class="hover:underline">解毒劑</a></li>
+            <li><a href="../#pediatric-poisoning" class="hover:underline">兒童中毒</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Lead poisoning: source removal, chelation by blood lead level, succimer, dimercaprol, edetate calcium disodium, encephalopathy.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 10 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>
