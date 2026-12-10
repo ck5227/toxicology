@@ -132,6 +132,8 @@ TOPICS = [
     ("essential-oils/", "精油與樟腦", '("essential oil*"[ti] OR camphor[ti] OR eucalyptus[ti]) AND (poisoning OR ingestion OR toxicity)'),
     ("deet/", "DEET", '(DEET[ti] OR diethyltoluamide[ti]) AND (poisoning OR toxicity OR exposure*)'),
     ("fluoride/", "含氟牙膏", 'fluoride[ti] AND (ingestion OR poisoning OR toxicity) AND child*'),
+    ("desiccants/", "乾燥劑與除濕劑", '(desiccant*[ti] OR "silica gel"[ti] OR "calcium oxide"[ti] OR "calcium chloride"[ti]) AND (ingestion OR poisoning)'),
+    ("oral-contraceptives/", "避孕藥誤食", '(contracepti*[ti]) AND (ingestion*[ti] OR overdose[ti] OR poisoning[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
