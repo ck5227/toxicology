@@ -1,7 +1,7 @@
 /* ToxWeb 離線快取：開過一次後，沒有網路也能查。
    網頁：先抓網路（3 秒內沒回應就用快取）；樣式與圖示：先用快取，背景更新。
    更新內容後不必改這個檔案；只有要強制清掉舊快取時才改 VERSION。 */
-const VERSION = 'toxweb-v30';
+const VERSION = 'toxweb-v31';
 const PRECACHE = [
   '/',
   '/acetaminophen/',
@@ -133,6 +133,7 @@ const PRECACHE = [
   '/mothballs/',
   '/nicotine/',
   '/aristolochic-acid/',
+  '/antipsychotics/',
   '/sop/',
   '/ssri/',
   '/tca/',

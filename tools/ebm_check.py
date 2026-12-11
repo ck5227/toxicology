@@ -141,6 +141,7 @@ TOPICS = [
     ("mothballs/", "樟腦丸", '(naphthalene[ti] OR mothball*[ti] OR paradichlorobenzene[ti]) AND (poisoning OR ingestion OR hemolysis)'),
     ("nicotine/", "尼古丁", '(nicotine[ti] OR e-liquid*[ti] OR "e-cigarette"[ti]) AND (poisoning[ti] OR ingestion*[ti] OR intoxication[ti])'),
     ("aristolochic-acid/", "馬兜鈴酸", 'aristolochic[ti] AND (nephropathy OR carcinoma OR exposure)'),
+    ("antipsychotics/", "抗精神病藥", '(antipsychotic*[ti] OR neuroleptic*[ti] OR olanzapine[ti]) AND (overdose[ti] OR poisoning[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
