@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>解毒劑速查表 — 常見中毒對應的解毒劑與給藥重點 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="急診常用解毒劑一覽：NAC、Naloxone、Atropine、PAM、Fomepizole、Hydroxocobalamin、Methylene blue（G6PD 禁用）、Digoxin Fab、Pyridoxine、普魯士藍、抗蛇毒血清等，附給藥重點與本站詳細頁面連結。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/antidote-table/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="解毒劑速查表 (Antidote Quick Reference)">
+<meta property="og:description" content="一張表查到解毒劑與給藥重點，點藥名看完整處置。罕見解毒劑的調度請查全國解毒劑儲備網或聯絡毒藥物防治諮詢中心 02-2871-7121。">
+<meta property="og:url" content="https://tox.tw/antidote-table/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "解毒劑速查表 (Antidote Quick Reference)",
+  "url": "https://tox.tw/antidote-table/",
+  "inLanguage": "zh-Hant",
+  "description": "一張表查到解毒劑與給藥重點，點藥名看完整處置。罕見解毒劑的調度請查全國解毒劑儲備網或聯絡毒藥物防治諮詢中心 02-2871-7121。",
+  "disambiguatingDescription": "Antidote quick reference: indications and key dosing, linked to each poisoning page.",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">解毒劑速查表 (Antidote Quick Reference)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">解毒劑不能取代支持性治療：呼吸道、呼吸、循環永遠先處理</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">用法:</span>先找中毒 → 看解毒劑與重點 → 點藥名看完整處置與出處。</li>
+            <li><span class="list-item-label">調度:</span>罕見解毒劑：<a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener">全國解毒劑儲備網</a>；毒藥物防治諮詢中心 <b>02-2871-7121</b>。</li>
+            <li><span class="list-item-label">禁忌:</span><b>G6PD 缺乏禁用 Methylene blue</b>；QRS 變寬禁用 Physostigmine。</li>
+            <li><span class="list-item-label">出處:</span>各列內容摘自本站各頁，出處（Micromedex、AHA 2025 等）見該頁。</li>
+            <li><span class="list-item-label">來源:</span>本頁除另註明外，皆依 Micromedex 毒物處置專論整理。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、解毒劑一覽</h3>
+        <div class="overflow-x-auto"><table>
+<thead><tr><th>中毒</th><th>解毒劑</th><th>重點</th></tr></thead><tbody>
+<tr><td><a href="../acetaminophen/">Acetaminophen</a></td><td><b>N-acetylcysteine (NAC)</b></td><td>濃度在治療線或以上；或 ≥10 g／≥200 mg/kg 而 8 小時內拿不到濃度；或已有肝毒性。NAC 優先於活性碳。</td></tr>
+<tr><td><a href="../opioids/">鴉片類</a></td><td><b>Naloxone</b></td><td>0.4–2 mg IV；疑似鴉片依賴者每次 0.2 mg 逐步給。呼吸抑制先通氣。</td></tr>
+<tr><td><a href="../organophosphate/">有機磷／氨基甲酸鹽</a></td><td><b>Atropine；Pralidoxime (PAM)</b></td><td>Atropine 滴定到肺部囉音消失、氣道乾燥。危及生命的有機磷中毒給 PAM（AHA 2025 2a）。</td></tr>
+<tr><td><a href="../methanol/">甲醇</a></td><td><b>Fomepizole（或 Ethanol）＋葉酸／Leucovorin</b></td><td>需 ADH 抑制劑者都加葉酸或 Leucovorin。</td></tr>
+<tr><td><a href="../ethylene-glycol/">乙二醇</a></td><td><b>Fomepizole（或 Ethanol）</b></td><td>加 Thiamine 100 mg IV、Pyridoxine 100 mg IV 每日；血液透析是決定性療法。</td></tr>
+<tr><td><a href="../cyanide/">氰化物</a></td><td><b>Hydroxocobalamin</b></td><td>火場與非火場皆首選；無法取得才用亞硝酸鹽＋硫代硫酸鈉（火場避免亞硝酸鹽）。</td></tr>
+<tr><td><a href="../methemoglobinemia/">變性血紅素血症</a></td><td><b>Methylene blue</b></td><td>有症狀時 1 mg/kg IV。<b>G6PD 缺乏者禁用</b>：考慮維生素 C、輸血、高壓氧。</td></tr>
+<tr><td><a href="../digoxin/">毛地黃、蟾蜍毒</a></td><td><b>Digoxin immune Fab</b></td><td>危及生命即給（AHA 2025 Class 1，不以血鉀為前提）；急性量不明 10–20 vial。國內限量，聯絡毒藥物防治諮詢中心。</td></tr>
+<tr><td><a href="../ccb-betablocker/">鈣離子阻斷劑、β 阻斷劑</a></td><td><b>高劑量胰島素、升壓劑；鈣劑、升糖素</b></td><td>升壓劑與高劑量胰島素為 Class 1；鈣劑、升糖素 2a。Atropine 常無效。</td></tr>
+<tr><td><a href="../tca/">三環抗憂鬱劑等鈉通道阻斷</a></td><td><b>Sodium bicarbonate</b></td><td>1–2 mEq/kg 推注，視需要重複，目標 pH 7.45–7.55（見<a href="../ecg-overdose/">中毒心電圖</a>）。</td></tr>
+<tr><td><a href="../local-anesthetics/">局部麻醉劑</a></td><td><b>脂肪乳劑 (ILE)</b></td><td>心搏停止或致命毒性時及早使用。</td></tr>
+<tr><td><a href="../sulfonylureas/">Sulfonylurea</a></td><td><b>葡萄糖；Octreotide</b></td><td>有症狀低血糖：葡萄糖 0.5–1 g/kg IV，矯正後給 Octreotide。</td></tr>
+<tr><td><a href="../iron/">鐵劑</a></td><td><b>Deferoxamine</b></td><td>休克、酸中毒、腸胃出血、嗜睡或昏迷時給；血清鐵 &gt;500 µg/dL 考慮。</td></tr>
+<tr><td><a href="../anticoagulants/">Warfarin、抗凝血殺鼠劑、Dabigatran</a></td><td><b>維他命 K1、4F-PCC；Idarucizumab</b></td><td>Warfarin 嚴重出血：4F-PCC＋維他命 K 5–10 mg 緩慢 IV。Dabigatran：Idarucizumab 5 g IV。</td></tr>
+<tr><td><a href="../isoniazid/">Isoniazid</a></td><td><b>Pyridoxine（B6）</b></td><td>與服用 INH 等克數；量不明成人先給 5 g、兒童 70 mg/kg（最多 5 g）。</td></tr>
+<tr><td><a href="../valproic-acid/">Valproic acid</a></td><td><b>L-Carnitine</b></td><td>高血氨症時考慮使用。</td></tr>
+<tr><td><a href="../sedative-hypnotics/">Benzodiazepine</a></td><td><b>Flumazenil</b></td><td>很少需要；AHA 2025 僅用於單純 BZD 中毒且無禁忌者的呼吸抑制（2a）。</td></tr>
+<tr><td><a href="../antipsychotics/">抗膽鹼譫妄（如 Olanzapine、抗組織胺）</a></td><td><b>Physostigmine</b></td><td>成人 1–2 mg IV 至少 5 分鐘；兒童 0.02 mg/kg（最多 0.5 mg）；作用僅 45–60 分鐘。<b>QRS 變寬或疑似 TCA 時禁用</b>。</td></tr>
+<tr><td><a href="../thallium/">鉈</a></td><td><b>普魯士藍</b></td><td>成人 3 g、兒童 1 g 口服每日三次；成人至少 30 天。</td></tr>
+<tr><td><a href="../lead/">鉛</a></td><td><b>Succimer；BAL＋CaNa₂EDTA</b></td><td>兒童血鉛 ≥45 μg/dL 螯合；腦病變先 BAL 再 CaNa₂EDTA。</td></tr>
+<tr><td><a href="../arsenic/">砷</a></td><td><b>BAL；Succimer</b></td><td>確認大量誤食即螯合，不等檢驗。</td></tr>
+<tr><td><a href="../snakebite/">毒蛇咬傷</a></td><td><b>抗蛇毒血清</b></td><td>赤尾鮐 1–2 瓶；龜殼花、百步蛇、鎖鏈蛇、雨傘節 2–4 瓶；眼鏡蛇 6–10 瓶。</td></tr>
+<tr><td><a href="../botulism/">肉毒桿菌</a></td><td><b>七價抗毒素</b></td><td>儘早給，不等檢驗；向疾管署區管中心或 1922 申請。</td></tr>
+</tbody></table></div>
+
+        <h3>二、臨床陷阱</h3>
+        <div class="pitfall-box">
+            <ul style="margin-bottom:0">
+                <li>等解毒劑而延誤呼吸道與循環支持。</li>
+                <li>NAC 因活性碳而延誤。</li>
+                <li>Flumazenil 用在混合藥物或長期 BZD 使用者，可能誘發癲癇或戒斷。</li>
+                <li>Methylene blue 用在 G6PD 缺乏者，會加重溶血。</li>
+                <li>Digoxin Fab 因血鉀未達 5.5 而不給：那是限量儲備下的調度條件，不是臨床禁忌。</li>
+            </ul>
+        </div>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>本表各列摘自本站對應頁面；各頁所列出處包括 Micromedex（Merative）毒物處置專論、2025 American Heart Association Guidelines（Part 10 Special Circumstances）、臺北榮總毒藥物防治諮詢中心資料。</li><li><a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener">全國解毒劑儲備網</a></li>
+            <li>頁面建立：2026 年 12 月 10 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../antidote/" class="hover:underline">解毒劑 CDSS 決策副駕</a></li>
+            <li><a href="../ecg-overdose/" class="hover:underline">中毒心電圖速查</a></li>
+            <li><a href="../toxidrome/" class="hover:underline">Toxidrome 鑑別</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Antidote quick reference: indications and key dosing, linked to each poisoning page.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 10 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>

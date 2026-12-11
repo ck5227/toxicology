@@ -143,6 +143,8 @@ TOPICS = [
     ("aristolochic-acid/", "馬兜鈴酸", 'aristolochic[ti] AND (nephropathy OR carcinoma OR exposure)'),
     ("antipsychotics/", "抗精神病藥", '(antipsychotic*[ti] OR neuroleptic*[ti] OR olanzapine[ti]) AND (overdose[ti] OR poisoning[ti])'),
     ("snakebite/", "毒蛇咬傷", '(snakebite*[ti] OR envenom*[ti] OR antivenom*[ti]) AND Taiwan'),
+    ("ecg-overdose/", "中毒心電圖", '(electrocardiogra*[ti] OR QRS[ti] OR QT[ti]) AND (poisoning[ti] OR overdose[ti])'),
+    ("antidote-table/", "解毒劑速查表", 'antidote*[ti] AND (poisoning OR overdose) AND (review[pt] OR guideline[pt])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),
