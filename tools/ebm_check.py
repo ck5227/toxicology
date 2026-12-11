@@ -145,6 +145,7 @@ TOPICS = [
     ("snakebite/", "毒蛇咬傷", '(snakebite*[ti] OR envenom*[ti] OR antivenom*[ti]) AND Taiwan'),
     ("ecg-overdose/", "中毒心電圖", '(electrocardiogra*[ti] OR QRS[ti] OR QT[ti]) AND (poisoning[ti] OR overdose[ti])'),
     ("antidote-table/", "解毒劑速查表", 'antidote*[ti] AND (poisoning OR overdose) AND (review[pt] OR guideline[pt])'),
+    ("insulin/", "胰島素過量", 'insulin[ti] AND (overdose[ti] OR poisoning[ti] OR self-poisoning[ti])'),
     ("（首頁）秋水仙鹼", "秋水仙鹼", '(colchicine[ti])'),
     ("metformin/", "Metformin", '(metformin[ti] AND ("lactic acidosis"[ti] OR overdose[ti] OR poisoning[ti]))'),
     ("（首頁）Carbamazepine", "Carbamazepine", '(carbamazepine[ti])'),

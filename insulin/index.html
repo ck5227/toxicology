@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>胰島素過量處置 — 葡萄糖劑量、目標血糖、蓄意過量入加護病房 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="胰島素過量（蓄意或誤打）處置：依 Micromedex 整理葡萄糖推注與輸注、目標血糖 120–200 mg/dL、升糖素與 Octreotide 的角色、居家與住院條件；大量皮下注射即使短效也可能低血糖數天。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/insulin/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="胰島素過量 (Insulin Overdose)">
+<meta property="og:description" content="有症狀給 50% 葡萄糖 50 mL（25 g）IV，清醒就進食；反覆低血糖用 10% 葡萄糖輸注，每小時驗血糖。蓄意過量或反覆低血糖入加護病房；長效胰島素至少住院 24 小時。">
+<meta property="og:url" content="https://tox.tw/insulin/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "胰島素過量 (Insulin Overdose)",
+  "url": "https://tox.tw/insulin/",
+  "inLanguage": "zh-Hant",
+  "description": "有症狀給 50% 葡萄糖 50 mL（25 g）IV，清醒就進食；反覆低血糖用 10% 葡萄糖輸注，每小時驗血糖。蓄意過量或反覆低血糖入加護病房；長效胰島素至少住院 24 小時。",
+  "disambiguatingDescription": "Insulin overdose: dextrose dosing, glucose targets, glucagon and octreotide, disposition.",
+  "dateModified": "2026-12-11",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">胰島素過量 (Insulin Overdose)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">葡萄糖給足、每小時驗血糖；大量皮下注射可低血糖好幾天</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">先做:</span>有症狀：<b>50% 葡萄糖 50 mL（25 g）IV</b>；兒童 0.5–1 g/kg（25% 葡萄糖）。清醒就進食。</li>
+            <li><span class="list-item-label">維持:</span>反覆低血糖：<b>10% 葡萄糖</b>輸注，目標血糖 <b>100–200 mg/dL</b>，每小時驗血糖。</li>
+            <li><span class="list-item-label">動向:</span><b>蓄意過量或反覆低血糖入加護病房</b>；長效胰島素至少住院 24 小時。</li>
+            <li><span class="list-item-label">陷阱:</span>大量皮下注射，<b>短效胰島素也可能低血糖數天</b>。</li>
+            <li><span class="list-item-label">來源:</span>本頁除另註明外，皆依 Micromedex 毒物處置專論整理。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、葡萄糖</h3>
+        <ul>
+            <li>成人：<b>50% 葡萄糖 50 mL（25 g）IV</b>；嚴重低血糖可能需要再給。</li>
+            <li>兒童：<b>0.5–1 g/kg</b>，用 25% 葡萄糖（50% 加等量注射用水）；新生兒 0.5–1 g/kg，用 10% 葡萄糖。</li>
+            <li>清醒後馬上進食。</li>
+            <li>反覆低血糖：<b>10% 葡萄糖</b>靜脈輸注，調整到血糖 <b>100–200 mg/dL</b>；嚴重者目標 120–200 mg/dL，低血糖時再推注。</li>
+            <li>10% 仍反覆低血糖或需限水：改 20% 葡萄糖，須走<b>中心靜脈導管</b>。</li>
+            <li>能正常進食、不再低血糖後，慢慢減量停止。</li>
+            <li>每小時、以及出現症狀時驗血糖。</li>
+        </ul>
+
+        <h3>二、其他藥物</h3>
+        <ul>
+            <li><b>升糖素</b>：打不上靜脈時暫時使用；成人 1 mg 皮下或肌肉注射，兒童（&lt; 20 kg）0.5 mg。肝醣存量不足（兒童、酗酒者）效果差。</li>
+            <li><b>Octreotide</b>：曾用於 glargine、aspart 過量後的持續或反覆低血糖；無法耐受大量葡萄糖時可能有幫助。</li>
+            <li>抽搐：先矯正低血糖，再給 BZD，仍持續加 Barbiturate。</li>
+            <li>給葡萄糖後意識仍未改善：保護呼吸道。</li>
+        </ul>
+
+        <h3>三、除污與清除</h3>
+        <ul>
+            <li>吃下去不需處理：胰島素在胃中被分解。</li>
+            <li>切除皮下注射部位：曾有報告，但沒有證據改善預後，<b>不建議</b>。</li>
+            <li>血液透析等清除方法：無益。</li>
+        </ul>
+
+        <h3>四、處置與動向</h3>
+        <table class="cmp">
+            <tbody>
+                <tr><th style="width:18%">居家</th><td>只限成人<b>誤打短效胰島素</b>、無症狀、能在家驗血糖、可進食，且有其他成人陪同；電話追蹤。</td></tr>
+                <tr><th style="width:18%">急診觀察</th><td>誤打短效胰島素出現低血糖：進食後低血糖緩解，觀察數小時可出院。</td></tr>
+                <tr><th style="width:18%">住院</th><td>反覆低血糖或長效胰島素：至少住院 <b>24 小時</b>。</td></tr>
+                <tr><th style="width:18%">加護病房</th><td><b>蓄意過量</b>或反覆低血糖：密切監測血糖、持續給葡萄糖。蓄意者出院前精神科評估。</td></tr>
+                <tr><th style="width:18%">會診</th><td>嚴重中毒或診斷不明時，諮詢毒物科或毒藥物諮詢中心 02-2871-7121。</td></tr>
+            </tbody>
+        </table>
+
+        <h3>五、臨床陷阱</h3>
+        <div class="pitfall-box">
+            <ul style="margin-bottom:0">
+                <li>大量皮下注射時，劑型無法預測作用時間：短效胰島素也可能因吸收延長而低血糖好幾天。</li>
+                <li>兒童、酗酒者肝醣少，較易低血糖、升糖素也較無效。</li>
+                <li>服用 β 阻斷劑者低血糖症狀不明顯。</li>
+                <li>低血糖容易被誤認為酒醉或藥物濫用：意識改變都要先驗血糖。</li>
+                <li>鑑別：Sulfonylurea 過量、飢餓、酗酒、胰島素瘤、敗血症。</li>
+            </ul>
+        </div>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>本頁標示「Micromedex」者參考 <b>Micromedex</b>（Merative）Insulin and Related Agents 毒物處置專論，由作者整理為臨床快速參考，<b>不等同於原始資料庫內容</b>。 <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener">Micromedex</a></li>
+            <li>頁面建立：2026 年 12 月 11 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../sulfonylureas/" class="hover:underline">磺醯脲類 (Sulfonylureas)</a></li>
+            <li><a href="../metformin/" class="hover:underline">Metformin</a></li>
+            <li><a href="../#pharmaceutical-poisoning" class="hover:underline">其他藥物中毒</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Insulin overdose: dextrose dosing, glucose targets, glucagon and octreotide, disposition.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 11 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>
