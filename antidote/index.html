@@ -26,7 +26,7 @@
   "inLanguage": "zh-Hant",
   "description": "急診罕見中毒臨床決策支援系統，整合全國解毒劑儲備網與國際指引。",
   "disambiguatingDescription": "Decision-support tool for rare poisonings in the emergency department, aligned with Taiwan's national antidote stockpile network.",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-11",
   "isPartOf": {
     "@type": "WebSite",
     "name": "臨床毒物學精要",
@@ -962,7 +962,7 @@
 
           <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
             <span class="font-bold text-slate-800">備用方案（若暫無法取得 Fomepizole 時）：乙醇靜脈/口服治療 (Ethanol protocol)</span>
-            <p class="text-slate-600">• 10% 乙醇靜注：負荷劑量 8 mL/kg（約 ${(wt * 8).toFixed(0)} mL）於 30–60 分鐘輸注，維持速率 1–2 mL/kg/h，維持血中乙醇濃度 100–150 mg/dL。</p>
+            <p class="text-slate-600">• 10% 乙醇靜注：負荷劑量 8 mL/kg（約 ${(wt * 8).toFixed(0)} mL）於 20–60 分鐘輸注，維持 80–150 mg/kg/hr（10% 乙醇：不喝酒者 0.8–1.3 mL/kg/h，慢性飲酒者 1.5 mL/kg/h），維持血中乙醇濃度 100–150 mg/dL，每小時測濃度（Micromedex）。</p>
           </div>
 
           <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-xl text-xs space-y-1">
@@ -1034,6 +1034,11 @@
             <p class="text-xs text-red-900">
               火場濃煙常伴隨嚴重的<strong>一氧化碳中毒 (CO)</strong>。亞硝酸鈉機轉是誘導產生變性血紅素 (Met-Hb) 來結合氰離子，若與 CO-Hb 同時存在，將使體內可用正常血紅素大幅歸零，<strong>誘發極度全身組織缺氧致死！</strong>火場濃煙唯一首選 Hydroxocobalamin。
             </p>
+          </div>
+
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
+            <span class="font-bold text-slate-800">沒有 Hydroxocobalamin（非火場）：Nithiodote（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-757.htm" target="_blank" rel="noopener" class="underline">儲備網</a>）</span>
+            <p class="text-slate-600">• 先 3% 亞硝酸鈉：成人 10 mL（300 mg）IV 5 分鐘；兒童 0.2 mL/kg（本例 ${Math.min(wt*0.2,10).toFixed(1)} mL，最多 10 mL）。再 25% 硫代硫酸鈉：成人 50 mL（12.5 g）IV 10 分鐘；兒童 1 mL/kg（本例 ${Math.min(wt*1,50).toFixed(0)} mL，最多 50 mL）。未改善可各重複一半；會低血壓，30 分鐘後測變性血紅素。</p>
           </div>
         `;
 
@@ -1162,16 +1167,16 @@
               <h4 class="font-extrabold text-amber-950 text-sm">🚨 首選解毒劑：Digoxin-specific Fab（DigiFab 40mg/支）</h4>
             </div>
             <div class="text-xs text-amber-900 space-y-1">
-              <p>• <strong>精算瓶數：</strong> 根據血清濃度 (${digLevel} ng/mL) 精算需 <span class="text-base font-black font-mono text-amber-950">${calcVials} 支 (vials)</span> [公式: (Digoxin × Wt) / 100]。</p>
-              <p>• <strong>急救經驗劑量 (心搏停止/未知劑量休克)：</strong> 成人直接給予 <strong>10–20 支 (vials)</strong> 靜脈推注。</p>
-              <p>• <strong>儲備網中心建議量：</strong> 第一次先給 <strong>1–2 支</strong>，1 小時無反應（依心電圖、血液動力學、鉀離子）可重複給予，再依臨床症狀評估是否繼續（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-758.htm" target="_blank" rel="noopener" class="underline">儲備網 Digoxin immune Fab</a>）。上面的公式與 10–20 支為仿單建議劑量。</p>
+              <p>• <strong>儲備網建議量：</strong> 第一次先給 <span class="text-base font-black font-mono text-amber-950">1–2 支</span>；1 小時無反應（看心電圖、血行動力學、血鉀）可再給，依臨床決定是否繼續（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-758.htm" target="_blank" rel="noopener" class="underline">儲備網 Digoxin immune Fab</a>）。</p>
+              <p>• <strong>仿單公式：</strong> 依濃度 (${digLevel} ng/mL) 試算 <span class="font-bold font-mono">${calcVials} 支</span>〔濃度 × 體重 ÷ 100〕；量不明或心跳停止 10–20 支。</p>
               <p>• <strong>注意：</strong> 給藥後血中 Digoxin 濃度會假性升高；可能出現過敏反應與低血鉀。儲備網：對 Digitoxin 或動植物強心配醣體（夾竹桃、海檬果、蟾酥等）效果存疑。</p>
             </div>
           </div>
 
           <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-xl text-xs space-y-1">
-            <span class="font-bold text-red-900">DigiFab 適應症</span>
-            <p class="text-red-800">急性大量中毒合併血鉀 &gt; 5.5 mmol/L 並出現致命型心律不整，即為 DigiFab 的適應症（臺北榮總職業醫學及臨床毒物部 2023）。AHA 2025：危及生命的 Digoxin／Digitoxin 中毒即應給 Fab（Class 1），不以血鉀數值為前提；未符合調度條件時及早聯絡毒物諮詢。</p>
+            <span class="font-bold text-red-900">DigiFab 使用條件（儲備網）</span>
+            <p class="text-red-800">急性大量中毒，合併以下任一：①危及生命且傳統治療反應不佳（心跳停止、心室性心律不整、惡化的心搏過緩或二至三度房室傳導阻斷合併生命徵象不穩）；②心跳停止高風險（成人吞 &gt; 10 mg、兒童 &gt; 4 mg；6–8 小時濃度 &gt; 10 ng/mL；血鉀 &gt; 5.5 mmol/L 合併心電圖變化；或治療無效的進行性高血鉀）。</p>
+            <p class="text-[11px] text-red-700">附註：AHA 2025 為危及生命即給（Class 1），未設血鉀門檻。</p>
           </div>
         `;
 
@@ -1199,9 +1204,10 @@
               <h4 class="font-extrabold text-teal-950 text-sm">🚨 解毒雙雄：Atropine（阿托品）＋ Pralidoxime（PAM）</h4>
             </div>
             <div class="text-xs text-teal-900 space-y-1.5">
-              <p>• <strong>1. Atropine (對抗毒蕈鹼症狀)：</strong> 依 AHA 2025：成人首劑 <strong>1–2 mg IV</strong>（兒童 0.02 mg/kg），每 5 分鐘劑量加倍，直到<strong>支氣管分泌物、支氣管痙攣與心搏過緩</strong>獲得改善；穩定後持續輸注，每小時給予總負荷劑量的 10–20%（成人上限 2 mg/h）。臨床上常以<strong>「阿托品化 (Atropinization)」</strong>判斷（氣管分泌物乾燥、收縮壓 &gt; 80 mmHg）。</p>
-              <p>• <strong>2. Pralidoxime (PAM / 重活化膽鹼酯酶)：</strong> 依 AHA 2025：成人首劑 <strong>2 g</strong> 溶於 100 mL 0.9% NS 靜脈輸注 15–30 分鐘（<strong>不可推注</strong>），或 0.6 g IM（最多 3 劑）；維持以 <strong>1 g/h</strong> 持續靜脈滴注，直到臨床症狀改善穩定 24 小時以上。兒童 20–50 mg/kg，維持 10–20 mg/kg/h。</p>
-              <p>• <strong>儲備網劑量對照：</strong> <strong>Atropine</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-799.htm" target="_blank" rel="noopener" class="underline">儲備網 Atropine，2023/02/06</a>）：成人初始 1–2 mg，每 10–15 分鐘給予；兒童 0.05 mg/kg IV；維持每 10–30 分鐘依氣管分泌物密切觀察給藥，停藥時漸漸減量；亦可持續靜脈注射，成人每小時 0.004–0.016 mg/kg。監測呼吸狀況與囉音，瞳孔大小及心跳快慢不能作為監測。<strong>Pralidoxime</strong>（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-805.htm" target="_blank" rel="noopener" class="underline">儲備網 Pralidoxime，2023/2/6</a>）：成人 2 g IVD 30 分鐘，維持 10 mg/kg/hr（每小時上限 500 mg；本例 ${Math.min(wt*10,500).toFixed(0)} mg/hr）；兒童 30 mg/kg（上限 2 g），維持 10 mg/kg/hr；無症狀滿 24 小時可考慮停用；APACHE II ≧ 26 或用藥超過 72 小時仍有症狀，建議聯繫毒藥物諮詢中心。兩份來源的 Atropine 給藥間隔與 PAM 維持劑量不同，請依臨床與院內慣例選用。</p>
+              <p>• <strong>1. Atropine（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-799.htm" target="_blank" rel="noopener" class="underline">儲備網 Atropine</a>）：</strong> 成人 <strong>1–2 mg IV</strong>，每 10–15 分鐘；兒童 <strong>0.05 mg/kg</strong>（本例 ${(wt*0.05).toFixed(2)} mg）。維持：每 10–30 分鐘依氣管分泌物、心跳給藥，或持續輸注成人每小時 0.004–0.016 mg/kg（本例 ${(wt*0.004).toFixed(2)}–${(wt*0.016).toFixed(2)} mg/hr）；停藥時逐漸減量。監測呼吸與囉音，瞳孔與心跳不能當監測指標。</p>
+              <p>• <strong>2. Pralidoxime（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-805.htm" target="_blank" rel="noopener" class="underline">儲備網 Pralidoxime</a>）：</strong> 成人 <strong>2 g</strong> IV 輸注 30 分鐘；維持 <strong>10 mg/kg/hr</strong>（每小時上限 500 mg；本例 ${Math.min(wt*10,500).toFixed(0)} mg/hr）。兒童 30 mg/kg（上限 2 g；本例 ${Math.min(wt*30,2000).toFixed(0)} mg），維持 10 mg/kg/hr。無症狀滿 24 小時可考慮停用；APACHE II ≧ 26 或用超過 72 小時仍有症狀，聯絡毒藥物諮詢中心。</p>
+              <p>• <strong>另一選擇 Obidoxime（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-842.htm" target="_blank" rel="noopener" class="underline">儲備網</a>）：</strong> 成人 250 mg 緩慢 IV，再 750 mg/24 小時持續輸注；兒童 4–8 mg/kg，再 10 mg/kg/24 小時。不用於氨基甲酸鹽中毒。</p>
+              <p class="text-[11px] text-teal-700">附註：AHA 2025 為 Atropine 每 5 分鐘劑量加倍（兒童 0.02 mg/kg）；PAM 2 g 輸注 15–30 分鐘後 1 g/h，兒童 20–50 mg/kg。</p>
             </div>
           </div>
 
@@ -1272,7 +1278,7 @@
       } else if (toxin === 'digoxin') {
         planToxin = `評估給予 DigiFab：儲備網中心建議先給 1-2 支，1 小時無反應（心電圖、血液動力學、鉀離子）可重複；仿單公式（濃度×體重÷100）試算 ${Math.ceil((txNum('digoxinLevel') * wt) / 100)} 支。`;
       } else if (toxin === 'organophosphate') {
-        planToxin = `立即給予 Atropine 1-2 mg IV，每 5 分鐘倍增，直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025)，併投予 PAM 2 g IV 輸注 15-30 分鐘、續以 1 g/h (AHA 2025)。儲備網劑量：Atropine 1-2 mg 每 10-15 分鐘；PAM 維持 10 mg/kg/hr（每小時上限 500 mg）。`;
+        planToxin = `立即給予 Atropine 1-2 mg IV，每 10-15 分鐘，滴定到氣管分泌物乾燥、肺部囉音消失；併投予 PAM 2 g IV 輸注 30 分鐘，續以 10 mg/kg/hr（每小時上限 500 mg＝${Math.min(wt*10,500).toFixed(0)} mg/hr）（全國解毒劑儲備網）。`;
       }
 
       if (toxin === 'methanol') {
@@ -1444,9 +1450,10 @@ ${planToxin}
 3. [儲備調度] 撥打北榮毒藥物中心 (02-2871-7121) 緊急調度 DigiFab`;
 
       } else if (toxin === 'organophosphate') {
-        meds = `1. [處方藥囑 - 阿托品化首劑] Atropine 1 mg to 2 mg IV push STAT; 每 5 分鐘劑量加倍 (例 2mg->4mg->8mg) 直至支氣管分泌物、支氣管痙攣與心搏過緩改善 (AHA 2025); 穩定後持續輸注 10-20% 負荷總量/hr (成人上限 2 mg/hr)
-2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g in 100 mL 0.9% NS IV drip run 15-30 min STAT (勿推注); 續以 1 g/hr 連續靜脈滴注維持 (AHA 2025)
-3. [劑量對照 - 儲備網] Atropine 1-2 mg 每 10-15 分鐘；PAM 2 g IVD 30 min，維持 10 mg/kg/hr（每小時上限 500 mg）= ${Math.min(wt*10,500).toFixed(0)} mg/hr`;
+        meds = `1. [處方藥囑 - 阿托品化] Atropine 1-2 mg IV push STAT; 每 10-15 分鐘重複，滴定到氣管分泌物乾燥、肺部囉音消失；維持每 10-30 分鐘依分泌物給藥，或持續輸注 0.004-0.016 mg/kg/hr (${(wt*0.004).toFixed(2)}-${(wt*0.016).toFixed(2)} mg/hr) (儲備網)
+2. [處方藥囑 - 乙醯膽鹼酯酶重活化] Pralidoxime (PAM) 2 g IV drip run 30 min STAT; 續以 10 mg/kg/hr = ${Math.min(wt*10,500).toFixed(0)} mg/hr (每小時上限 500 mg) (儲備網)
+3. [停藥評估] 無症狀滿 24 小時可考慮停用 PAM；APACHE II ≧ 26 或用超過 72 小時仍有症狀，聯絡毒藥物諮詢中心 02-2871-7121
+4. [檢體] 給藥前抽全血 2 mL 驗 RBC 與血漿膽鹼酯酶`;
 
         labs = `1. [急件檢驗 STAT] Stat RBC-AChE, 血清假性膽鹼酯酶 (PChE), ABG, Lactate, 胸部 X 光 (評估吸入性肺炎與肺水腫)
 2. [追蹤檢驗] 每 2-4 小時追蹤動脈血氧與酸鹼平衡`;
