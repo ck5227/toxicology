@@ -116,7 +116,7 @@ PAGE = '''<!DOCTYPE html>
   "inLanguage": "zh-Hant",
   "description": "急性中毒床邊翻轉教學檢核卡 12 套：學員 SBAR 提案四要素檢核、主治醫師提問、重點核對。",
   "disambiguatingDescription": "One-minute flipped-teaching checklist cards for common acute poisonings (12 sets).",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-12",
   "isPartOf": { "@type": "WebSite", "name": "臨床毒物學精要", "alternateName": "ToxWeb", "url": "https://tox.tw/" },
   "author": {
     "@type": "Person", "name": "潘麒亘", "jobTitle": "毒物及急診專科醫師",
@@ -283,7 +283,7 @@ __CARDS__
             <p class="text-lg">潘麒亘 醫師</p>
             <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
             <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
-            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 11 月 24 日</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 12 日</p>
         </div>
         <div class="text-center text-sm">
             <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
