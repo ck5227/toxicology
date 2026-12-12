@@ -27,7 +27,7 @@
   "inLanguage": "zh-Hant",
   "description": "臨床毒物學快速參考：中毒症候群辨識、各類中毒之機轉、臨床表現、解毒劑、處置動向與臨床陷阱。",
   "disambiguatingDescription": "ToxWeb is a free, open-source quick reference for clinical toxicology, written in Traditional Chinese for emergency clinicians: toxidrome recognition, mechanisms, clinical presentation, antidotes, disposition, and clinical pitfalls for pesticide, drug, illicit-substance, industrial-gas, and caustic poisonings.",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-12",
   "author": {
     "@type": "Person",
     "name": "潘麒亘",
@@ -484,7 +484,7 @@
     <div class="tx-viewmode" role="group" aria-label="卡片顯示方式"><span>卡片</span><button type="button" id="txViewCompact" aria-pressed="true">精簡</button><span aria-hidden="true">／</span><button type="button" id="txViewFull" aria-pressed="false">完整</button><span>外觀</span><button type="button" data-theme="light" aria-pressed="true">淺色</button><span aria-hidden="true">／</span><button type="button" data-theme="dark" aria-pressed="false">深色</button></div>
 
     <div id="noResults" class="hidden text-center py-16 text-gray-500">
-        <p class="text-lg">找不到符合「」的資料</p>
+        <p class="text-lg">找不到符合「<span id="noResultsQuery"></span>」的資料</p>
         <p class="text-sm mt-2">試試其他關鍵字，例如：有機磷、乙醯胺酚、QRS、心搏過緩、解毒劑、血液透析</p>
     </div>
 
@@ -512,7 +512,7 @@
                     <li>躁動、精神病、癲癇</li>
                 </ul>
             </div>
-            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#2a9d8f] content-card" data-keywords="膽鹼 cholinergic DUMBBELS SLUDGE 有機磷 心搏過緩 瞳孔縮小 流涎">
+            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#2a9d8f] content-card" data-keywords="膽鹼 cholinergic DUMBBELS SLUDGE 有機磷 心搏過緩 瞳孔縮小 縮瞳 流涎">
                 <h3 class="font-bold text-xl text-[#2a9d8f] mb-2">膽鹼症候群</h3>
                 <p class="font-mono text-sm">DUMBBELS / SLUDGE</p>
                 <ul class="list-disc list-inside mt-2 text-gray-700">
@@ -522,7 +522,7 @@
                     <li>肌肉無力、抽搐</li>
                 </ul>
             </div>
-            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#f4a261] content-card" data-keywords="鴉片 opioid 海洛因 針尖樣瞳孔 呼吸抑制 naloxone">
+            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#f4a261] content-card" data-keywords="鴉片 opioid 海洛因 針尖樣瞳孔 縮瞳 瞳孔縮小 呼吸抑制 naloxone">
                 <h3 class="font-bold text-xl text-[#f4a261] mb-2">鴉片類症候群</h3>
                 <p class="font-mono text-sm">經典三聯徵</p>
                 <ul class="list-disc list-inside mt-2 text-gray-700">
@@ -599,7 +599,7 @@
         <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">農藥中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="有機磷 OP organophosphate 陶斯松 Chlorpyrifos 大滅松 Dimethoate 達馬松 Methamidophos 托福松 Terbufos 膽鹼 acetylcholinesterase Atropine PAM Pralidoxime 間期症候群 IMS 巴拉松 芬殺松">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="有機磷 OP organophosphate 陶斯松 Chlorpyrifos 大滅松 Dimethoate 達馬松 Methamidophos 托福松 Terbufos 膽鹼 acetylcholinesterase Atropine PAM Pralidoxime Obidoxime 縮瞳 瞳孔縮小 流口水 間期症候群 IMS 巴拉松 芬殺松">
                 <div>
                     <h3 class="text-xl font-bold text-[#264653] mb-4"><a href="organophosphate/" class="hover:underline">有機磷 (Organophosphate)</a></h3>
                     <p class="text-gray-600 mb-4">不可逆地抑制乙醯膽鹼酯酶，導致致命的膽鹼性危象。治療需雙管齊下。</p>
@@ -647,7 +647,7 @@
                 </div>
             </div>
 
-            <div id="card-paraquat" style="scroll-margin-top:7rem" class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="除草劑 巴拉刈 殺草劑 Paraquat 肺纖維化 脈衝療法 血液灌流 自由基">
+            <div id="card-paraquat" style="scroll-margin-top:7rem" class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="除草劑 巴拉刈 殺草劑 Paraquat PQ 肺纖維化 脈衝療法 血液灌流 自由基">
                 <div>
                     <h3 class="text-xl font-bold text-[#003049] mb-4"><a href="paraquat/" target="_blank" rel="noopener" class="hover:underline">巴拉刈 (Paraquat)</a></h3>
                     <p class="text-gray-600 mb-4">產生大量自由基，導致多重器官衰竭，特別是對肺部造成不可逆的纖維化。</p>
@@ -964,7 +964,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="水楊酸 Salicylates Aspirin 阿斯匹靈 耳鳴 碳酸氫鈉 血液透析 混合性酸鹼失衡">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="水楊酸 Salicylates Aspirin ASA 阿斯匹靈 冬青油 耳鳴 碳酸氫鈉 血液透析 混合性酸鹼失衡">
                 <div>
                     <h3 class="text-xl font-bold text-[#e76f51] mb-4"><a href="salicylates/" class="hover:underline">水楊酸 (Salicylates)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1203,7 +1203,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鋰鹽 Lithium 腎臟 神經 顫抖 共濟失調 血液透析 Propofol Norepinephrine ECTR">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鋰鹽 Lithium Li 鋰 躁鬱症 腎臟 神經 顫抖 共濟失調 血液透析 Propofol Norepinephrine ECTR">
                 <div>
                     <h3 class="text-xl font-bold text-[#2a9d8f] mb-4"><a href="lithium/" class="hover:underline">鋰鹽 (Lithium)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1257,7 +1257,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="乙型阻斷劑 Beta-blocker B-Blocker 低血壓 心搏過緩 低血糖 Glucagon 升糖素 Propranolol HIDT 升壓劑 Norepinephrine vasopressor HIE">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="乙型阻斷劑 Beta-blocker B-Blocker BB β阻斷劑 降血壓藥 低血壓 心搏過緩 低血糖 Glucagon 升糖素 Propranolol HIDT 升壓劑 Norepinephrine vasopressor HIE">
                 <div>
                     <h3 class="text-xl font-bold text-[#b8860b] mb-4"><a href="ccb-betablocker/" class="hover:underline">乙型阻斷劑 (B-Blocker)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1431,7 +1431,7 @@
                     <div class="pitfall-box"><h5 class="font-bold">臨床陷阱</h5><p class="text-sm">大量皮下注射時，<b>短效胰島素也可能低血糖好幾天</b>；切除注射部位不建議。</p></div>
                 </div>
             </div>
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Carbamazepine 癲通 卡巴氮平 抗癲癇 鈉離子通道 抗膽鹼 眼球震顫 MDAC 多次劑量活性碳 EXTRIP 血液透析 血液灌流 意識起伏">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="Carbamazepine CBZ Tegretol 癲通 卡巴氮平 抗癲癇 鈉離子通道 抗膽鹼 眼球震顫 MDAC 多次劑量活性碳 EXTRIP 血液透析 血液灌流 意識起伏">
                 <div>
                     <h3 class="text-xl font-bold text-[#7209b7] mb-4"><a href="carbamazepine/" target="_blank" rel="noopener" class="hover:underline">Carbamazepine</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -1797,7 +1797,7 @@
         <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">毒品中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div id="card-opioid" style="scroll-margin-top:7rem" class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鴉片類藥物 海洛因 Opioids Heroin Fentanyl 吩坦尼 Morphine 嗎啡 Methadone 美沙冬 Oxycodone 呼吸抑制 Naloxone 納洛酮 針尖樣瞳孔 戒斷 通氣 球囊面罩 Codeine 可待因 咳嗽藥水 Buprenorphine 丁基原啡因">
+            <div id="card-opioid" style="scroll-margin-top:7rem" class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鴉片類藥物 海洛因 Opioids Heroin Fentanyl 吩坦尼 Morphine 嗎啡 Methadone 美沙冬 Oxycodone 呼吸抑制 Naloxone 納洛酮 針尖樣瞳孔 縮瞳 瞳孔縮小 戒斷 通氣 球囊面罩 Codeine 可待因 咳嗽藥水 Buprenorphine 丁基原啡因">
                 <div>
                     <h3 class="text-xl font-bold text-[#f4a261] mb-4"><a href="opioids/" target="_blank" rel="noopener" class="hover:underline">鴉片類／海洛因 (Opioids/Heroin)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -2070,7 +2070,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="氰化物 Cyanide 缺氧 細胞色素氧化酶 乳酸中毒 Hydroxocobalamin 千面人 PEEP">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="氰化物 Cyanide CN HCN KCN 氰化鉀 氰酸 缺氧 細胞色素氧化酶 乳酸中毒 Hydroxocobalamin 千面人 PEEP">
                 <div>
                     <h3 class="text-xl font-bold text-[#b8860b] mb-4"><a href="cyanide/" class="hover:underline">氰化物 (Cyanide)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -2123,7 +2123,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="甲醇 Methanol 工業酒精 毒性酒精 甲酸 視網膜 假酒 Fomepizole 血液透析 滲透壓間隙 ECTR">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="甲醇 Methanol MeOH 工業酒精 毒性酒精 甲酸 視網膜 假酒 Fomepizole 血液透析 滲透壓間隙 ECTR">
                 <div>
                     <h3 class="text-xl font-bold text-[#e76f51] mb-4"><a href="methanol/" class="hover:underline">甲醇 (Methanol)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -2144,7 +2144,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="乙二醇 Ethylene Glycol 毒性酒精 草酸鈣 抗凍劑 防凍劑 antifreeze 煞車油 腎衰竭 Fomepizole Pyridoxine">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="乙二醇 Ethylene Glycol EG 毒性酒精 草酸鈣 抗凍劑 防凍劑 antifreeze 煞車油 腎衰竭 Fomepizole Pyridoxine">
                 <div>
                     <h3 class="text-xl font-bold text-[#f4a261] mb-4"><a href="ethylene-glycol/" class="hover:underline">乙二醇 (Ethylene Glycol)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -3109,7 +3109,7 @@
                 <div class="disposition-box"><h5 class="font-bold">處置</h5><p class="text-sm">切勿催吐。漱口；持續嘔吐給輸液；呼吸道刺激給吸入型 β 促效劑，呼吸道水腫及早插管。持續嘔吐、腹痛或無法吞嚥：禁食並安排內視鏡（理想 12 小時內）。眼睛沖洗到結膜 pH 正常。輕微且自限可在家；持續症狀就醫；持續呼吸或腸胃症狀、內視鏡見灼傷住院（Micromedex）。</p></div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="兒童 鉛中毒 lead poisoning 神經毒性 油漆 IQ">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="兒童 鉛中毒 lead poisoning Pb 神經毒性 油漆 IQ">
                 <div>
                     <h3 class="text-xl font-bold text-[#495057] mb-4"><a href="lead/" target="_blank" rel="noopener" class="hover:underline">鉛中毒 (Lead Poisoning)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -3297,7 +3297,7 @@
         <h2 class="text-2xl font-bold text-center text-[#264653] mb-8">其他重要中毒</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鉛 Lead 腹痛 貧血 垂腕症 wrist drop 螯合劑 職業">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="鉛 Lead Pb 腹痛 貧血 垂腕症 wrist drop 螯合劑 職業">
                 <div>
                     <h3 class="text-xl font-bold text-[#495057] mb-4"><a href="lead/" target="_blank" rel="noopener" class="hover:underline">鉛 (Lead)</a></h3>
                     <p class="text-gray-600 mb-4">主要為慢性中毒，抑制多種酵素。</p>
@@ -3314,7 +3314,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="汞 Mercury 朱砂 水銀 體溫計 腎病變 神經精神症狀 肢端痛 螯合劑 汞蒸氣">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="汞 Mercury Hg 朱砂 水銀 體溫計 溫度計 血壓計 腎病變 神經精神症狀 肢端痛 螯合劑 汞蒸氣">
                 <div>
                     <h3 class="text-xl font-bold text-[#6c757d] mb-4"><a href="mercury/" target="_blank" rel="noopener" class="hover:underline">汞 (Mercury)</a></h3>
                     <p class="text-gray-600 mb-4">不同形態（元素、無機、有機）毒性不同。</p>
@@ -3331,7 +3331,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="砷 Arsenic 烏腳病 皮膚病變 周邊神經病變 癌症 螯合劑 有機砷">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="砷 Arsenic As 砒霜 烏腳病 皮膚病變 周邊神經病變 癌症 螯合劑 有機砷">
                 <div>
                     <h3 class="text-xl font-bold text-[#343a40] mb-4"><a href="arsenic/" target="_blank" rel="noopener" class="hover:underline">砷 (Arsenic)</a></h3>
                     <p class="text-gray-600 mb-4">急慢性中毒表現不同，為多系統毒物。</p>
@@ -3372,7 +3372,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="變性血紅素 Methemoglobinemia MetHb Methylene Blue 亞硝酸鈉 亞硝酸鹽 Nitrite Dapsone 苯胺 Aniline 發紺 巧克力色 飽和度間隙 G6PD 維生素C ascorbic acid 換血 高壓氧">
+            <div class="bg-white p-6 rounded-lg shadow-xl content-card flex flex-col justify-between" data-keywords="變性血紅素 Methemoglobinemia MetHb Methylene Blue MB 甲烯藍 亞甲藍 亞硝酸鈉 亞硝酸鹽 Nitrite Dapsone 苯胺 Aniline 發紺 巧克力色 飽和度間隙 G6PD 維生素C ascorbic acid 換血 高壓氧">
                 <div>
                     <h3 class="text-xl font-bold text-[#023e8a] mb-4"><a href="methemoglobinemia/" target="_blank" rel="noopener" class="hover:underline">變性血紅素血症 (MetHb)</a></h3>
                     <ul class="list-none text-gray-700 space-y-2 mb-4">
@@ -3800,7 +3800,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-4 rounded-lg shadow-md flex items-center content-card" data-keywords="水楊酸類 Salicylates 碳酸氫鈉 尿液鹼化 解毒劑">
+            <div class="bg-white p-4 rounded-lg shadow-md flex items-center content-card" data-keywords="水楊酸類 Salicylates ASA Aspirin 阿斯匹靈 碳酸氫鈉 尿液鹼化 解毒劑">
                 <div class="flex-shrink-0 bg-[#e76f51] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-lg">Sa</div>
                 <div class="ml-4">
                     <h4 class="font-bold">水楊酸類 (Salicylates)</h4>
@@ -3856,7 +3856,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-4 rounded-lg shadow-md flex items-center content-card" data-keywords="氰化物 Cyanide 解毒劑 亞硝酸 硫代硫酸鈉 羥鈷胺素 Hydroxocobalamin">
+            <div class="bg-white p-4 rounded-lg shadow-md flex items-center content-card" data-keywords="氰化物 Cyanide CN 解毒劑 亞硝酸 硫代硫酸鈉 羥鈷胺素 Hydroxocobalamin">
                 <div class="flex-shrink-0 bg-[#b8860b] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-lg">Cn</div>
                 <div class="ml-4">
                     <h4 class="font-bold">氰化物 (Cyanide)</h4>
@@ -3872,7 +3872,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-4 rounded-lg shadow-md flex items-center content-card" data-keywords="變性血紅素 MetHb Methylene Blue 亞甲藍 解毒劑">
+            <div class="bg-white p-4 rounded-lg shadow-md flex items-center content-card" data-keywords="變性血紅素 MetHb Methylene Blue MB 甲烯藍 亞甲藍 解毒劑">
                 <div class="flex-shrink-0 bg-[#023e8a] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-lg">Mb</div>
                 <div class="ml-4">
                     <h4 class="font-bold">變性血紅素血症 (MetHb)</h4>
@@ -4049,7 +4049,7 @@
             <p class="text-lg">潘麒亘 醫師</p>
             <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
             <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
-            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 8 日</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 12 日</p>
         </div>
         <div class="text-center text-sm">
             <p>本資訊圖表僅供學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
@@ -4115,19 +4115,14 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <ul>
                                     <li>目標：拮抗毒蕈鹼性 (Muscarinic) 症狀。</li>
                                     <li><b>治療終點 (Titration Endpoint)：</b>依 AHA 2025，滴定至支氣管分泌物、支氣管痙攣與心搏過緩獲得改善；臨床上以肺部聽診時分泌物的囉音 (rales) 消失、氣道變得乾燥最直接。</li>
-                                    <li>劑量：成人初始劑量 1-2 mg IV，兒童 0.02 mg/kg IV。若 5 分鐘後無效，應將劑量加倍，並每 5 分鐘重複給予，直到達到治療終點。一旦症狀穩定，可改為持續靜脈輸注（每小時給予總負荷劑量的 10–20%，成人上限 2 mg/hr；AHA 2025）。記住，劑量可能需要非常大（數百毫克），不要因為劑量看似過高而卻步。</li>
+                                    <li>劑量（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-799.htm" target="_blank" rel="noopener" class="text-blue-700 hover:underline">儲備網</a>）：成人 1–2 mg IV，每 10–15 分鐘；兒童 0.05 mg/kg IV。維持：每 10–30 分鐘依氣管分泌物給藥，或持續輸注成人每小時 0.004–0.016 mg/kg；停藥時逐漸減量。劑量可能需要很大，不要因為看似過高而卻步。附註：AHA 2025 為每 5 分鐘劑量加倍，兒童 0.02 mg/kg。</li>
                                 </ul>
                             </li>
                             <li><b>Pralidoxime (2-PAM, PAM)</b>
                                 <ul>
                                     <li>目標：重新活化乙醯膽鹼酯酶，主要治療尼古丁性 (Nicotinic) 症狀，特別是肌肉無力與呼吸衰竭。</li>
                                     <li>時機：中重度中毒者可在 Atropine 之外及早給予（AHA 2025 Class 2a），若使用最好在 48 小時內；療效證據並不一致。</li>
-                                    <li>劑量（AHA 2025）：
-                                        <ul>
-                                            <li>成人：2 g IV 輸注 15–30 分鐘（不可推注），或 0.6 g IM（最多 3 劑）；接續 infusion 1 g/hr。</li>
-                                            <li>兒童：20–50 mg/kg；接續 infusion 10–20 mg/kg/hr。</li>
-                                        </ul>
-                                    </li>
+                                    <li>劑量（<a href="https://www.pcc-vghtpe.tw/stocking/data-detail-805.htm" target="_blank" rel="noopener" class="text-blue-700 hover:underline">儲備網</a>）：成人 2 g IV 輸注 30 分鐘，維持 10 mg/kg/hr（每小時最多 500 mg）；兒童 30 mg/kg（最多 2 g），維持 10 mg/kg/hr。無症狀滿 24 小時可考慮停藥。</li>
                                 </ul>
                             </li>
                         </ul>
@@ -4260,13 +4255,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const h = card.querySelector('h3, h4');
         card.dataset.title = h ? h.textContent.trim() : '';
         card.dataset.kw = norm(card.dataset.keywords || '');
+        // 完整詞：標題與關鍵字拆成一個個詞，供短縮寫（CO、Li、CN）精確比對
+        const toks = s => ' ' + ((s || '').toLowerCase().match(/[a-z0-9]+|[\u4e00-\u9fff]+/g) || []).join(' ') + ' ';
+        card.dataset.ttok = toks(card.dataset.title);
+        card.dataset.tok = toks(card.dataset.title + ' ' + (card.dataset.keywords || ''));
     });
+    let showAll = false;      // 短縮寫搜尋時，是否也顯示只在內文提到的主題
+    let lastQ = '';
     const hitBar = document.getElementById('txHits');
     // 符合的主題按鈕：標題符合的排最前，其次是關鍵字符合，最後才是內文提到
-    const renderHits = (q, hitCards) => {
+    const renderHits = (q, hitCards, extra) => {
         hitBar.textContent = '';
         if (q === '' || !hitCards.length) { hitBar.classList.remove('has-hits'); return; }
-        const rank = c => norm(c.dataset.title).indexOf(q) !== -1 ? 0 : (c.dataset.kw.indexOf(q) !== -1 ? 1 : 2);
+        const rank = c => c.dataset.ttok.indexOf(' ' + q + ' ') !== -1 ? 0 : (c.dataset.tok.indexOf(' ' + q + ' ') !== -1 ? 1 : (norm(c.dataset.title).indexOf(q) !== -1 ? 2 : (c.dataset.kw.indexOf(q) !== -1 ? 3 : 4)));
         const sorted = hitCards.filter(c => c.dataset.title).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
         const n = document.createElement('span');
         n.textContent = '符合 ' + hitCards.length + ' 項';
@@ -4282,6 +4283,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             hitBar.appendChild(b);
         });
+        if (extra > 0) {
+            const more = document.createElement('button');
+            more.type = 'button';
+            more.textContent = '＋內文提到的 ' + extra + ' 項';
+            more.addEventListener('click', () => { showAll = true; performSearch(false); });
+            hitBar.appendChild(more);
+        }
         hitBar.scrollLeft = 0;
         hitBar.classList.add('has-hits');
     };
@@ -4374,6 +4382,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // keepPosition：清空搜尋時不要捲回頂端（由呼叫端自行定位）
     const performSearch = (shouldScroll, keepPosition) => {
         const q = norm(searchInput.value);
+        if (q !== lastQ) { showAll = false; lastQ = q; }
+        // 三個字母以內的縮寫（CO、Li、TCA）：先只找「完整詞」相符的主題，避免 cocaine、glucose 之類的內文誤中
+        let exact = null, extra = 0;
+        if (/^[a-z0-9]{1,3}$/.test(q)) {
+            const ex = cards.filter(c => c.dataset.tok.indexOf(' ' + q + ' ') !== -1);
+            if (ex.length) {
+                extra = cards.filter(c => c.dataset.searchText.indexOf(q) !== -1).length - ex.length;
+                if (!showAll) exact = new Set(ex);
+                else extra = 0;
+            }
+        }
         let firstMatch = null;
         let anyVisible = false;
         const hitCards = [];
@@ -4383,7 +4402,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (inSection.length) {
                 let sectionHit = false;
                 inSection.forEach(card => {
-                    const hit = q === '' || card.dataset.searchText.indexOf(q) !== -1;
+                    const hit = q === '' || (exact ? exact.has(card) : card.dataset.searchText.indexOf(q) !== -1);
                     card.classList.toggle('hidden', !hit);
                     if (hit) {
                         sectionHit = true;
@@ -4394,7 +4413,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 section.classList.toggle('hidden', !sectionHit);
                 if (sectionHit) anyVisible = true;
             } else {
-                const hit = q === '' || section.dataset.searchText.indexOf(q) !== -1;
+                const hit = q === '' || (!exact && section.dataset.searchText.indexOf(q) !== -1);
                 section.classList.toggle('hidden', !hit);
                 if (hit) {
                     anyVisible = true;
@@ -4409,7 +4428,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 搜尋中收起工具列，並把畫面定位到搜尋列貼頂的位置：
         // 結果永遠從同一個位置開始，打字時不會跳動，手機鍵盤開著也看得到第一筆。
         document.body.classList.toggle('tx-searching', q !== '');
-        renderHits(q, hitCards);
+        renderHits(q, hitCards, extra);
         if (q !== '' && !shouldScroll) {
             window.scrollTo(0, document.querySelector('.tx-hero').offsetHeight);
         }

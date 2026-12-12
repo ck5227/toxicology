@@ -26,7 +26,7 @@
   "inLanguage": "zh-Hant",
   "description": "互動式中毒症候群鑑別與教學工具，含間隙計算與紅旗檢核。",
   "disambiguatingDescription": "Interactive toxidrome tool: differentiating toxic syndromes, for bedside use and teaching.",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-12",
   "isPartOf": {
     "@type": "WebSite",
     "name": "臨床毒物學精要",
@@ -575,7 +575,7 @@
             <p class="text-lg">潘麒亘 醫師</p>
             <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
             <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
-            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 10 月 4 日</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 12 日</p>
         </div>
         <div class="text-center text-sm">
             <p class="font-bold text-[#e9c46a] mb-2">使用限制</p>
@@ -791,7 +791,7 @@ function redFlags(f, topPct) {
     if (f.rr === 'depressed' && (f.pupil === 'pinpoint' || f.pupil === 'miosis'))
         out.push('<b>呼吸抑制 + 瞳孔縮小 → 立即考慮 Naloxone。</b>不需要等到符合完整三聯徵，也不需要等毒物篩檢。');
     if (f.secretion === 'bronchorrhea')
-        out.push('<b>大量支氣管分泌物 → 立即 Atropine，劑量加倍遞增。</b>依 AHA 2025，滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善；臨床上以肺部聽診乾淨最直接。有機磷病人死於分泌物，不是死於心律。');
+        out.push('<b>大量支氣管分泌物 → 立即 Atropine 1–2 mg IV，每 10–15 分鐘重複（儲備網；AHA 2025 為每 5 分鐘加倍）。</b>滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善；臨床上以肺部聽診乾淨最直接。有機磷病人死於分泌物，不是死於心律。');
     if (f.mental === 'coma')
         out.push('<b>昏迷病人第一件事永遠是驗血糖。</b>低血糖是最常被漏掉、也最容易矯正的可逆原因。');
     if (f.skin === 'cyanotic')
@@ -1287,7 +1287,7 @@ const CASES = [
         bowel:'hyperactive', mental:'coma', urinary:'incontinence', tone:'fasciculation', secretion:'bronchorrhea' },
     answer:'膽鹼症候群 —— 有機磷中毒',
     teach:'<b>Atropine 依 AHA 2025 滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善，臨床上以肺部聽診乾淨最直接。</b>劑量不足是臨床最常見的錯誤 —— ' +
-          '成人首劑 1–2 mg IV，無效就把劑量加倍、每 5 分鐘重複，總量可能需要數百毫克。可考慮給 <b>PAM</b> 對抗菸鹼樣症狀（AHA 2025 Class 2a，療效證據不一致）。' +
+          '成人 1–2 mg IV，每 10–15 分鐘重複（儲備網；AHA 2025 為每 5 分鐘加倍），總量可能需要數百毫克。可考慮給 <b>PAM</b> 對抗菸鹼樣症狀（AHA 2025 Class 2a，療效證據不一致）。' +
           '需要插管時<b>絕對避免 Succinylcholine</b>（作用會被顯著延長）。' +
           '危象緩解後仍須監測 24–96 小時，警覺<b>間期症候群</b>。'
 },
