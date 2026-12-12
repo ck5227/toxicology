@@ -26,7 +26,7 @@
   "inLanguage": "zh-Hant",
   "description": "急診專科護理師接聽外院中毒轉診時使用之檢核表：收斂毒物、攝入量、暴露時間與外院處置，列出到院前需預備之解毒劑，並產生 SBAR 預警摘要。",
   "disambiguatingDescription": "Inter-hospital referral checklist for poisoned patients: preparing antidotes before arrival and SBAR handover.",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-12",
   "isPartOf": { "@type": "WebSite", "name": "臨床毒物學精要", "alternateName": "ToxWeb", "url": "https://tox.tw/" },
   "author": {
     "@type": "Person", "name": "潘麒亘", "jobTitle": "毒物及急診專科醫師",
@@ -334,8 +334,8 @@
           note: ['到院前備妥 PPE，先移除衣物、皮膚除污再進急救室', '插管勿用 Succinylcholine，選 Rocuronium 等非去極化肌鬆劑'] },
         { id: 'pq',   name: '巴拉刈', link: '../paraquat/',
           prep: [],
-          ecr:  ['血液灌流：理想在攝入後 2–4 小時內開始，24 小時內仍可考慮（ISCCM 2026）—— 預先聯絡'],
-          note: ['勿常規給高濃度氧：維持可接受之最低血氧（SpO₂ 88–92%）', '本身具腐蝕性，注意口腔與腸胃道黏膜損傷'] },
+          ecr:  ['血液灌流：越早越好，理想 5 小時內（Micromedex）—— 預先聯絡'],
+          note: ['勿常規給氧：PaO₂ < 50 mmHg 前不給氧（Micromedex）', '本身具腐蝕性，注意口腔與腸胃道黏膜損傷'] },
         { id: 'glu',  name: '固殺草', link: '../glufosinate/',
           prep: [],
           ecr:  [],
@@ -394,6 +394,7 @@
     ];
 
     const $ = id => document.getElementById(id);
+    let etaAt = null;   // 輸入到院時間當下的時刻，之後固定用它推算，不隨重畫往後移
     const catBox = $('cats');
     CATS.forEach(c => {
         const l = document.createElement('label');
@@ -460,7 +461,7 @@
             flags.push('混合中毒：攝入量無法對應到單一物質，<b>不自動判讀劑量門檻</b>，請分別詢問各物質的量。');
         }
         if (single && sel[0].id === 'apap' && mg !== null && (mg >= 10000 || (perKg !== null && perKg >= 200))) {
-            flags.push('乙醯胺酚：攝入 ≥ 10 g 或 ≥ 200 mg/kg（以較少者為準）—— 若濃度測不到或服用時間不明，<b>符合直接給 NAC 的條件</b>。');
+            flags.push('乙醯胺酚：攝入 ≥ 10 g 或 ≥ 200 mg/kg（以較少者為準）—— 若 8 小時內拿不到濃度或服用時間不明，<b>符合直接給 NAC 的條件</b>。');
         }
         if (single && sel[0].id === 'dig' && mg !== null && mg > 4) {
             flags.push(mg > 10
@@ -472,9 +473,12 @@
         // 預警卡
         const eta = num('eta');
         if (eta !== null) {
-            const t = new Date(Date.now() + eta * 60000);
-            $('oEta').textContent = '預計 ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' 到院（約 ' + eta + ' 分鐘）';
+            if (etaAt === null) etaAt = Date.now();
+            const t = new Date(etaAt + eta * 60000);
+            const left = Math.max(0, Math.round((t.getTime() - Date.now()) / 60000));
+            $('oEta').textContent = '預計 ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' 到院（約 ' + left + ' 分鐘後）';
         } else {
+            etaAt = null;
             $('oEta').textContent = '預計到院 —';
         }
         $('oCat').textContent = sel.length ? sel.map(c => c.name).join('＋') + '中毒' : '尚未選擇毒物類別';
@@ -559,7 +563,7 @@
         }
     });
     $('btnClear').addEventListener('click', () => {
-        $('rf').reset();
+        $('rf').reset(); etaAt = null;
         document.querySelectorAll('[data-mode]').forEach(el => el.classList.toggle('hidden', el.dataset.mode !== 'mg'));
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -573,6 +577,7 @@
     }
 
     // 依時間顯示的「距今」與預計到院時刻需隨時間更新
+    $('eta').addEventListener('input', () => { etaAt = Date.now(); });
     setInterval(render, 30000);
     render();
 })();

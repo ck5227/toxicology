@@ -435,7 +435,7 @@
             <p class="text-sm text-gray-700">
                 有一大類致命中毒<b>不會產生任何 toxidrome</b> —— 生命徵象可以完全正常，理學檢查可以毫無所獲，
                 但病人正在走向肝衰竭、腎衰竭或猝死。這些只能靠<b>暴露史 + 實驗室數據</b>抓出來。
-                左側的鑑別工具查不到它們，這是設計上的限制，不是遺漏。
+                「鑑別」分頁的工具查不到它們，這是設計上的限制，不是遺漏。
             </p>
             <div class="danger-box">
                 <p class="text-sm font-bold mb-1">生命徵象正常也可能致命 —— 不要因為「看起來還好」就放心</p>
@@ -627,9 +627,9 @@ const TOXIDROMES = [
         skin:{v:['dry_flushed','dry_normal'],w:3}, bowel:{v:['absent','decreased'],w:3},
         mental:{v:['agitated_delirium','psychosis'],w:2}, urinary:{v:['retention'],w:3},
         tone:{v:['normal'],w:1}, secretion:{v:['none'],w:2} },
-    n:{ skin:{v:['diaphoretic_warm','diaphoretic_cool'],w:3}, bowel:{v:['hyperactive'],w:3},
+    n:{ skin:{v:['diaphoretic_warm','diaphoretic_cool','cyanotic'],w:3}, bowel:{v:['hyperactive'],w:3},
         pupil:{v:['pinpoint','miosis'],w:3}, secretion:{v:['bronchorrhea','increased'],w:3},
-        urinary:{v:['incontinence'],w:2}, mental:{v:['alert'],w:2}, skin:{v:['cyanotic'],w:3} }
+        urinary:{v:['incontinence'],w:2}, mental:{v:['alert'],w:2} }
 },
 {
     id:'sympathomimetic', name:'交感神經症候群', en:'Sympathomimetic', color:'#e63946',
@@ -796,7 +796,7 @@ function redFlags(f, topPct) {
         out.push('<b>昏迷病人第一件事永遠是驗血糖。</b>低血糖是最常被漏掉、也最容易矯正的可逆原因。');
     if (f.skin === 'cyanotic')
         out.push('<b>發紺 → 想變性血紅素血症 (MetHb) 與一氧化碳。</b>若給氧後發紺無改善、SpO₂ 卡在 85% 左右不動，高度懷疑 MetHb。查飽和度間隙。');
-    if (f.tone === 'lead_pipe' || f.tone === 'clonus_hyperreflexia')
+    if ((f.tone === 'lead_pipe' || f.tone === 'clonus_hyperreflexia') && (f.temp === 'fever' || f.temp === 'hyperthermia'))
         out.push('<b>高熱合併肌肉僵直／陣攣 → 立即降溫並考慮插管與肌肉鬆弛。</b>持續的肌肉活動是產熱來源，不解決它就降不下來。');
     if (topPct < 75 && f.mental === 'coma' && f.bp === 'hypo' && (f.rr === 'severe_tachypnea' || f.rr === 'tachypnea'))
         out.push('<b>昏迷 + 低血壓 + 呼吸急促 → 想細胞窒息劑（氰化物、硫化氫）與嚴重代謝性酸中毒。</b>' +
@@ -1281,7 +1281,7 @@ const CASES = [
 {
     title:'案例二｜田間昏倒的農民',
     vignette:'62 歲男性，家屬在噴藥的果園中發現他倒臥，身旁有打翻的農藥桶。救護車上已有大量口鼻分泌物。',
-    vitals:'HR 48、BP 92/60、RR 26、T 36.5°C',
+    vitals:'HR 48、BP 86/50、RR 26、T 36.5°C',
     exam:'瞳孔 1.5mm、全身濕冷大汗、腸蠕動音亢進、尿失禁、四肢可見肌束顫動、大量支氣管分泌物需反覆抽吸',
     f:{ hr:'brady', bp:'hypo', rr:'tachypnea', temp:'normal', pupil:'pinpoint', skin:'diaphoretic_cool',
         bowel:'hyperactive', mental:'coma', urinary:'incontinence', tone:'fasciculation', secretion:'bronchorrhea' },
@@ -1320,7 +1320,7 @@ const CASES = [
 {
     title:'案例五｜換藥後高燒的憂鬱症病人',
     vignette:'45 歲女性，長期服用 SSRI，一週前因下背痛開始加用 Tramadol。今日家屬發現她坐立不安、講話顛三倒四、全身發抖。',
-    vitals:'HR 124、BP 156/92、RR 24、T 40.1°C',
+    vitals:'HR 124、BP 168/96、RR 24、T 40.1°C',
     exam:'瞳孔 5.5mm、大汗溫熱、腸蠕動音亢進、<b>下肢陣攣明顯、深部肌腱反射亢進</b>、上肢相對輕微',
     f:{ hr:'tachy', bp:'hyper', rr:'tachypnea', temp:'hyperthermia', pupil:'mydriasis', skin:'diaphoretic_warm',
         bowel:'hyperactive', mental:'agitated_delirium', urinary:'normal', tone:'clonus_hyperreflexia', secretion:'none' },
@@ -1339,7 +1339,7 @@ const CASES = [
     f:{ hr:'normal', bp:'normal', rr:'normal', temp:'normal', pupil:'normal', skin:'dry_normal',
         bowel:'normal', mental:'alert', urinary:'normal', tone:'normal', secretion:'none' },
     answer:'乙醯胺酚過量 —— 這個工具查不出來，而且本來就查不出來',
-    teach:'<b>這是整份教材最重要的一個案例。</b>鑑別工具會回報「沒有明確符合」，' +
+    teach:'<b>這是整份教材最重要的一個案例。</b>鑑別工具會顯示「所有評估項目皆正常 —— 這不代表安全」，' +
           '因為乙醯胺酚<b>根本不產生 toxidrome</b>。' +
           '若你因為「生命徵象都正常、看起來好好的」而讓她出院，48–72 小時後她會因猛爆性肝衰竭回來，' +
           '而那時 NAC 的效果已大打折扣。' +
@@ -1369,7 +1369,7 @@ const CASES = [
              '聽診無 stridor 或 wheezing，胸部 X 光無明顯病灶。',
     vitals:'HR 113、BP 114/71、RR 30、T 37.5°C、SpO₂ 79%（room air）',
     exam:'發紺、呼吸輔助肌使用、意識清楚。ABG：pH 7.55、PaO₂ 336 mmHg（給氧下）、PCO₂ 36、HCO₃⁻ 31.5、<b>SaO₂ 100%</b>。<b>抽血時發現血液呈褐色。</b>',
-    f:{ hr:'tachy', bp:'normal', rr:'severe_tachypnea', temp:'normal', pupil:'', skin:'cyanotic',
+    f:{ hr:'tachy', bp:'normal', rr:'tachypnea', temp:'normal', pupil:'', skin:'cyanotic',
         bowel:'', mental:'alert', urinary:'', tone:'', secretion:'' },
     answer:'變性血紅素血症 (MetHb 31.9%) —— metoclopramide 誘發',
     teach:'鑑別工具在這一題同樣給不出答案，但它會觸發<b>「發紺 → 想 MetHb 與一氧化碳」</b>的紅旗，' +
