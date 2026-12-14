@@ -1097,8 +1097,8 @@ function calcOG() {
         el.innerHTML = '<p class="text-gray-500">請填入實測滲透壓、Na⁺、血糖、BUN。</p>'; return;
     }
     let calc = 2 * na + glu / 18 + bun / 2.8;
-    let formula = '2×' + na + ' + ' + glu + '/18 + ' + bun + '/2.8';
-    if (etoh !== null) { calc += etoh / 4.6; formula += ' + ' + etoh + '/4.6'; }
+    let formula = '2×' + na + ' + ' + glu + ' ÷ 18 + ' + bun + ' ÷ 2.8';
+    if (etoh !== null) { calc += etoh / 4.6; formula += ' + ' + etoh + ' ÷ 4.6'; }
     const gap = meas - calc;
 
     let h = '<p class="text-sm text-gray-600">計算值 = ' + formula + ' = <b>' + calc.toFixed(1) + '</b></p>' +
