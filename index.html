@@ -27,7 +27,7 @@
   "inLanguage": "zh-Hant",
   "description": "臨床毒物學快速參考：中毒症候群辨識、各類中毒之機轉、臨床表現、解毒劑、處置動向與臨床陷阱。",
   "disambiguatingDescription": "ToxWeb is a free, open-source quick reference for clinical toxicology, written in Traditional Chinese for emergency clinicians: toxidrome recognition, mechanisms, clinical presentation, antidotes, disposition, and clinical pitfalls for pesticide, drug, illicit-substance, industrial-gas, and caustic poisonings.",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-14",
   "author": {
     "@type": "Person",
     "name": "潘麒亘",
@@ -332,6 +332,23 @@
     .tx-tools b { color: #222; }
     .tx-tools a:hover { border-color: #111; }
     .tx-tools a:hover b { color: #111; }
+    /* 頁尾前：轉診與教學工具（目前較少用，放最下方） */
+    .tx-more { display: block; margin: 3.5rem 0 1rem; }
+    .tx-more h2 { font-size: 1.5rem; font-weight: 700; text-align: center; color: #111; letter-spacing: .02em; margin-bottom: 2rem; }
+    .tx-more h2::after { content: ""; display: block; width: 32px; height: 2px; background: #111; margin: .65rem auto 0; }
+    .tx-more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tx-more-grid a {
+        position: relative; display: flex; flex-direction: column; gap: .45rem;
+        background: #fff; border: 1px solid var(--tx-line); border-radius: 14px; padding: 1.1rem 1.15rem 2.4rem;
+        box-shadow: 0 1px 2px rgba(16, 42, 52, .05); transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+    .tx-more-grid a:hover { border-color: #111; box-shadow: 0 8px 20px -8px rgba(16, 42, 52, .22); transform: translateY(-2px); }
+    .tx-more-grid b { font-size: 1rem; font-weight: 700; color: #111; }
+    .tx-more-grid span { font-size: .84rem; line-height: 1.6; color: #5b6770; }
+    .tx-more-grid i { position: absolute; left: 1.15rem; bottom: .85rem; font-style: normal; color: #9aa4ab; transition: transform .15s, color .15s; }
+    .tx-more-grid a:hover i { color: #111; transform: translateX(4px); }
+    @media (max-width: 1023px) { .tx-more-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .tx-more-grid { grid-template-columns: 1fr; gap: .7rem; } .tx-more { margin-top: 2.5rem; } }
     .main-content-section > h2 { color: #111 !important; }
     .main-content-section > h2::after { background: #111; height: 2px; width: 32px; }
     footer.bg-\[\#264653\] { background-color: #141414 !important; }
@@ -465,10 +482,9 @@
     <div class="tx-toolgroups" id="txToolsLabel">
         <div>
             <p class="tx-eyebrow">臨床工具</p>
-            <nav class="tx-tools" aria-label="臨床工具">
+            <nav class="tx-tools" aria-label="臨床工具" style="grid-template-columns:repeat(2,1fr)">
                 <a href="https://www.pcc-vghtpe.tw/stocking/" target="_blank" rel="noopener" style="--c:#c27c0e" title="衛福部官方網站：各醫院解毒劑庫存、最近醫院查詢與治療指引。北榮毒物諮詢 24H：02-2871-7121。"><b>解毒劑儲備網 ↗</b></a>
                 <a href="antidote/" style="--c:#c27c0e" title="依體重試算解毒劑劑量、陰離子／滲透壓間隙與 EXTRIP 透析門檻，並對照儲備網調度條件。"><b>解毒劑 CDSS</b></a>
-                <a href="referral/" style="--c:#e76f51" title="接外院轉診電話時 2 分鐘收斂毒物、攝入量、外院處置與到院時間，列出需預先調撥的解毒劑，一鍵複製 SBAR 預警。"><b>轉診預警檢核表</b></a>
             </nav>
         </div>
     </div>
@@ -4014,16 +4030,15 @@
         </div>
     </section>
 
-    <div class="tx-toolgroups" style="margin-top:2.75rem">
-        <div>
-            <p class="tx-eyebrow">教學</p>
-            <nav class="tx-tools" aria-label="教學">
-                <a href="assessment/" style="--c:#065c63" title="依教師指定的階段與卷別，選擇前測或後測 A／B 卷。"><b>毒物前後測</b></a>
-                <a href="sop/" style="--c:#264653" title="NP 前哨預警 → 一線查證提案 → 主治醫師討論修正的 SBAR 標準作業流程。"><b>三階協同 SOP</b></a>
-                <a href="teach/" style="--c:#264653" title="12 套常見急性中毒：學員先提案，主治醫師逐項檢核與提問，再翻開重點核對。"><b>翻轉教學檢核卡</b></a>
-            </nav>
-        </div>
-    </div>
+    <section class="tx-toolgroups tx-more" aria-labelledby="txMoreTitle">
+        <h2 id="txMoreTitle">轉診與教學工具</h2>
+        <nav class="tx-more-grid" aria-label="轉診與教學工具">
+            <a href="referral/"><b>轉診預警檢核表</b><span>接外院轉診電話時 2 分鐘問完重點，列出要先調撥的解毒劑，一鍵複製 SBAR。</span><i aria-hidden="true">→</i></a>
+            <a href="sop/"><b>三階協同 SOP</b><span>NP 前哨預警 → 一線查證提案 → 主治醫師討論修正的標準作業流程。</span><i aria-hidden="true">→</i></a>
+            <a href="teach/"><b>翻轉教學檢核卡</b><span>12 套常見急性中毒：學員先提案，主治醫師逐項檢核與提問。</span><i aria-hidden="true">→</i></a>
+            <a href="assessment/"><b>毒物前後測</b><span>依教師指定的階段與卷別，選擇前測或後測 A／B 卷。</span><i aria-hidden="true">→</i></a>
+        </nav>
+    </section>
 
 </main>
 
@@ -4053,7 +4068,7 @@
             <p class="text-lg">潘麒亘 醫師</p>
             <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
             <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
-            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 12 日</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 14 日</p>
         </div>
         <div class="text-center text-sm">
             <p>本資訊圖表僅供學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
