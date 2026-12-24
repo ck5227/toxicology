@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>砷化氫 (Arsine)處置 — 溶血、換血與腎衰竭，螯合治不了溶血 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="砷化氫中毒：半導體業的無色無刺激氣體，以血管內溶血與急性腎衰竭為主。整理大量輸液與滲透性利尿、換血（血漿游離血紅素 &gt;1.5 g/dL 即開始）、血液透析的角色，以及為何重點不是砷的螯合。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/arsine/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="砷化氫 (Arsine)">
+<meta property="og:description" content="重點是治療溶血與預防腎衰竭，不是螯合砷；嚴重溶血盡早換血。">
+<meta property="og:url" content="https://tox.tw/arsine/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "砷化氫 (Arsine)",
+  "url": "https://tox.tw/arsine/",
+  "inLanguage": "zh-Hant",
+  "description": "重點是治療溶血與預防腎衰竭，不是螯合砷；嚴重溶血盡早換血。",
+  "disambiguatingDescription": "Arsine: hemolysis, acute renal failure, exchange transfusion, and why chelation is not the treatment for the hemolysis.",
+  "dateModified": "2026-12-24",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">砷化氫 (Arsine)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">先救溶血與腎臟，不是追著砷螯合</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">表現:</span>無色、無刺激也無警示性的氣體（Goldfrank's）；典型是<b>血管內溶血</b>、腹痛、深色或黑色尿、黃疸、脾腫大，接著出現少尿性急性腎衰竭（Goldfrank's）。嚴重暴露 30–60 分鐘內可出現症狀，但也可能延遲數小時，<b>病人初期看起來相對還好</b>。</li>
+            <li><span class="list-item-label">治療:</span><b>沒有有效的特效解毒劑。</b>大量靜脈輸液，必要時用 mannitol 滲透性利尿維持尿量以降低腎衰竭風險；明顯溶血或已出現腎功能不全者<b>盡早換血</b>，並及早 type and cross。監測並治療高血鉀。</li>
+            <li><span class="list-item-label">動向:</span><b>所有可能暴露者都要送醫評估並至少觀察 6 小時</b>；有溶血證據者一律入加護病房，並先聯絡血庫。</li>
+            <li><span class="list-item-label">陷阱:</span><b>重點是治療溶血與預防腎衰竭，不是把砷螯合掉</b>；中度暴露後溶血的證據可能延遲出現。</li>
+            <li><span class="list-item-label">來源:</span>本頁除另註明外，皆依 Micromedex 毒物處置專論整理。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、處置</h3><ul><li><b>現場</b>：把病人移離毒性環境到新鮮空氣處，給氧並臨床觀察。第一線人員須使用自給式呼吸器（SCBA）保護自己，以免吸入環境中殘留的砷化氫。</li>
+            <li><b>輕至中度</b>：給氧與靜脈輸液，監測有無溶血證據。</li>
+            <li><b>嚴重</b>：給靜脈輸液，必要時加上滲透性利尿劑以維持尿量、降低急性腎衰竭風險；<b>及早 type and cross 備血</b>，對明顯溶血或出現腎功能不全者施行換血。必要時血液透析。監測並治療高血鉀。</li>
+            <li><b>溶血與換血</b>：積極靜脈水化，必要時以 mannitol 滲透性利尿維持尿量，以減少溶血造成急性腎衰竭的風險。<div class="dose">個案報告顯示<b>及早以全血換血是關鍵的治療介入</b>。應在<b>血漿或血清血紅素 &gt;1.5 g/dL</b>，和／或出現腎功能不全或早期急性腎小管壞死的徵象時開始。由於配血需要時間，顯著暴露的病人一到院就要先預想可能需要換血。捐血者的血可經中心靜脈導管輸入，速率與周邊靜脈的抽血速率相同；也可考慮以改良的血液透析管路進行。</div></li>
+            <li><b>換血的理由</b>：換血可移除據信會持續造成溶血的砷—血紅素蛋白複合物，並矯正貧血；這點與血液透析不同。</li>
+            <li><b>腎衰竭</b>：血液透析可用於治療進展性腎衰竭，但<b>不能取代換血</b>。</li>
+            <li><b>高血鉀</b>：比照其他原因的高血鉀處理——口服 kayexalate、靜脈葡萄糖加胰島素、sodium bicarbonate、吸入型 beta 致效劑，或靜脈 calcium chloride／calcium gluconate，依嚴重度選擇；嚴重者可能需要血液透析。</li>
+            <li><b>氣道</b>：很少需要處理氣道，但意識下降、血行動力不穩或嚴重呼吸窘迫者仍應處理。</li>
+            <li><b>眼睛</b>：以大量清水沖洗。</li>
+            <li><b>吞食</b>：砷化氫在室溫為氣體，不太可能發生吞食暴露。</li></ul>
+<h3>二、處置與動向</h3><table class="cmp"><tbody><tr><th style="width:18%">居家</th><td><b>沒有任何資料支持砷化氫暴露可在家處理。</b></td></tr><tr><th style="width:18%">觀察</th><td>所有可能有砷化氫暴露者都應轉送醫療院所評估與治療，並<b>至少觀察 6 小時</b>。</td></tr><tr><th style="width:18%">住院</th><td>任何有溶血證據的病人都應入加護病房。</td></tr><tr><th style="width:18%">會診</th><td>任何砷化氫暴露都建議諮詢臨床毒物科醫師和／或毒物中心；就換血聯絡血庫與血液科；腎衰竭需透析時會診腎臟科。若懷疑是蓄意釋放，依當地緊急應變計畫與規範處理。</td></tr><tr><th style="width:18%">暴露</th><td>砷與酸、氫或水反應即可產生砷化氫；<b>250 ppm 可迅速致命，約 30 ppm 可在 30 分鐘內造成致命毒性，低到 3 ppm 在數小時內也有毒性</b>。因鎵砷化物之故，半導體與晶片業大量使用砷化氫，使勞工有暴露風險（Goldfrank's）。</td></tr></tbody></table>
+<h3>三、臨床陷阱</h3><div class="pitfall-box"><ul style="margin-bottom:0"><li><b>主要重點是治療溶血與預防腎衰竭，而不是砷的螯合</b>；中度暴露後溶血的證據可能延遲出現。</li>
+            <li>嚴重暴露可能在 30–60 分鐘內就有症狀，也可能延遲數小時；<b>病人一開始可能看起來、感覺都還好</b>。</li>
+            <li>氣體本身無色、沒有刺激性或警示性；雖有報告說有蒜味，但在具毒性的濃度下不一定聞得到（Goldfrank's）。</li>
+            <li>急性腎小管壞死造成的腎衰竭<b>典型延遲 1–2 天</b>，可能來自游離血紅素、肌紅蛋白與砷化氫的代謝物（Goldfrank's）。</li>
+            <li>本身有腎功能不全、慢性呼吸或心血管疾病者，溶血引起的毒性可能更嚴重。</li>
+            <li>鑑別診斷很廣：變性血紅素血症、萘中毒、其他溶血或呼吸症狀的原因、磷化氫中毒、橫紋肌溶解、吸入性濃煙、鉈中毒、砷中毒、溶血性尿毒症候群、鉤端螺旋體病、冷凝集素病、陣發性夜間血紅素尿、銻化氫（stibine）氣體中毒。</li>
+            <li>也可能以「深紅色尿液」表現：一名工人以為鋼瓶是空的而暴露 1–2 分鐘，因細胞外血紅素造成血紅素尿，以靜脈水化避免急性腎小管壞死，僅需輸 1 單位濃縮紅血球，第 8 天出院（Kleinfeld 1980）。</li></ul></div>
+<h3>爭議（Controversial）</h3><ul><li><b>血漿置換 vs 換血</b>：Goldfrank's 指出已報告的治療策略包括換血、血液透析與血漿置換，但沒有試驗直接比較換血與血漿置換；兩者都被證實能降低體內砷的總負荷。一項小型研究以血漿置換成功治療全部 12 名嚴重砷化氫中毒病人。<b>Goldfrank's 建議：若有血漿置換就用血漿置換，沒有的話，以換血治療是合理的</b>（Goldfrank's）。Micromedex 則把及早的全血換血列為關鍵介入。</li>
+            <li>溶血的成因尚未完全釐清，可能與血紅素降解及 Heinz body 生成有關（Goldfrank's）。</li>
+            <li>也有報告描述躁動、譫妄、幻覺，以及與無機砷暴露類似的延遲性周邊神經病變（Goldfrank's）。一例急性砷化氫中毒以少尿性腎衰竭合併自限性急性溶血性貧血表現，暴露 12 個月後腎功能各項指標均無異常，完全恢復（Hocken 1970）。</li></ul>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>Micromedex（Merative）Arsine 毒物處置專論。</li>
+            <li>Goldfrank's Toxicologic Emergencies, 12th ed. Chapter 87: Arsenic。</li>
+            <li>Hocken AG, Bradshaw G. Arsine poisoning. Br J Ind Med. 1970。<a href="https://pubmed.ncbi.nlm.nih.gov/5418920/" target="_blank" rel="noopener">PubMed</a></li>
+            <li>Kleinfeld MJ. Arsine poisoning. J Occup Med. 1980。<a href="https://pubmed.ncbi.nlm.nih.gov/7218060/" target="_blank" rel="noopener">PubMed</a></li>
+            <li>標示或未另註明者參考 <b>Micromedex</b>（Merative）毒物處置專論，由作者整理為臨床快速參考，<b>不等同於原始資料庫內容</b>。 <a href="https://www.micromedexsolutions.com" target="_blank" rel="noopener">Micromedex</a></li>
+            <li>標示「Goldfrank's」者參考 Goldfrank's Toxicologic Emergencies 第 12 版。 <a href="https://accesspharmacy.mhmedical.com/book.aspx?bookid=3787" target="_blank" rel="noopener">Goldfrank's</a></li>
+            <li>頁面建立：2026 年 12 月 24 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../arsenic/" class="hover:underline">砷中毒</a></li>
+            <li><a href="../hazmat/" class="hover:underline">化學災害現場處置</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Arsine: hemolysis, acute renal failure, exchange transfusion, and why chelation is not the treatment for the hemolysis.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 24 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>

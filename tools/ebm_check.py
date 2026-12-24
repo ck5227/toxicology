@@ -128,6 +128,8 @@ TOPICS = [
     ("tcm-toxic-herbs/", "中藥毒性藥材：硃砂、雄黃、斑蝥 (Toxic Chinese medicines: cinnabar, realgar, cantharidin)", '(cinnabar[ti] OR realgar[ti] OR cantharidin[ti]) AND (poisoning[ti] OR intoxication[ti] OR toxicity[ti] OR case[ti])'),
     ("toluene/", "甲苯／強力膠吸食 (Toluene)", '(toluene[ti] OR "glue sniffing"[ti]) AND (hypokalemia[tiab] OR acidosis[tiab] OR poisoning[ti] OR toxicity[ti])'),
     ("vitamin-d/", "維生素 D 過量 (Vitamin D toxicity)", '("vitamin D"[ti]) AND (toxicity[ti] OR intoxication[ti] OR overdose[ti] OR hypervitaminosis[ti])'),
+    ("arsine/", "砷化氫 (Arsine)", '(arsine[ti]) AND (poisoning[ti] OR exposure[ti] OR hemolysis[ti])'),
+    ("fumigants/", "燻蒸劑：溴化甲烷、硫醯氟 (Fumigants: methyl bromide, sulfuryl fluoride)", '("methyl bromide"[ti] OR "sulfuryl fluoride"[ti] OR fumigant*[ti]) AND (poisoning[ti] OR intoxication[ti] OR toxicity[ti] OR exposure[ti])'),
     ("metal-fume-fever/", "金屬燻煙熱 (Metal fume fever)", '("metal fume fever"[ti] OR "zinc oxide fume"[ti])'),
     ("ppd/", "染髮劑／PPD (Paraphenylenediamine)", '(paraphenylenediamine[ti] OR "hair dye"[ti]) AND (poisoning OR ingestion)'),
     ("2-chloroethanol/", "葡萄催芽劑 (2-Chloroethanol)", '("2-chloroethanol"[ti] OR "ethylene chlorohydrin"[ti])'),
