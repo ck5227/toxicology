@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>毒化災：醫院端處置 (Hazardous materials incident: hospital response)處置 — 急診除污、防護裝備分級與二次污染 | 臨床毒物學精要 ToxWeb</title>
+<meta name="description" content="毒化災病人到急診前要做什麼：管制入口、防護裝備分級、誰需要除污、脫衣與沖洗 15 分鐘、氣體液體固體的二次污染風險、辨識化學品與膽鹼性症候群的早期治療；依 Goldfrank&#x27;s 第 12 版整理。">
+<meta name="author" content="潘麒亘 醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tox.tw/hazmat/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="臨床毒物學精要 ToxWeb">
+<meta property="og:title" content="毒化災：醫院端處置 (Hazardous materials incident: hospital response)">
+<meta property="og:description" content="先穿防護裝備，在急診外脫衣、溫水加肥皂沖 15 分鐘；除污完成才進急診。">
+<meta property="og:url" content="https://tox.tw/hazmat/">
+<meta property="og:locale" content="zh_TW">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "毒化災：醫院端處置 (Hazardous materials incident: hospital response)",
+  "url": "https://tox.tw/hazmat/",
+  "inLanguage": "zh-Hant",
+  "description": "先穿防護裝備，在急診外脫衣、溫水加肥皂沖 15 分鐘；除污完成才進急診。",
+  "disambiguatingDescription": "Hazardous materials incident, hospital response: entry control, PPE levels, who needs decontamination and how, secondary contamination by physical state, chemical identification, and toxidrome-based early treatment.",
+  "dateModified": "2026-12-24",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "臨床毒物學精要",
+    "alternateName": "ToxWeb",
+    "url": "https://tox.tw/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "潘麒亘",
+    "jobTitle": "毒物及急診專科醫師",
+    "affiliation": {
+      "@type": "MedicalOrganization",
+      "name": "中國醫藥大學附設醫院 急診部"
+    }
+  },
+  "audience": { "@type": "MedicalAudience", "audienceType": "Physician" }
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    .hidden { display: none !important; }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+    .list-item-label { font-weight: 600; color: #4a5568; margin-right: 0.5rem; }
+    .disposition-box {
+        margin-top: 1rem; padding: 0.75rem;
+        background-color: #ebf8ff; border-left: 4px solid #4299e1;
+        color: #2c5282; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .pitfall-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fffbeb; border-left: 4px solid #f59e0b;
+        color: #78350f; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .corrosive-note {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #fee2e2; border-left: 4px solid #ef4444;
+        color: #991b1b; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .teach-box {
+        margin-top: 0.5rem; padding: 0.75rem;
+        background-color: #f0fdfa; border-left: 4px solid #2a9d8f;
+        color: #134e4a; border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .content-section h3 {
+        font-size: 1.25rem; font-weight: 700; color: #264653;
+        margin-top: 2rem; margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0;
+    }
+    .content-section h4 {
+        font-size: 1.05rem; font-weight: 700; color: #2a9d8f;
+        margin-top: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .content-section ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .content-section li { margin-bottom: 0.35rem; }
+    .content-section p { margin-bottom: 0.75rem; }
+    .cmp { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0; }
+    .cmp th, .cmp td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; }
+    .cmp thead th { background-color: #264653; color: #fff; }
+    .cmp tbody th { background-color: #f8fafc; text-align: left; color: #264653; }
+    .dose { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: .4rem;
+            padding: .75rem; margin: .5rem 0; font-size: .92rem; }
+
+    /* ===== 標題列（比照首頁） ===== */
+    header.tx-subhero { background: radial-gradient(120% 160% at 0% 0%, #2f5868 0%, #264653 55%, #1b3540 100%); }
+    .tx-subbrand { display: inline-flex; align-items: center; gap: .55rem; margin-top: .75rem; font-size: .74rem; letter-spacing: .08em; color: #b9cdd4;
+                   border: 1px solid rgba(233,196,106,.35); border-radius: 999px; padding: .22rem .75rem .22rem .6rem; }
+    .tx-subbrand .tx-logo { font-weight: 900; font-size: .88rem; color: #fff; letter-spacing: .02em; }
+    .tx-subbrand .tx-logo b { color: #e9c46a; font-weight: 900; }
+    .tx-subbrand i { width: 1px; height: .8rem; background: rgba(255,255,255,.25); }
+    .tx-note { text-align: center; font-size: .78rem; color: #64748b; padding: .6rem 1rem; border-bottom: 1px solid #e2e8ec; background: #fff; }
+</style>
+<link rel="stylesheet" href="../assets/mono.css">
+<link rel="stylesheet" id="txDark" href="../assets/dark.css" media="not all"><script>try{if(localStorage.getItem('txTheme')==='dark')document.getElementById('txDark').media='screen'}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://tox.tw/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="text-gray-800">
+
+<header class="tx-subhero text-white p-6">
+    <div class="container mx-auto max-w-4xl">
+        <a href="../" class="text-sm text-gray-300 hover:text-[#e9c46a]">← 回臨床毒物學精要 ToxWeb 總覽</a>
+        <p class="tx-subbrand"><span class="tx-logo">Tox<b>Web</b></span><i aria-hidden="true"></i><span>中毒處置</span></p>
+        <h1 class="text-3xl md:text-4xl font-bold text-[#e9c46a] mt-2">毒化災：醫院端處置 (Hazardous materials incident: hospital response)</h1>
+        <p class="mt-2 text-gray-300"><b class="text-[#e9c46a]">先保護自己，除污完成才進急診</b></p>
+    </div>
+</header>
+
+<main class="container mx-auto max-w-4xl p-4 md:p-8">
+
+    <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">重點摘要</h2>
+        <ul class="list-none space-y-2 text-gray-700">
+            <li><span class="list-item-label">啟動:</span>最多 80% 的病人沒有經過除污就自行到院；<b>管制入口</b>，否則院內二次污染會讓醫院無法運作。</li>
+            <li><span class="list-item-label">防護:</span>先穿好防護裝備再除污；污染源已明確時 C 級可能已足夠，<b>不明時用 B 級</b>（Goldfrank's 第 126 章）。</li>
+            <li><span class="list-item-label">除污:</span><b>脫衣可移除 75%–90% 的污染物</b>；溫水加液態肥皂沖 15 分鐘，開放性傷口再加 15 分鐘。</li>
+            <li><span class="list-item-label">動向:</span>所有毒化災病人在證明已除污前都視為受污染，<b>除污完成才進急診</b>；只暴露於氣體、衣物皮膚沒有沾附者直接進治療區。</li>
+            <li><span class="list-item-label">陷阱:</span>化學品可能數小時甚至數天都無法確認；不要等名稱出來才開始防護與除污。</li>
+            <li><span class="list-item-label">來源:</span>本主題沒有 Micromedex 專論；本頁依 Goldfrank's 第 12 版第 132 章與 SC2（除污原則）整理，取自第 126 章者另外註明。</li>
+        </ul>
+    </div>
+
+    <article class="bg-white p-6 md:p-8 rounded-lg shadow-xl content-section">
+        <h3>一、啟動：辨識事件、管制入口</h3><ul><li>毒化災一開始不一定認得出來；有時沒有任何現場線索，病人的症狀就是第一個警訊。</li>
+            <li>最多 80% 的病人沒有經過除污就自行到院；離事故現場近的醫院要預期受污染的病人自己走進來。</li>
+            <li>管制入口。入口與除污沒管好，會造成院內二次污染、人員受害，甚至讓醫院無法運作。</li>
+            <li>與現場保持通訊，問清楚：是什麼化學品、送來幾人、到院前除污做到什麼程度、有無合併外傷。</li>
+            <li>預期每 1 位暴露傷患，約有 5 位沒有暴露的「擔心者」來就醫。</li>
+            <li>受污染者在除污前盡量不要進入院內；已經進來的帶到院外除污，原本的照護區先封鎖（Goldfrank's 第 126 章）。</li></ul>
+
+        <h3>二、保護工作人員</h3><ul><li>有二次污染風險時，先穿好適當的防護裝備，再開始替病人除污。</li>
+            <li>除污在醫療機構外進行（Goldfrank's 第 126 章）；所有來自毒化災的病人，在證明已除污前都視為受污染，除污完成才進急診。</li>
+            <li>污染源已明確時，C 級防護對多數醫院場所（接收區、除污區）可能已足夠；工作人員開始出現症狀就升到 B 級；污染源不明時用 B 級（Goldfrank's 第 126 章）。</li>
+            <li>防護衣與手套讓手不靈活，插管、打靜脈管路變困難；多數呼吸防護具妨礙溝通，要事先約定手勢。</li></ul><table class="cmp"><tbody><tr><th style="width:18%">A 級</th><td>自攜式呼吸器（SCBA）加全包覆式化學防護衣；防護等級最高，可防液體、蒸氣、氣體。</td></tr><tr><th style="width:18%">B 級</th><td>SCBA 或正壓供氣式呼吸器，加連帽化學防護衣；沒有完整的蒸氣防護。</td></tr><tr><th style="width:18%">C 級</th><td>全面式或半面式空氣濾淨呼吸器，加連帽化學防護衣；通常用於化學品已知、濃度可測、皮膚接觸機會低。</td></tr><tr><th style="width:18%">D 級</th><td>一般工作服，沒有呼吸防護；只用在確定沒有暴露危險時。</td></tr></tbody></table>
+
+        <h3>三、誰需要除污</h3><p>沾到液體、氣膠或固體的病人需要皮膚除污。</p><table class="cmp"><tbody><tr><th style="width:18%">氣體、蒸氣</th><td>通常只是暴露，不算污染。衣物與皮膚沒有明顯沾附者不會造成二次污染，直接進治療區。但蒸氣會凝結在衣物上再釋出（off-gassing），個人物品要妥善處理。</td></tr><tr><th style="width:18%">液體</th><td>較容易造成污染、較難圍堵。通常用肥皂與水除污。</td></tr><tr><th style="width:18%">固體、粉末</th><td>容易沾在人或物品上轉移，造成二次污染。先脫衣，再刷除；細小顆粒可能要用肥皂與水。</td></tr><tr><th style="width:18%">氣膠</th><td>看起來像氣體，但顆粒沉積會造成污染。最危險：擴散範圍大、難偵測、可經黏膜暴露。</td></tr><tr><th style="width:18%">已在現場除污</th><td>到院前已適當除污者不會造成二次污染，直接進治療區。</td></tr><tr><th style="width:18%">口服化學品</th><td>嘔吐物會經直接接觸或揮發造成危害。</td></tr></tbody></table>
+
+        <h3>四、怎麼除污</h3><ul><li><b>時間最重要。</b>不要為了找特殊溶液而延誤；生理食鹽水、乳酸林格氏液或溫水都可以。</li>
+            <li><b>脫衣</b>：最重要的第一步，可移除 75%–90% 的污染物。衣服用剪的，不要用脫的。衣物與個人物品用雙層塑膠袋密封，寫上病人資料。</li>
+            <li><b>沖洗</b>：溫水加液態肥皂（溫和、不含磨砂）淋浴，是最有效、最容易取得的方法。大量、低壓的水。由頭往腳洗，避免污染到沒暴露的部位。</li>
+            <li><b>沖多久</b>：暴露部位 15 分鐘；受污染的開放性傷口再加 15 分鐘。</li>
+            <li>容易漏掉的地方：開放性傷口、腋下、皮膚皺摺、生殖器周圍、手（含指甲）、腳。</li>
+            <li>能走的病人多半可以在指導下自己沖洗；不能走的病人由人員協助，從眼睛、臉部黏膜與開放性傷口開始，再由頭到腳、由前到後。</li>
+            <li><b>眼睛</b>：立刻大量沖洗。小心取下隱形眼鏡，先點局部麻醉劑；以 15 分鐘為一輪，有試紙就沖到 pH 7.5–8。強酸、強鹼至少沖 2–3 小時並立即會診眼科。</li>
+            <li>不明化學品：一樣脫衣，溫水加液態肥皂沖 15 分鐘。</li>
+            <li>沖完提供毛巾與乾衣物，顧及隱私、預防失溫。</li>
+            <li>除污與呼吸道、呼吸、循環的評估處置同時進行。</li>
+            <li>除污完成、進入乾淨區後再做檢傷；即使在污染區已檢傷過，也要重新檢傷。</li>
+            <li>例外：金屬鈉、鉀、鋰遇水會產生大量熱，要縮短與皮膚接觸的時間並用冷水。接觸空氣會自燃的粉塵（如純鎂、白磷），先用鑷子夾除明顯殘留物，存放在礦物油中。</li>
+            <li>氫氟酸：清水或生理食鹽水至少沖 20 分鐘，接著給 Calcium Gluconate。</li></ul>
+
+        <h3>五、辨識化學品</h3><ul><li>六個線索：地點、容器形狀、標示與顏色、告示牌與標籤、運送文件、感官。</li>
+            <li>安全資料表（SDS）：記載化學性質、健康危害、必要的防護措施。</li>
+            <li>聯合國編號（UN number）是 4 位數字；緊急應變指南（ERG）可用名稱或編號查到危害與初步處置。</li>
+            <li>NFPA 704 菱形標示：藍色是健康危害、紅色是易燃性、黃色是反應性、白色是特殊資訊。</li>
+            <li>氣味不可靠：硫化氫會造成嗅覺疲乏，一氧化碳沒有味道。</li>
+            <li>化學品可能數小時甚至數天都無法確認。到院當下常不知道是什麼：先啟動一般的防護與除污，資訊明確後再調整。</li>
+            <li>毒物諮詢中心應納入應變體系；資料顯示毒化災時毒物諮詢中心常沒有被充分利用。</li></ul>
+
+        <h3>六、毒性症候群與早期治療</h3><ul><li>特定的症狀與徵象組合（毒性症候群）可以指向某一類毒物。</li>
+            <li>常見的毒化物類別：呼吸道刺激物、窒息性毒物、糜爛性毒劑、腐蝕劑、膽鹼性毒物。</li>
+            <li>一般先除污再治療；少數重症病人要在除污前或除污中就給解毒劑（Goldfrank's 第 126 章）。</li>
+            <li>膽鹼性症候群（神經毒劑，機轉與有機磷農藥相同）：流涎、流淚、嘔吐、肌束顫動、無力、意識喪失、抽搐、呼吸抑制（Goldfrank's 第 126 章）。</li></ul><div class="dose"><b>Atropine</b>（Goldfrank's 第 126 章）：成人起始至少 2 mg；兒童輕到中度 0.05 mg/kg、重度 0.1 mg/kg。每 2–5 分鐘重複，直到呼吸道分泌物變乾、支氣管收縮與心搏過緩解除。<br>可能是有機磷農藥時，每 2–5 分鐘劑量加倍。<br>縮瞳恢復或出現心搏過速，都不能當作給藥指標。合併使用 oxime。</div>
+
+        <h3>七、臨床陷阱</h3><div class="pitfall-box"><ul style="margin-bottom:0"><li>東京地鐵沙林事件：醫院沒有普遍替病人換衣或沖洗，約 23% 工作人員回報二次污染，即使氣體本來極不容易造成二次污染。</li>
+            <li>大規模事件中，約 75% 的傷患來自恐懼與相關反應，不是化學品暴露。</li>
+            <li>用活性碳、麵粉等吸附的乾式除污，在醫院不建議：不熟悉反而延誤。</li>
+            <li>0.5% 次氯酸鹽溶液不可用在眼睛、黏膜、開放性傷口，在醫院並不實用。</li>
+            <li>清除時動作要輕；磨砂式清潔會增加全身吸收。</li>
+            <li>兒童多半需要協助與看顧；讓成人照顧者陪同，有助除污與保溫（Goldfrank's 第 126 章）。</li></ul></div>
+
+        <h3>八、爭議（Controversial）</h3><ul><li>沖洗時間沒有對照研究，也沒有共識；各方建議從 3 到 30 分鐘都有。</li>
+            <li>第 132 章主張多數病人先立即乾式除污、再濕式除污；SC2 則認為吸附劑乾式除污在醫院不建議。兩者都同意先脫衣、不要拖時間。</li></ul>
+
+        <h3>參考與說明</h3>
+        <ul style="font-size:.9rem;color:#475569">
+            <li>Goldfrank's Toxicologic Emergencies, 12th ed. Chapter 132: Hazardous Materials Incident Response.</li>
+            <li>Goldfrank's Toxicologic Emergencies, 12th ed. Special Considerations SC2: Decontamination Principles.</li>
+            <li>Goldfrank's Toxicologic Emergencies, 12th ed. Chapter 126: Chemical Weapons.</li>
+            <li>標示「Goldfrank's」者參考 Goldfrank's Toxicologic Emergencies 第 12 版。 <a href="https://accesspharmacy.mhmedical.com/book.aspx?bookid=3787" target="_blank" rel="noopener">Goldfrank's</a></li>
+            <li>頁面建立：2026 年 12 月 24 日。本頁為教學用摘要，劑量與處置細節請以最新文獻、<b>院內規範</b>及毒物諮詢中心建議為準。</li>
+        </ul>
+    </article>
+
+    <nav class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-lg font-bold text-[#264653] mb-3">相關主題</h2>
+        <ul class="list-disc list-inside space-y-1 text-blue-700">
+            <li><a href="../" class="hover:underline">臨床毒物學精要（總覽）</a></li>
+            <li><a href="../toxidrome/" class="hover:underline">Toxidrome 鑑別工具</a></li>
+            <li><a href="../cyanide/" class="hover:underline">氰化物</a></li>
+            <li><a href="../organophosphate/" class="hover:underline">有機磷與氨基甲酸鹽類</a></li>
+        </ul>
+    </nav>
+
+</main>
+
+<footer class="bg-[#264653] text-white mt-12 py-10 px-6">
+    <div class="container mx-auto max-w-3xl">
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6" lang="en">
+            <p class="font-bold text-[#e9c46a] mb-2">About this page (English)</p>
+            <p class="text-sm text-gray-300">Hazardous materials incident, hospital response: entry control, PPE levels, who needs decontamination and how, secondary contamination by physical state, chemical identification, and toxidrome-based early treatment.</p>
+            <p class="text-sm text-gray-300 mt-3">Part of <a href="https://tox.tw/" class="underline">ToxWeb</a>, a free, open-source quick reference for clinical toxicology, written in Traditional Chinese by Chi-Syuan Pan, MD, emergency physician and toxicologist (China Medical University Hospital, Taiwan). For education only; it does not replace clinical judgment.</p>
+        </div>
+        <div class="bg-[#1d3a47] rounded-lg p-5 mb-6">
+            <p class="font-bold text-[#e9c46a] mb-2">作者</p>
+            <p class="text-lg">潘麒亘 醫師</p>
+            <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
+            <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 24 日</p>
+        </div>
+        <div class="text-center text-sm">
+            <p>本頁僅供醫療專業人員學術教育參考，不得取代專業臨床判斷。所有臨床決策應基於最新文獻與治療指引。</p>
+        </div>
+    </div>
+</footer>
+
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>
