@@ -108,7 +108,6 @@ TOPICS = [
     ("cannabis/", "大麻急性中毒 (Cannabis intoxication)", '(cannabis[ti] OR marijuana[ti] OR tetrahydrocannabinol[ti]) AND (intoxication[ti] OR poisoning[ti] OR ingestion[ti] OR ingestions[ti] OR edible*[ti])'),
     ("chlorine/", "氯氣 (Chlorine gas)", '("chlorine gas"[ti] OR chloramine[ti]) AND (poisoning[ti] OR inhalation[ti] OR exposure[ti])'),
     ("copper-sulfate/", "硫酸銅 (Copper sulfate)", '("copper sulfate"[ti] OR "copper sulphate"[ti] OR cupric[ti]) AND (poisoning[ti] OR intoxication[ti] OR hemolysis[ti])'),
-    ("diquat/", "Diquat 除草劑 (Diquat)", '(diquat[ti]) AND (poisoning[ti] OR intoxication[ti] OR toxicity[ti] OR rhabdomyolysis[ti])'),
     ("hazmat/", "毒化災：醫院端處置 (Hazardous materials incident: hospital response)", '("hazardous materials"[ti] OR hazmat[ti] OR "chemical incident"[ti] OR "chemical incidents"[ti]) AND (decontamination[tiab] OR "emergency department"[tiab] OR hospital[ti])'),
     ("melatonin/", "褪黑激素誤食 (Melatonin ingestion)", 'melatonin[ti] AND (overdose[ti] OR poisoning[ti] OR ingestion[ti] OR ingestions[ti] OR toxicity[ti])'),
     ("plant-food-poisoning/", "發芽馬鈴薯、未煮熟豆類、油桐子 (Plant food poisoning)", '(solanine[ti] OR "potato poisoning"[ti] OR phytohemagglutinin[ti] OR phytohaemagglutinin[ti] OR "kidney bean"[ti] OR "tung nut"[ti] OR "Aleurites fordii"[ti] OR "Vernicia fordii"[ti]) AND (poisoning[ti] OR intoxication[ti] OR outbreak[ti] OR toxicity[ti])'),
