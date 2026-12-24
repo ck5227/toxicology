@@ -26,7 +26,7 @@
   "inLanguage": "zh-Hant",
   "description": "互動式中毒症候群鑑別與教學工具，含間隙計算與紅旗檢核。",
   "disambiguatingDescription": "Interactive toxidrome tool: differentiating toxic syndromes, for bedside use and teaching.",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-24",
   "isPartOf": {
     "@type": "WebSite",
     "name": "臨床毒物學精要",
@@ -355,7 +355,7 @@
             <h2 class="text-lg font-bold text-[#264653] mb-1">八大症候群對照表</h2>
             <p class="text-sm text-gray-600 mb-4">
                 <span class="inline-block w-3 h-3 align-middle" style="background:#fef3c7;border:1px solid #e2e8f0"></span>
-                黃底 = 該症候群的<b>決定性特徵</b>（hallmark）—— 這一格對了，鑑別方向就大致確定；這一格相反，幾乎可以排除。
+                黃底 = 該症候群的<b>決定性特徵</b>（hallmark）—— 這一格對了，鑑別方向就大致確定；這一格相反，可能性就低很多。但有機磷可因菸鹼樣作用而瞳孔散大、心跳快；鴉片類嚴重缺氧時瞳孔也可以不小（Goldfrank's）。
             </p>
             <div class="scroll-x" style="max-height:70vh">
                 <table class="matrix" id="matrixTable"></table>
@@ -448,7 +448,7 @@
 
             <div class="bg-white rounded-lg shadow-xl p-5">
                 <h3 class="text-lg font-bold text-purple-700 mb-1">陰離子間隙 (Anion Gap)</h3>
-                <p class="hint mb-3">AG = Na⁺ − (Cl⁻ + HCO₃⁻)　｜　參考值 8–12 mEq/L（依各院檢驗方法而異）</p>
+                <p class="hint mb-3">AG = Na⁺ − (Cl⁻ + HCO₃⁻)　｜　參考值 8–12 mEq/L（依各院檢驗方法而異；Goldfrank's：現行儀器約 7 ± 4）</p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
                     <div class="field"><label for="ag-na">Na⁺ (mEq/L)</label><input type="number" id="ag-na" min="0" step="0.1" placeholder="140"></div>
                     <div class="field"><label for="ag-cl">Cl⁻ (mEq/L)</label><input type="number" id="ag-cl" min="0" step="0.1" placeholder="104"></div>
@@ -575,7 +575,7 @@
             <p class="text-lg">潘麒亘 醫師</p>
             <p class="text-sm text-gray-300 mt-1">中國醫藥大學附設醫院 急診部｜毒物及急診專科醫師</p>
             <p class="text-sm text-gray-300 mt-1">聯絡：<a href="mailto:toxicology@muse.ai" class="underline hover:text-white">toxicology@muse.ai</a></p>
-            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 12 日</p>
+            <p class="text-sm text-gray-400 mt-3">最後更新：2026 年 12 月 24 日</p>
         </div>
         <div class="text-center text-sm">
             <p class="font-bold text-[#e9c46a] mb-2">使用限制</p>
@@ -620,7 +620,7 @@ const TOXIDROMES = [
     mnemonic:'熱、盲、紅、狂、乾',
     agents:'大花曼陀羅／洋金花、TCA、抗組織胺、Quetiapine、Scopolamine、部分感冒藥',
     key:'與交感神經症候群最像。決定性差異是<b>皮膚乾燥</b>、<b>腸蠕動消失</b>、<b>尿滯留</b>。',
-    treat:'支持性療法、BZD 控制躁動、積極降溫。Physostigmine 主要用於協助診斷；<b>TCA 過量禁用</b>。',
+    treat:'支持性療法、BZD 控制躁動、積極降溫。Physostigmine 主要用於協助診斷（Micromedex）；Goldfrank\'s：QRS 沒有變寬的抗膽鹼譫妄建議使用，控制躁動優於 BZD。<b>TCA 過量禁用</b>。',
     link:'../#toxidromes',
     p:{ hr:{v:['tachy','severe_tachy'],w:2}, bp:{v:['normal','hyper'],w:1}, rr:{v:['normal'],w:1},
         temp:{v:['fever','hyperthermia'],w:2}, pupil:{v:['mydriasis'],w:3},
@@ -658,7 +658,7 @@ const TOXIDROMES = [
         skin:{v:['diaphoretic_cool'],w:3}, bowel:{v:['hyperactive'],w:3},
         mental:{v:['drowsy','coma','agitated_delirium'],w:1}, urinary:{v:['incontinence'],w:2},
         tone:{v:['fasciculation','flaccid'],w:3}, secretion:{v:['bronchorrhea','increased'],w:3} },
-    n:{ pupil:{v:['mydriasis'],w:3}, skin:{v:['dry_flushed','dry_normal'],w:3},
+    n:{ pupil:{v:['mydriasis'],w:1}, skin:{v:['dry_flushed','dry_normal'],w:3},
         bowel:{v:['absent'],w:2}, urinary:{v:['retention'],w:2}, secretion:{v:['none'],w:2} }
 },
 {
@@ -673,7 +673,7 @@ const TOXIDROMES = [
         skin:{v:['dry_normal'],w:1}, bowel:{v:['absent','decreased'],w:2},
         mental:{v:['coma','drowsy'],w:2}, urinary:{v:['normal','retention'],w:1},
         tone:{v:['flaccid'],w:2}, secretion:{v:['none'],w:2} },
-    n:{ pupil:{v:['mydriasis'],w:3}, mental:{v:['agitated_delirium','psychosis','alert'],w:3},
+    n:{ pupil:{v:['mydriasis'],w:1}, mental:{v:['agitated_delirium','psychosis','alert'],w:3},
         bowel:{v:['hyperactive'],w:2}, rr:{v:['tachypnea','severe_tachypnea'],w:3},
         secretion:{v:['bronchorrhea'],w:3}, temp:{v:['hyperthermia'],w:2} }
 },
@@ -789,7 +789,7 @@ function redFlags(f, topPct) {
     if (f.temp === 'hyperthermia')
         out.push('<b>體溫 &gt; 40°C 是時效性急症。</b>降溫的優先度高於找出毒物 —— 核心體溫每多停留一分鐘，橫紋肌溶解與 DIC 的風險就上升。目標是快速物理降溫，退燒藥無效。');
     if (f.rr === 'depressed' && (f.pupil === 'pinpoint' || f.pupil === 'miosis'))
-        out.push('<b>呼吸抑制 + 瞳孔縮小 → 立即考慮 Naloxone。</b>不需要等到符合完整三聯徵，也不需要等毒物篩檢。');
+        out.push('<b>呼吸抑制 + 瞳孔縮小 → 立即考慮 Naloxone。</b>嚴重缺氧或混用其他藥物時瞳孔可以不小（Goldfrank\'s）。不需要等到符合完整三聯徵，也不需要等毒物篩檢。');
     if (f.secretion === 'bronchorrhea')
         out.push('<b>大量支氣管分泌物 → 立即 Atropine 1–2 mg IV，每 10–15 分鐘重複（儲備網；AHA 2025 為每 5 分鐘加倍）。</b>滴定至支氣管分泌物、支氣管痙攣與心搏過緩改善；臨床上以肺部聽診乾淨最直接。有機磷病人死於分泌物，不是死於心律。');
     if (f.mental === 'coma')
@@ -904,7 +904,7 @@ function render() {
                 '<li><b>時間點不對</b> —— 太早（還沒發作）或太晚（已進入併發症期）。</li>' +
                 '<li><b>本來就沒有 toxidrome 的毒物</b> —— 乙醯胺酚、鐵劑、毒性酒精、氰化物、秋水仙鹼。' +
                 '請改看「<b>🧪 實驗室線索</b>」分頁。</li>' +
-                '<li><b>根本不是中毒</b> —— 敗血症、腦炎、顱內出血、甲狀腺風暴、低血糖都可以長得很像。</li>' +
+                '<li><b>根本不是中毒</b> —— 敗血症、腦炎、顱內出血、甲狀腺風暴、低血糖都可以長得很像。<b>酒精或鎮靜安眠藥戒斷</b>的表現和交感神經症候群幾乎一樣，要問最後一次喝酒／用藥的時間。</li>' +
                 '</ul>' +
                 '<div class="danger-box"><p class="text-sm"><b>生命徵象正常不等於安全。</b>' +
                 '乙醯胺酚過量在最初 24 小時可以完全無症狀，等到出現黃疸時已經是猛爆性肝衰竭。</p></div>' +
@@ -1082,7 +1082,7 @@ function calcDelta() {
     let interp, cls;
     if (dr < 0.4)      { interp = '純高血氯性（正常陰離子間隙）代謝性酸中毒'; cls = 'teach-box'; }
     else if (dr < 0.8) { interp = 'HAGMA + 正常陰離子間隙代謝性酸中毒<b>併存</b>'; cls = 'pitfall-box'; }
-    else if (dr <= 2)  { interp = '純高陰離子間隙代謝性酸中毒'; cls = 'teach-box'; }
+    else if (dr <= 2)  { interp = '較可能是單純的高陰離子間隙代謝性酸中毒（此比值只是輔助）'; cls = 'teach-box'; }
     else               { interp = 'HAGMA + <b>代謝性鹼中毒</b>，或合併慢性呼吸性酸中毒的代償'; cls = 'pitfall-box'; }
     el.innerHTML = '<p class="text-lg"><b>Delta ratio = ' + dr.toFixed(2) + '</b></p>' +
         box(cls, '<p class="text-sm">' + interp + '</p>');
@@ -1161,7 +1161,7 @@ function calcSG() {
     if (methb !== null) {
         let sev, cls;
         if (methb < 1)       { sev = '正常範圍（健康成人約 1% 以下）。'; cls = 'teach-box'; }
-        else if (methb < 20) { sev = '輕度。通常無症狀，或僅有輕微發紺。多數只需移除誘發物並觀察。'; cls = 'teach-box'; }
+        else if (methb < 20) { sev = '輕度。通常無症狀，或僅有輕微發紺。多數只需移除誘發物並觀察；但有症狀（意識改變、胸痛、心搏過速、呼吸急促、乳酸升高）不論濃度都要治療，貧血或心肺疾病者更容易有症狀。'; cls = 'teach-box'; }
         else if (methb < 40) { sev = '<b>中度</b>：頭暈、疲勞、心悸、頭痛。<b>符合治療適應症。</b>'; cls = 'pitfall-box'; }
         else if (methb < 50) { sev = '<b>重度</b>：心律不整、呼吸困難、癲癇發作。<b>立即治療。</b>'; cls = 'danger-box'; }
         else                 { sev = '<b>極重度</b>：意識改變、休克、死亡風險高。<b>立即治療，並考慮換血或高壓氧。</b>'; cls = 'danger-box'; }
@@ -1174,7 +1174,7 @@ function calcSG() {
                 '低濃度甲基藍把 Fe³⁺ 還原回 Fe²⁺；<b>高濃度反而會把 Fe²⁺ 氧化成 Fe³⁺，製造出更多 MetHb</b>。' +
                 '依 AHA 2025，必要時可每小時重複，<b>總量上限 5–7 mg/kg</b>；超過上限反而可能製造更多 MetHb。反應不佳時應先重新檢視診斷與禁忌症，而不是無上限加量。</p>' +
                 '<p class="text-sm mt-1"><b>禁忌症：</b>絕對 —— 對甲基藍過敏、嚴重腎功能不全。' +
-                '<b>G6PD 缺乏（蠶豆症）禁用</b>，可能導致嚴重溶血與 Heinz body anemia；' +
+                '<b>G6PD 缺乏（蠶豆症）禁用</b>，可能導致嚴重溶血與 Heinz body anemia（附註：Goldfrank\'s 認為不是絕對禁忌，需要治療者仍先給 1 mg/kg，無效就停）；' +
                 '可改用<b>維生素 C</b>（AHA 2025 Class 2b，限 Methylene blue 不能使用時），或考慮輸血、換血、高壓氧。</p>' +
                 '<p class="text-sm mt-1">給藥後尿液與體液會呈藍綠色，是暫時性的正常現象，先跟家屬說明可避免不必要的驚慌。</p>');
         }
@@ -1299,7 +1299,7 @@ const CASES = [
     f:{ hr:'brady', bp:'normal', rr:'depressed', temp:'normal', pupil:'pinpoint', skin:'dry_normal',
         bowel:'decreased', mental:'coma', urinary:'normal', tone:'flaccid', secretion:'none' },
     answer:'鴉片類症候群',
-    teach:'<b>呼吸次數是最早出現也最致命的指標</b>，通常早於意識惡化。' +
+    teach:'<b>呼吸抑制是最致命的表現</b>：早期先是呼吸變淺，次數之後才變慢，所以次數正常不能排除（Goldfrank\'s）。' +
           '和膽鹼症候群的關鍵區別在於<b>沒有分泌物、腸蠕動不亢進、沒有肌束顫動</b> —— ' +
           '兩者都會瞳孔縮小與心搏過緩，弄錯方向會致命。' +
           '<b>Naloxone 的作用時間短於多數鴉片類</b>，清醒後仍須留觀至少 4–6 小時，長效製劑更久。'
