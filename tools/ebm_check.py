@@ -308,7 +308,7 @@ def site_checks():
             if m:
                 issues.append(("已淘汰寫法再出現", rel, "「%s」— %s" % (m.group(0), why)))
     # 2. 臨床子頁：參考資料與更新日期
-    clinical = [r for r in texts if r.count("/") == 1 and r.split("/")[0] not in ("toxidrome", "antidote", "referral", "sop", "teach")]
+    clinical = [r for r in texts if r.count("/") == 1 and r.split("/")[0] not in ("toxidrome", "antidote", "referral", "sop", "teach", "assessment", "parallel-forms")]
     for rel in clinical:
         t = texts[rel]
         if "參考與說明" not in t:
