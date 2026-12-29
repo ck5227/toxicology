@@ -150,6 +150,8 @@ TOPICS = [
     ("pepper-spray/", "辣椒水與催淚瓦斯 (Capsaicin and lacrimators)", '("pepper spray"[ti] OR "oleoresin capsicum"[ti] OR "tear gas"[ti] OR "riot control agents"[ti] OR lacrimator*[ti]) AND (exposure[tiab] OR injury[tiab] OR toxicity[tiab] OR decontamination[tiab])'),
     ("chlorinated-solvents/", "含氯溶劑：四氯化碳與三氯乙烯 (Carbon tetrachloride and trichloroethylene)", '("carbon tetrachloride"[ti] OR trichloroethylene[ti]) AND (poisoning[ti] OR intoxication[ti] OR ingestion[ti] OR "case report"[ti])'),
     ("fish-gallbladder/", "魚膽（草魚膽）中毒 (Fish gallbladder poisoning)", '("fish gallbladder"[tiab] OR "fish gall bladder"[tiab] OR "carp bile"[tiab] OR "carp gallbladder"[tiab] OR "snake gallbladder"[tiab] OR "snake bile"[tiab]) AND (poisoning[tiab] OR intoxication[tiab] OR "renal failure"[tiab] OR "kidney injury"[tiab] OR hepatitis[tiab])'),
+    ("nail-remover/", "去光水與卸甲液：丙酮與 Acetonitrile (Acetone and acetonitrile)", '(acetonitrile[ti] OR acetone[ti]) AND (poisoning[ti] OR ingestion[ti] OR intoxication[ti] OR toxicity[ti])'),
+    ("fungicides/", "殺菌劑：四氯異苯腈與免賴得 (Chlorothalonil and benomyl)", '(chlorothalonil[ti] OR benomyl[ti]) AND (poisoning[ti] OR dermatitis[ti] OR exposure[ti] OR toxicity[ti])'),
     ("metal-fume-fever/", "金屬燻煙熱 (Metal fume fever)", '("metal fume fever"[ti] OR "zinc oxide fume"[ti])'),
     ("ppd/", "染髮劑／PPD (Paraphenylenediamine)", '(paraphenylenediamine[ti] OR "hair dye"[ti]) AND (poisoning OR ingestion)'),
     ("2-chloroethanol/", "葡萄催芽劑 (2-Chloroethanol)", '("2-chloroethanol"[ti] OR "ethylene chlorohydrin"[ti])'),
