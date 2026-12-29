@@ -1,7 +1,7 @@
 /* ToxWeb 離線快取：開過一次後，沒有網路也能查。
    網頁：先抓網路（3 秒內沒回應就用快取）；樣式與圖示：先用快取，背景更新。
    更新內容後不必改這個檔案；只有要強制清掉舊快取時才改 VERSION。 */
-const VERSION = 'toxweb-v39';
+const VERSION = 'toxweb-v40';
 const PRECACHE = [
   '/',
   '/acetaminophen/',
@@ -96,6 +96,9 @@ const PRECACHE = [
   '/hydrogen-peroxide/',
   '/simple-asphyxiants/',
   '/metal-fume-fever/',
+  '/beta-agonists/',
+  '/decongestants/',
+  '/opioid-withdrawal/',
   '/caterpillar/',
   '/pokeweed-narcissus/',
   '/methylene-chloride/',
