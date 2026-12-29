@@ -141,6 +141,8 @@ TOPICS = [
     ("opioid-withdrawal/", "鴉片類戒斷 (Opioid withdrawal)", '("opioid withdrawal"[ti]) AND (emergency[ti] OR management[ti] OR treatment[ti])'),
     ("decongestants/", "感冒藥與鼻噴劑誤食：Pseudoephedrine 與 imidazoline 類 (Decongestant ingestion)", '(pseudoephedrine[ti] OR tetrahydrozoline[ti] OR oxymetazoline[ti] OR naphazoline[ti] OR imidazoline[ti]) AND (poisoning[ti] OR overdose[ti] OR ingestion[ti] OR toxicity[ti])'),
     ("beta-agonists/", "乙二型致效劑過量 (Albuterol／Salbutamol and related)", '(albuterol[ti] OR salbutamol[ti] OR terbutaline[ti] OR clenbuterol[ti]) AND (overdose[ti] OR poisoning[ti] OR ingestion[ti] OR toxicity[ti])'),
+    ("barium/", "可溶性鋇鹽中毒 (Soluble barium salts)", '(barium[ti]) AND (poisoning[ti] OR intoxication[ti] OR ingestion[ti] OR toxicity[ti] OR hypokalemia[ti])'),
+    ("bromate/", "溴酸鹽中毒（燙髮中和劑） (Bromates)", '(bromate[ti] OR bromates[ti]) AND (poisoning[ti] OR intoxication[ti] OR ingestion[ti] OR toxicity[ti])'),
     ("metal-fume-fever/", "金屬燻煙熱 (Metal fume fever)", '("metal fume fever"[ti] OR "zinc oxide fume"[ti])'),
     ("ppd/", "染髮劑／PPD (Paraphenylenediamine)", '(paraphenylenediamine[ti] OR "hair dye"[ti]) AND (poisoning OR ingestion)'),
     ("2-chloroethanol/", "葡萄催芽劑 (2-Chloroethanol)", '("2-chloroethanol"[ti] OR "ethylene chlorohydrin"[ti])'),
